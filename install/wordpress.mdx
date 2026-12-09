@@ -1,14 +1,78 @@
 ---
 title: "Install on WordPress"
-description: "Add the CustomerGPT chat bubble to a WordPress or WooCommerce site."
+description: "Add the CustomerGPT chat bubble to a WordPress or WooCommerce site with the CustomerGPT plugin."
 ---
 
-There is no CustomerGPT plugin to install. You add the embed code to your site's footer once, and the chat bubble appears on every page.
+The [CustomerGPT plugin](https://wordpress.org/plugins/customergpt/) from the WordPress.org plugin directory adds the chat bubble to every page of your WordPress or WooCommerce site. You click **Connect**, and the plugin fills in your Widget ID: no theme editing and no code to copy. It works on every CustomerGPT plan, Free included.
 
-Before you start, copy the **HTML Script** code from **Customizer → Get Embed Code**. See [Add the chatbot to your website](/install/add-to-your-website).
+The plugin needs WordPress 5.8 or later and PHP 7.4 or later. Only a site administrator can install and connect it.
+
+## Install the plugin
+
+In your WordPress admin, go to **Plugins → Add New**, search for **CustomerGPT**, then click **Install Now** and **Activate**.
+
+## Connect your CustomerGPT account
+
+1. Go to **Settings → CustomerGPT**.
+2. Click **Create a free account and connect**, or **I already have an account**. The CustomerGPT dashboard opens with your site's address and name. Sign up or sign in.
+
+   <Frame>
+     <img src="/images/install/wordpress/wordpress-plugin-connect.webp" alt="Settings → CustomerGPT before connecting, with the Create a free account and connect and I already have an account buttons" />
+   </Frame>
+
+3. The dashboard shows **Connect acme.com to CustomerGPT**, with your site's address in place of `acme.com`. Check that it's your site.
+4. Under **Widget**, pick the chatbot this site should use, or **Create a new widget**. A chatbot made for the same site is selected for you; if there is none, a new widget named after your site is.
+5. Keep **Learn from acme.com now (up to 50 pages)** ticked, so CustomerGPT reads your site's public pages in the background and answers from them. It starts unticked for a chatbot that already learns from this site, so the pages aren't added twice.
+6. Click **Connect acme.com**. You're taken back to **Settings → CustomerGPT**, where the Widget ID is filled in and the status says **Live on your site**.
+
+Open your site in a private window: the chat bubble is in the bottom-right corner.
+
+<Note>
+  The link from WordPress works for one hour. If the dashboard says it has expired, go back to **Settings → CustomerGPT** and click the button again. Only the owner of a CustomerGPT workspace can create a widget; a team member can connect one that already exists.
+</Note>
+
+## Set it up by hand
+
+If you'd rather not use **Connect**, paste the Widget ID yourself:
+
+1. In the CustomerGPT dashboard, open **My Chatbots** and copy your chatbot's **Widget ID** from its card. It starts with `widget_`.
+2. In WordPress, go to **Settings → CustomerGPT** and paste it into **Widget ID**. You can also paste the whole embed code from **Customizer → Get Embed Code**; the plugin takes the ID from it.
+3. Click **Save Changes**.
+
+To switch the site to another chatbot later, paste that chatbot's Widget ID, or click **connect again** under the field.
+
+## Plugin settings
+
+<Frame>
+  <img src="/images/install/wordpress/wordpress-plugin-settings.webp" alt="Settings → CustomerGPT once connected: the Widget ID, Show the chat bubble on my site, When it loads and Hide on these pages" />
+</Frame>
+
+| Setting | What it does |
+| --- | --- |
+| **Show the chat bubble on my site** | Untick it to take the bubble off your site without losing your Widget ID. |
+| **When it loads** | **As soon as the page opens** (recommended), **After the page has finished loading** for the best page speed scores, or **After** a number of seconds. These are the `data-lazy` and `data-delay` options of the [embed script](/install/add-to-your-website#script-options). |
+| **Hide on these pages** | One page address per line, such as `/contact`. End a line with `*` to hide the bubble on every page below it too, such as `/my-account/*`. Leave it empty to show the chat everywhere. |
+
+The chatbot's name, welcome message and color are set in **Customizer**, and its answers come from **Knowledge Base**. Changes there show on your site without touching WordPress. See [Change how the widget looks](/customize/widget-appearance).
+
+## WooCommerce
+
+The bubble shows on your shop, product and cart pages like on any other page, so the chatbot can answer questions about products, shipping and returns. To keep checkout free of distractions, add `/checkout` under **Hide on these pages**, or `/checkout/*` to hide it on the order pages under the checkout address too.
+
+For developers, the `customergpt_show_widget` filter decides whether the bubble loads on a page. For example, to show it only to visitors who aren't logged in:
+
+```php
+add_filter( 'customergpt_show_widget', function ( $show ) {
+    return $show && ! is_user_logged_in();
+} );
+```
+
+## Without the plugin
+
+If you can't install plugins on your site, or you already manage scripts with another plugin, add the embed code to the footer yourself. Copy the **HTML Script** code from **Customizer → Get Embed Code** first. See [Add the chatbot to your website](/install/add-to-your-website).
 
 <Tabs>
-  <Tab title="WPCode plugin (recommended)">
+  <Tab title="WPCode plugin">
     Works with every theme, including block themes, and survives theme updates.
 
     1. In your WordPress admin, go to **Plugins → Add New**, search for **WPCode**, then install and activate it.
@@ -24,17 +88,21 @@ Before you start, copy the **HTML Script** code from **Customizer → Get Embed 
   </Tab>
 </Tabs>
 
-Open your site in a private window and check that the bubble appears in the bottom-right corner.
+If you added the code this way before and now use the CustomerGPT plugin, remove the old code, so that settings like **Hide on these pages** apply everywhere.
 
 ## If the bubble doesn't appear
 
+- **Plugin settings:** check that **Settings → CustomerGPT** has a Widget ID, that **Show the chat bubble on my site** is ticked, and that the page isn't listed under **Hide on these pages**.
 - **Caching plugins:** if you use WP Rocket, LiteSpeed Cache, W3 Total Cache or similar, clear the cache after saving.
-- **Script optimization:** if the bubble still doesn't appear, exclude `widget.customergpt.ai/embed.js` from the plugin's settings that combine or minify JavaScript. Delaying JavaScript is fine.
-- **Domain:** WordPress sites often redirect between `www` and the bare domain. Make sure the chatbot's **Website Domain Link** covers the address your visitors see. See [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
+- **Script optimization:** if the bubble still doesn't appear and you use a plugin that combines, minifies or delays JavaScript, exclude `widget.customergpt.ai/embed.js` from it.
+- **Domain:** the widget loads only on the domain set as the chatbot's **Website Domain Link**. A widget created with **Connect** gets your site's address. If you picked a chatbot made for another site, or your site answers on both `www` and the bare domain, see [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
+- **Connect didn't finish:** the settings page says why. If it says the connection link has expired or was already used, click the button again, or [set the Widget ID by hand](#set-it-up-by-hand).
 
 ## Train the chatbot on your WordPress content
 
-Crawl your site from **Knowledge Base**, as described in [Add your website](/knowledge/add-your-website). WordPress publishes a sitemap at `/wp-sitemap.xml`, or at `/sitemap_index.xml` if you use Yoast SEO. With the CLI, you can train on the pages it lists:
+**Connect** starts a crawl of your site's public pages. A site that runs on your own computer, sits behind a password or is in maintenance mode can't be read: crawl your public site or upload files instead.
+
+To add more pages, crawl your site from **Knowledge Base**, as described in [Add your website](/knowledge/add-your-website). WordPress publishes a sitemap at `/wp-sitemap.xml`, or at `/sitemap_index.xml` if you use Yoast SEO. With the CLI, you can train on the pages it lists:
 
 ```bash
 customergpt knowledge sitemap add https://acme.com/wp-sitemap.xml --chatbot BOT_ID --max-pages 20 --yes --wait
