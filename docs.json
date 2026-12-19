@@ -110,10 +110,7 @@
             "group": "Help desks and live chat",
             "pages": [
               "integrations/zendesk",
-              "integrations/intercom",
-              "integrations/crisp",
-              "integrations/freshchat",
-              "integrations/zoho-salesiq"
+              "integrations/intercom"
             ]
           },
           {
@@ -331,6 +328,18 @@
     {
       "source": "/api-reference/actions/call",
       "destination": "/api-reference/actions/overview"
+    },
+    {
+      "source": "/integrations/crisp",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/integrations/freshchat",
+      "destination": "/integrations/overview"
+    },
+    {
+      "source": "/integrations/zoho-salesiq",
+      "destination": "/integrations/overview"
     }
   ]
 }
