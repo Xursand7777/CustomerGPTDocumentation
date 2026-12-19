@@ -59,7 +59,9 @@
               "install/add-to-your-website",
               "install/wordpress",
               "install/webflow",
-              "install/wix"
+              "install/wix",
+              "install/squarespace",
+              "install/prestashop"
             ]
           },
           {
