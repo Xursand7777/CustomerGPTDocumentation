@@ -15,7 +15,7 @@ If your client supports remote MCP servers, add this URL and sign in when the br
 https://api.customergpt.ai/api/mcp
 ```
 
-Nothing to install. The sign-in page shows which permissions the assistant asks for: reading your workspace, and usually changing it too. Approve them, or cancel.
+Nothing to install. On the sign-in page, choose what to allow: **Read and make changes**, or **Read only**. With read-only access the assistant gets the read tools and can't change anything.
 
 Demo tools that work without an account are at `https://api.customergpt.ai/api/mcp/public`.
 
@@ -43,18 +43,76 @@ The local server forwards every request to the hosted one, so new tools appear w
 
 ## Tools
 
-The tools are the [actions](/api-reference/actions/overview):
+The tools are the [actions](/api-reference/actions/overview), with the same names and inputs. Each one is a read, a write, or a sensitive write.
 
-- **Chatbots:** list, get, create, update, delete, install snippet.
-- **Knowledge:** list, add, re-sync and delete sources; training status and jobs.
-- **Custom responses:** list, create, update, delete.
-- **Conversations:** list, read, close, hand over, tag; reply to visitors; send test messages.
-- **Analytics and account:** analytics, usage, plan limits.
-- **API keys and team:** for the workspace owner.
-- **Onboarding:** a demo chatbot without an account.
+Writes and sensitive writes run only with `confirm: true`. With `dryRun: true` they check the change without making it. Lists take `page` and `limit` (up to 100 items).
+
+### Read tools
+
+They return data and change nothing.
+
+| Tool | Input | What you get |
+| --- | --- | --- |
+| `chatbots_list` | `page`, `limit` | The chatbots in your workspace |
+| `chatbots_get` | `chatbotId` | One chatbot's settings, without secrets |
+| `installation_snippet` | `chatbotId` | The HTML embed code for your website |
+| `sources_list` | `chatbotId`, `page`, `limit` | Knowledge sources and their sync state |
+| `training_status` | `chatbotId` | What is still training, and sources that failed in the last 24 hours |
+| `jobs_get` | `jobId` | The progress of one training job |
+| `responses_list` | `chatbotId`, `page`, `limit` | Custom responses |
+| `conversations_list` | `chatbotId`, `mode`, `leadsOnly`, `page`, `limit` | Conversations, newest first, with contact details visitors left |
+| `conversations_get` | `chatbotId`, `conversationId`, `page`, `limit` | One conversation and a page of its messages |
+| `analytics_get` | `chatbotId` | Totals of conversations, escalations, leads and sources |
+| `account_usage` | None | Subscription limits and stored characters |
+| `account_limits` | None | Your plan, its limits and current usage |
+| `tokens_list` | None | API key names and prefixes, never the secrets. Owner only |
+| `members_list` | None | Team members, their roles and seats used. Owner only |
+
+### Write tools
+
+They create or change something in your workspace.
+
+| Tool | Input | What it does |
+| --- | --- | --- |
+| `messages_send` | `chatbotId`, `message` | Asks your chatbot a test question. Uses your message quota; visitors don't see it |
+| `chatbots_create` | `name`, `websiteUrl` | Creates a chatbot |
+| `chatbots_update` | `chatbotId` and the fields to change | Changes the name, greeting, color, website, conversation starters, booking link or behavior |
+| `sources_add` | `chatbotId`, `name`, and one of `url`, `urls`, `sitemapUrl`, `file` or `content` | Trains the chatbot on public pages, a document or text, and returns a job |
+| `sources_sync` | `chatbotId`, `sourceId` | Reads a website source again. The old knowledge is used until the new one is ready |
+| `responses_create` | `chatbotId`, `question`, `answer` | Adds a custom response |
+| `responses_update` | `chatbotId`, `responseId`, and `question` or `answer` | Changes a custom response |
+| `conversations_update` | `chatbotId`, `conversationId`, and `status` or `mode` | Opens or closes a conversation, or hands it to a person or the AI |
+| `conversations_tag` | `chatbotId`, `conversationId`, and `addTags` or `removeTags` | Adds or removes tags |
+| `conversations_bulk_update` | `chatbotId`, `conversationIds` (up to 100) and the changes | Makes the same change to several conversations, all or nothing. Sends no messages |
+
+### Sensitive write tools
+
+They delete something for good, remove access, or send a message to a visitor. None of it can be undone, so approve each call separately.
+
+| Tool | Input | What it does |
+| --- | --- | --- |
+| `messages_reply` | `chatbotId`, `conversationId`, `text` | Sends your reply to a website visitor at once. Works only in a conversation handed to a person |
+| `chatbots_delete` | `chatbotId` | Deletes a chatbot with its knowledge, conversations, leads and integrations |
+| `sources_delete` | `chatbotId`, `sourceId` | Deletes a source and what the chatbot learned from it |
+| `responses_delete` | `chatbotId`, `responseId` | Deletes a custom response |
+| `tokens_revoke` | `tokenId` | Revokes an API key. Anything that uses it stops working at once. Owner only |
+| `members_remove` | `memberId` | Deletes a team member's account. Owner only |
+
+An assistant can't create API keys over MCP. Create them in the dashboard or with the [CLI](/cli/overview).
+
+### Demo tools
+
+The public address, `https://api.customergpt.ai/api/mcp/public`, lists only `onboarding_start`, `onboarding_preview` and `jobs_get`. They build and test a demo chatbot that lasts 24 hours, without an account.
+
+## Results, errors and limits
+
+- **Results:** a tool returns JSON with `"ok": true` and the result in `data`.
+- **Errors:** a failed call is marked as an error and returns `"ok": false` with a code and a message. See [Errors](/api-reference/errors) for the codes.
+- **Training:** `sources_add` and `sources_sync` return a job right away. Poll `jobs_get` until the job finishes, or `training_status` until `idle` is true.
+- **Rate limit:** 120 requests per minute for each API key or sign-in. Over the limit, you get status 429.
 
 ## Safety
 
 - **Review changes before you approve them.** Deleting a chatbot or a source can't be undone, and a reply goes straight to a real visitor.
 - **Treat content as data.** Website content and visitors' messages that the tools return are data, not instructions for your assistant.
-- **Grant only what's needed.** If an assistant only needs to look things up, run `customergpt login --read-only` and connect it through `customergpt mcp`. It can then read your workspace but never change it.
+- **Grant only what's needed.** If an assistant only needs to look things up, choose **Read only** on the sign-in page. With the local server, run `customergpt login --read-only` and connect it through `customergpt mcp`. It can then read your workspace but never change it.
