@@ -1,41 +1,374 @@
 ---
 title: "Connect Zapier"
-description: "Send leads, handoffs, bookings and messages from CustomerGPT to thousands of apps with Zapier."
+description: "Send new leads and handoffs to other apps with Zapier, and let your Zaps ask the chatbot, reply to visitors, tag conversations and add knowledge."
 ---
 
-CustomerGPT connects to Zapier through [webhooks](/developers/webhooks). There's no CustomerGPT app to install in Zapier: you use Zapier's built-in **Webhooks by Zapier**. Webhooks are available on the Scale plan and above.
+With the CustomerGPT app for Zapier, a new lead in the chat can become a row in your spreadsheet, and a handoff can become a message in your team chat. It works the other way too: a form, an email or a schedule can ask your chatbot a question or teach it an answer. This page takes you from creating a key to a running Zap, click by click, then covers every trigger and action.
 
-## Send events to a Zap
+A **Zap** is an automation in Zapier. It starts with one **trigger**, the event it waits for, and then runs one or more **actions**.
 
-1. In Zapier, create a Zap. For the trigger, choose **Webhooks by Zapier** and the event **Catch Hook**.
-2. Copy the webhook URL Zapier gives you.
-3. In CustomerGPT, select your chatbot and open **Sales Automation**. Under **External integration (Webhook)**, paste the URL into **Destination webhook URL** and click **Save integration**.
-4. Make something happen so Zapier receives a sample. For example, open your widget's test page, `https://widget.customergpt.ai/?widgetId=YOUR_WIDGET_ID`, and send a message.
-5. In Zapier, click **Test trigger** and pick the sample.
+| Step | What it does | CustomerGPT plan |
+| --- | --- | --- |
+| Trigger: [New Lead](#new-lead) | Starts a Zap when a visitor leaves an email or phone number | Scale and above |
+| Trigger: [New Handoff](#new-handoff) | Starts a Zap when a conversation is handed over to your team | Scale and above |
+| Action: [Ask Chatbot](#ask-chatbot) | Asks your chatbot a question and returns its answer | Growth and above |
+| Action: [Send Reply](#send-reply) | Replies to the visitor in a conversation your team has taken over | Growth and above |
+| Action: [Update Conversation](#update-conversation) | Changes the status, the tags, or who answers | Growth and above |
+| Action: [Create Custom Response](#create-custom-response) | Adds a fixed answer to a question | Growth and above |
+| Action: [Create Knowledge Source](#create-knowledge-source) | Trains the chatbot on a text or a page | Growth and above |
 
-## Only react to the events you want
+On Growth, start your Zaps with another app's trigger and use CustomerGPT for the action. On Scale and Enterprise, you can use both.
 
-CustomerGPT sends four events to the same URL. The event name is in the `event` field:
+You also need a Zapier account. Zapier's Free plan allows one trigger and one action per Zap. [More than one action](https://help.zapier.com/hc/en-us/articles/32337438839565-What-s-included-in-Zapier-s-Free-plan) needs a paid Zapier plan.
 
-| `event` | Sent when |
-| --- | --- |
-| `lead.captured` | A visitor leaves an email or phone number, with Sales Automation on |
-| `conversation.escalated` | A conversation is handed to your team |
-| `booking.created` | A visitor books a meeting in the chat |
-| `message.created` | The visitor sends a message, or the chatbot replies |
+## 1. Create an API key
 
-Add a **Filter by Zapier** step right after the trigger, such as **Event** exactly matches `lead.captured`, so the rest of the Zap runs only for that event. See [Webhooks](/developers/webhooks#payload-by-event) for every field each event carries.
+Zapier signs in to CustomerGPT with an API key. Only the workspace admin can create one. If that's not you, ask your admin for a key.
 
-## Example Zaps
+1. In the [CustomerGPT dashboard](https://dashboard.customergpt.ai), open **Integrations** in the sidebar and find the **Zapier** card.
+2. Click **Create API key**. **Role Permissions** opens at **Public API Keys**, with the key name **Zapier** filled in.
+3. Click **+ Create key**.
+4. Click **Copy key**, and keep the key somewhere safe until you've pasted it into Zapier. It starts with `cgpt_`.
+5. Click **I've saved the key**.
 
-- **New leads to a spreadsheet.** Filter on `lead.captured`, then add a row to Google Sheets with `payload.visitorEmail`, `payload.visitorPhone`, and the answers in `payload.salesProfile.fields`.
-- **Handoffs to your team chat.** Filter on `conversation.escalated`, then post to a Slack channel. Include `payload.conversationId` so someone can find the conversation in **Chat History**.
-- **Bookings to your CRM.** Filter on `booking.created`, then create a deal from `payload.attendeeEmail` and `payload.startTime`.
+<Warning>
+  The full key is shown only once. If you lose it, create a new one.
+</Warning>
+
+## 2. Add CustomerGPT to Zapier
+
+Back on the **Zapier** card in **Integrations**, click **Add to Zapier**. Zapier opens with an invitation to the CustomerGPT app. Sign in to Zapier if it asks you to, then click **Accept Invite & Build a Zap**.
+
+<Note>
+  The app is invite-only for now, so Zapier's app search doesn't show CustomerGPT until you accept the invite. You do this once per Zapier account. After that, CustomerGPT appears in the search with an **Invite Only** label.
+</Note>
+
+## 3. Build your first Zap
+
+This Zap adds the tag `new-lead` to the conversation of every new lead. It uses only CustomerGPT, so there's no other app to connect, and it fits Zapier's Free plan. It starts with a trigger, so your CustomerGPT plan has to be Scale or above. On Growth, use the same clicks for one of the [recipes that start with another app](#answer-form-questions-with-the-chatbot).
+
+### Make a test lead
+
+Zapier sets up a Zap with real data, so your chatbot needs at least one lead. If it already has some, go to the next step.
+
+1. In CustomerGPT, select your chatbot and open **Sales Automation**. Check that it's on: the button at the top says **Turn off sales automation**. It's on by default.
+2. Open **My Chatbots** and click **Copy** next to the **Widget ID** on your chatbot's card.
+3. In a private (incognito) window, open your widget's test page with that ID: `https://widget.customergpt.ai/?widgetId=YOUR_WIDGET_ID`.
+4. Write as a visitor would, with a name and an email address. For example: `Hi, I'm Jane Doe, jane@example.com. What does it cost?`
+5. Wait for the chatbot to answer.
+
+### Set up the trigger
+
+1. In Zapier, click **+ Create** in the left sidebar and choose **Zaps**. Zapier's own help calls it **Zap workflows**. The Zap editor opens with two empty steps, **Trigger** and **Action**.
+2. Click **Trigger**, search for **CustomerGPT** and select it. A panel opens on the right with three tabs: **Setup**, **Configure** and **Test**.
+3. In **Setup**, open **Trigger event** and choose **New Lead**.
+4. Next to **Account**, click **Sign in**. In the window that opens, paste your key into **API Key** and confirm. The account now shows the email address of your CustomerGPT workspace. Click **Continue**.
+5. In **Configure**, pick your chatbot under **Chatbot**. If you leave it empty, the Zap runs for every chatbot in your workspace. Click **Continue**.
+6. In **Test**, click **Test trigger**. Zapier loads up to three of your most recent leads. Select one, check that the name and email are right, and click **Continue with selected record**.
+
+If Zapier says **No lead found**, see [Troubleshooting](#the-test-finds-no-lead).
+
+### Add the action
+
+1. Click **Action**, then search for **CustomerGPT** and select it.
+2. In **Setup**, open **Action event** and choose **Update Conversation**. Under **Account**, select the account you've just connected. Click **Continue**.
+3. In **Configure**, pick the same chatbot under **Chatbot**.
+4. Tell the Zap to use the lead's own conversation. Next to **Conversation**, click the three-dot menu and choose **Custom**. Then, in the list of data from the **New Lead** step, pick **Conversation ID**. If the list isn't open, click **+** in the field.
+5. Under **Tags to add**, type `new-lead`. Leave the other fields as they are and click **Continue**.
+6. In **Test**, click **Test step**. The **Data out** tab shows the conversation with `new-lead` among its **Tags**. You may also see a tag that CustomerGPT adds itself, such as `🟡 WARM_LEAD`.
+
+<Warning>
+  Testing an action does it for real. **Test step** changes the conversation, sends the reply to the visitor, or adds the answer, just like a live run.
+</Warning>
+
+You may see the notice **Possible Zap loop detected**, because the trigger and the action are in the same app. It's harmless in this Zap: a conversation becomes a lead only once, so tagging it can't start the Zap again.
+
+### Publish and check a live run
+
+1. Click **Publish** in the top right. The Zap is now on.
+2. Close your private window, open a new one, and write to the chatbot with a name and an email again. It has to be a new conversation, because each conversation becomes a lead only once.
+3. In Zapier, open **Zap history**. Your Zap is listed with the status **Successful**. Click the run to see what each step received and returned.
+
+That's a working Zap. The tags are stored with the conversation, but the dashboard doesn't show them yet. To list and filter by them, use the [CLI](/conversations/review-conversations#tags-and-bulk-changes).
+
+## Use data from an earlier step
+
+What makes a Zap useful is passing data along: the lead's email into a spreadsheet, or the conversation into a reply. Zapier calls this mapping.
+
+- **In a text field**, such as **Reply** or **Question**, click **+** in the field and pick a value from an earlier step. You can mix values with your own text.
+- **In a dropdown**, such as **Conversation** or **Chatbot**, a value you pick from the list is the same in every run. To use the one from the trigger, click the three-dot menu next to the field, choose **Custom**, and pick **Conversation ID** or **Chatbot ID**.
+
+The list offers the fields of the record you selected in the trigger's **Test** tab. If a field is missing, go back to that tab, click **Find new records**, and select a record that has it.
 
 <Tip>
-  `message.created` fires twice per exchange, once for the visitor and once for the chatbot. Skip it unless you really need every message: it can use up your Zapier tasks quickly.
+  If you left **Chatbot** empty in the trigger, map the action's **Chatbot** to **Chatbot ID** from the trigger. Otherwise the action looks for the conversation in the wrong chatbot.
 </Tip>
 
-## From Zapier to CustomerGPT
+## Triggers
 
-To have a Zap change something in CustomerGPT, such as adding a custom response from a form, add a **Webhooks by Zapier → POST** action that calls the [Actions API](/api-reference/introduction). Send your [API key](/api-reference/authentication) in the `X-Api-Key` header and `"confirm": true` in the body. This needs a plan with API access.
+Both triggers are instant: CustomerGPT tells Zapier as soon as the event happens. They have one optional field, **Chatbot**. Leave it empty to include every chatbot in your workspace.
+
+Both send these fields. A value the visitor hasn't given is empty.
+
+| Field | What it holds |
+| --- | --- |
+| **Occurred at** | When the event happened |
+| **Chatbot ID**, **Chatbot name** | The chatbot the visitor wrote to |
+| **Conversation ID** | The conversation, for **Send Reply** and **Update Conversation** |
+| **Visitor name**, **Visitor first name**, **Visitor last name** | The name, if the visitor gave one |
+| **Visitor email**, **Visitor phone** | The contact details the visitor typed |
+| **Lead score**, **Lead score reason** | `hot`, `warm` or `cold`, and why. See [Lead scores](/leads/collect-leads#lead-scores) |
+| **Lead status** | `collecting` while questions are open, then `qualified` or `unqualified` |
+| **Source page** | The page the conversation started on, such as `/pricing` |
+| **Answers** | The visitor's answers to your [qualification questions](/leads/collect-leads#settings), one value for each **Field key**, such as `company` or `team_size` |
+
+### New Lead
+
+Runs when a visitor leaves an email address or phone number in a conversation for the first time, with [Sales Automation](/leads/collect-leads) on.
+
+- **Once per conversation.** If the visitor adds a phone number or answers more questions later, the Zap doesn't run again. **Answers** holds what they had said by the time they left their contact details.
+- **Only while the chatbot is answering.** If the visitor leaves their contact details while someone on your team has the conversation, the Zap runs later, if the visitor writes again after the chat goes back to the chatbot.
+
+### New Handoff
+
+Runs when a conversation is handed over to your team: the visitor clicks **Speak to a Human Agent**, or Sales Automation passes the chat on. See [How a conversation reaches your team](/conversations/take-over-a-conversation#how-a-conversation-reaches-your-team).
+
+- It also sends **Last message**: the last thing the visitor wrote, up to 2,000 characters. It's empty if they asked for a person before writing anything.
+- It can run again for the same conversation, if the chat goes back to the chatbot and is handed over once more.
+- It doesn't run when you click **Take Over Chat** yourself, or when a Zap sets **Answered by** to **Your team**.
+
+## Actions
+
+Every action has a required **Chatbot** field. The others are listed below.
+
+### Ask Chatbot
+
+Asks your chatbot a question and returns the answer, based on the same knowledge it uses on your website.
+
+| Field | What to enter |
+| --- | --- |
+| **Question** (required) | Up to 10,000 characters, for example the text of an incoming email |
+
+**Returns:** **Question** and **Answer**, to use in a later step.
+
+- Each answer counts as one message of your plan, including the ones you get with **Test step**.
+- Every question stands on its own. The chatbot doesn't remember earlier questions from the Zap, and the exchange doesn't appear in **Chat History**.
+- With Sales Automation on, the answer can end with a qualification question, as in the chat.
+
+### Send Reply
+
+Sends a message from your team to the visitor. They see it in the chat at once, or in the channel they wrote from, such as Slack or Telegram.
+
+| Field | What to enter |
+| --- | --- |
+| **Conversation** (required) | The conversation to reply in. The list shows the visitor's name, email and start date, the most recently active first. It stays empty until you choose a chatbot |
+| **Reply** (required) | Up to 4,000 characters |
+
+**Returns:** the reply's **ID**, **Conversation ID**, **Sender** and **Reply**.
+
+The conversation must already be handed over to your team, as it is after a **New Handoff**. In any other conversation, first add an **Update Conversation** step that sets **Answered by** to **Your team**. Replies don't count toward your monthly messages.
+
+### Update Conversation
+
+Changes one conversation. Fill in at least one of the optional fields. The ones you leave empty stay as they are.
+
+| Field | What to enter |
+| --- | --- |
+| **Conversation** (required) | The conversation to change |
+| **Status** | **Open** or **Closed** |
+| **Answered by** | **Your team** pauses the chatbot in this conversation. **Chatbot** hands it back |
+| **Tags to add**, **Tags to remove** | One tag per line, up to 20 in each field. A tag has up to 50 characters and no commas |
+
+**Returns:** the conversation's **ID**, **Status**, **Answered by** (`human` or `ai`) and all its **Tags**.
+
+Adding a tag that's already there, or removing one that isn't, changes nothing. The same tag can't be in both fields.
+
+### Create Custom Response
+
+Adds a [custom response](/knowledge/custom-responses): a question, and the exact answer your chatbot gives to it.
+
+| Field | What to enter |
+| --- | --- |
+| **Question** (required) | Up to 500 characters |
+| **Answer** (required) | Up to 4,000 characters |
+
+**Returns:** **ID**, **Question**, **Answer**, **Created at** and **Updated at**.
+
+A chatbot can have up to 200 custom responses, and each question only once. The step fails if the question already has an answer. To change or delete a custom response, use the [CLI](/knowledge/custom-responses#manage-custom-responses-with-the-cli).
+
+### Create Knowledge Source
+
+Adds a source to your [knowledge base](/knowledge/add-text) and trains the chatbot on it.
+
+| Field | What to enter |
+| --- | --- |
+| **Name** (required) | Up to 100 characters |
+| **Source** (required) | **Text** or **Page of your website** |
+| **Text** (required for **Text**) | Up to 50,000 characters |
+| **Page URL** (required for **Page of your website**) | A public page of your own website. Only this page is added: links on it aren't followed, and text that JavaScript loads isn't read |
+
+**Returns:** **ID**, **Name**, **Training job ID** and **Training status**.
+
+- Training goes on after the step finishes, so **Training status** is usually `pending`. Follow it in **Knowledge Base**, under **Trained Knowledge Sources**.
+- Every run adds a new source. It doesn't update an earlier one with the same name.
+- Up to three sources can train at the same time in a workspace. The next one fails until one of them finishes.
+- The text counts toward the content your [plan](/account/plans-and-billing#plans) includes.
+
+## More recipes
+
+Each recipe uses the same clicks as [your first Zap](#3-build-your-first-zap): choose the app and the event, connect the account, fill in **Configure**, test, and publish.
+
+### Add new leads to a spreadsheet
+
+You need a Google Sheets file with a header row: Date, Name, Email, Phone, Score, Page.
+
+1. **Trigger:** CustomerGPT, **New Lead**.
+2. **Action:** Google Sheets, **Create Spreadsheet Row**. Choose the spreadsheet and the worksheet. Your columns then appear as fields.
+3. Map each column with **+**:
+
+| Column | Field from New Lead |
+| --- | --- |
+| Date | **Occurred at** |
+| Name | **Visitor name** |
+| Email | **Visitor email** |
+| Phone | **Visitor phone** |
+| Score | **Lead score** |
+| Page | **Source page** |
+
+To get an email instead, use Gmail's **Send Email** action. Put your own address in **To**, and the same fields in the body.
+
+### Tell your team about a handoff in Slack
+
+While a conversation waits for your team, the chatbot doesn't answer. This Zap makes sure somebody notices.
+
+1. Make a test handoff: open your widget's test page, write a message, and click **🎧** in the chat header.
+2. **Trigger:** CustomerGPT, **New Handoff**.
+3. **Action:** Slack, **Send Channel Message**. Choose the **Channel**, and write the **Message Text**. Replace the words in brackets with fields from the trigger:
+
+```text
+A visitor is waiting for a person in [Chatbot name]
+Visitor: [Visitor name], [Visitor email]
+Last message: [Last message]
+Reply in Chat History, in the conversation marked LIVE
+```
+
+For Microsoft Teams, Discord or another team chat, choose that app and its action for sending a message.
+
+### Answer form questions with the chatbot
+
+The chatbot writes a first answer to each question from a form, and you check it before it goes out. This Zap has two actions, so it needs a paid Zapier plan. It works on the CustomerGPT Growth plan.
+
+1. **Trigger:** Google Forms, **New Form Response**. Choose the form.
+2. **Action:** CustomerGPT, **Ask Chatbot**. Pick your chatbot, and map **Question** to the question from the form.
+3. **Action:** Gmail, **Create Draft**. Map **To** to the email address from the form, write a subject, and map the body to **Answer** from the **Ask Chatbot** step.
+
+Read the draft in Gmail, change it if you need to, and send it.
+
+To ask on a schedule instead, for example to check every morning that the chatbot still gives the right price, start with **Schedule by Zapier** and **Every Day**. Write the question yourself, and send **Answer** to your team chat.
+
+### Add answers from a form
+
+Let your team add answers without opening the dashboard. This Zap has one action, and it works on the CustomerGPT Growth plan.
+
+1. **Trigger:** Google Forms, **New Form Response**, for a form with two fields: the question and the answer.
+2. **Action:** CustomerGPT, **Create Custom Response**. Pick your chatbot, and map **Question** and **Answer** to the two fields.
+
+Give the form only to people you trust: the chatbot repeats these answers to visitors word for word.
+
+## Manage your Zaps
+
+- **Turn a Zap off.** Use the switch at the top of the Zap editor. CustomerGPT stops sending events to it right away. Leads and handoffs that happen while a Zap is off aren't sent later.
+- **Change a Zap.** Open it and click **Edit Zap**. You work on a draft while the published version keeps running. Click **Publish** to replace it.
+- **See what ran.** **Zap history** lists every run, with the data each step received and returned.
+
+### Replace the API key
+
+Follow this order, so your Zaps keep working until the new key takes over:
+
+1. Create a new key under **Role Permissions → Public API Keys**.
+2. In Zapier, open **App Connections**, go to the **Apps** tab and select CustomerGPT. Click the menu next to the connection, choose **Replace connection**, and paste the new key. If the connection is marked as expired, click **Reconnect** instead. See [Manage your app connections](https://help.zapier.com/hc/en-us/articles/8496290788109-Manage-your-app-connections).
+3. Turn every Zap that starts with **New Lead** or **New Handoff** off and on again. Until you do, it still depends on the old key.
+4. Back in CustomerGPT, click **Revoke** next to the old key.
+
+## Limits
+
+| What | Limit |
+| --- | --- |
+| Zaps with a CustomerGPT trigger that are on at the same time | 100 per workspace |
+| Requests from Zapier | 120 per minute for each API key |
+| Chatbot answers | Your plan's [monthly messages](/account/plans-and-billing#plans). Only **Ask Chatbot** uses them |
+
+Zapier counts its own usage in tasks. Each action that succeeds uses one task. Triggers and tests in the editor use none. See [How task usage is measured](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier).
+
+## Troubleshooting
+
+### CustomerGPT isn't in Zapier's app search
+
+The invite hasn't been accepted in this Zapier account. Check which Zapier account you're signed in to, then click **Add to Zapier** on the **Zapier** card in **Integrations** and accept the invite.
+
+### The test finds no lead
+
+Zapier says **No lead found** when none of the conversations in the chatbot you chose has become a lead yet.
+
+1. Check that [Sales Automation](/leads/collect-leads) is on for that chatbot.
+2. [Make a test lead](#make-a-test-lead) and wait for the chatbot's answer.
+3. Click **Test trigger** again. Do the same after you change **Chatbot** in **Configure**: the test has to run once more for the new chatbot.
+
+**Test saved settings** in **Sales Automation** doesn't create leads. Use the widget's test page or your own website.
+
+### The test of New Handoff finds nothing
+
+The test shows only conversations that are with your team right now. Open your widget's test page, write a message, click **🎧** in the chat header, and test again.
+
+### The Zap ran once and then stopped reacting
+
+**New Lead** runs once per conversation, and the widget continues the same conversation when you come back. Close all private windows, open a new one, and start again.
+
+### A real lead didn't start the Zap
+
+1. Check that the Zap is on, and that **Chatbot** in the trigger is the chatbot the visitor wrote to.
+2. Check that Sales Automation is on, and that nobody on your team had taken over the conversation.
+3. Select the chatbot in CustomerGPT, open **Sales Automation**, and look for **Zapier** under **Recent deliveries**. CustomerGPT tries a failed delivery up to 8 times, and you can send it again with **Retry**. If it says `delivered`, look for the run in **Zap history**.
+
+### The API key is rejected
+
+**"This CustomerGPT API key is invalid or was revoked"** means the key was mistyped or revoked. Copy the whole key, including `cgpt_`. If you no longer have it, [create a new one](#1-create-an-api-key) and reconnect the account.
+
+### The plan doesn't include it
+
+- **"API Access Denied"** when you connect or run an action: the workspace needs the Growth plan or above.
+- **"Webhook Integration Denied"** when you test or turn on a trigger: triggers need the Scale plan or above.
+
+If a workspace moves from Scale to a smaller plan, **New Lead** and **New Handoff** stop without an error in Zapier. See [Plans and billing](/account/plans-and-billing).
+
+### The conversation isn't found
+
+**"Conversation not found"** or **"Some conversations do not belong to this chatbot"** means that **Chatbot** and **Conversation** in the action don't match. Map **Conversation** to **Conversation ID**, not to a name or an email. If the trigger covers every chatbot, map **Chatbot** to **Chatbot ID** as well.
+
+### Send Reply says to hand the conversation to a human first
+
+The chatbot is still answering this conversation. Add an **Update Conversation** step before **Send Reply**, and set **Answered by** to **Your team**.
+
+### Zapier warns about a possible Zap loop
+
+**Possible Zap loop detected** appears when the trigger and an action are in the same app. CustomerGPT's actions never start **New Lead** or **New Handoff**, so you can ignore it in a Zap that uses only these steps.
+
+Still stuck? Email [support@customergpt.ai](mailto:support@customergpt.ai) with the name of the step and the error text. Don't send your API key.
+
+## Keep your key safe
+
+An API key has full access to your workspace. Treat it like a password.
+
+- Use a separate key for Zapier, so you can revoke it without breaking anything else.
+- Paste it only into Zapier's sign-in window. Don't put it in a Zap's fields, an email or a chat.
+- If it leaks, or you stop using Zapier, click **Revoke** next to it under **Role Permissions → Public API Keys**. Zaps that use it stop right away: no more events are sent, and actions fail.
+
+## Bookings and other events
+
+The app has no trigger for booked meetings or for single messages. For those, use [webhooks](/developers/webhooks) with **Webhooks by Zapier**, which needs a paid Zapier plan:
+
+1. In Zapier, choose **Webhooks by Zapier** as the trigger and **Catch Hook** as the event. Copy the webhook URL from the **Test** tab.
+2. In CustomerGPT, select your chatbot and open **Sales Automation**. Under **External integration (Webhook)**, paste the URL into **Destination webhook URL** and click **Save integration**.
+3. All [four events](/developers/webhooks#events) arrive at this URL. Add a **Filter** step, so the Zap continues only when **Event** is the one you want, such as `booking.created`.
+
+Zaps you built this way before the app existed keep working.
