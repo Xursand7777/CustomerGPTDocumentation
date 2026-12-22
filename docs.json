@@ -120,6 +120,7 @@
             "group": "Sales and automation",
             "pages": [
               "integrations/hubspot",
+              "integrations/stripe",
               "integrations/zapier"
             ]
           }
