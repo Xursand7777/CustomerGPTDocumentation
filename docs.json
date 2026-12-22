@@ -61,6 +61,9 @@
               "install/webflow",
               "install/wix",
               "install/squarespace",
+              "install/framer",
+              "install/weebly",
+              "install/bubble",
               "install/prestashop"
             ]
           },
