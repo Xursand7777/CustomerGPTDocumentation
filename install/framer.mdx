@@ -1,0 +1,61 @@
+---
+title: "Install on Framer"
+description: "Add the CustomerGPT chat bubble to a Framer site with the CustomerGPT plugin or Custom Code."
+---
+
+The [CustomerGPT plugin](https://www.framer.com/marketplace/plugins/customergpt/) from the Framer Marketplace adds the chat bubble to every page of your Framer site, with no code to copy. If you'd rather paste the script yourself, see [Without the plugin](#without-the-plugin).
+
+## Add it with the plugin
+
+1. **Publish** your site. **Connect CustomerGPT** stays disabled until the site has been published once.
+2. On the [plugin's Marketplace page](https://www.framer.com/marketplace/plugins/customergpt/), click **Open Plugin**.
+3. Click **Connect CustomerGPT**. The CustomerGPT dashboard opens in your browser. Sign in or create a free account.
+4. Pick the chatbot this site should use, or **Create a new widget**. A new widget gets your published site's address.
+5. Keep **Learn from acme.com now (up to 50 pages)** ticked, with your site's address in place of `acme.com`, so CustomerGPT reads your public pages in the background and answers from them. Then click **Connect acme.com**.
+6. Back in Framer, the plugin has added the chat to every page. Publish again to show it to visitors.
+
+Open your published site. The bubble appears in the bottom-right corner. Framer doesn't run custom code in its preview, so the bubble doesn't show there.
+
+Already have a chatbot? In the plugin, click **Have a Widget ID? Paste it instead** and paste your Widget ID or the whole embed code.
+
+### Plugin settings
+
+Under **When the chat loads**, pick **As soon as the page opens**, **After the page loads (faster)** or **After a delay**, then click **Save changes**. To take the chat off your site, click **Remove**. Publish after either change.
+
+The chatbot's name, welcome message and color are set in **Customizer**, and its answers come from **Knowledge Base**. Changes there show on your site without publishing it again.
+
+## Without the plugin
+
+Copy the **HTML Script** code from **Customizer → Get Embed Code** first. See [Add the chatbot to your website](/install/add-to-your-website).
+
+1. In Framer, open **Project Settings** and select the **Custom Code** tab.
+2. Click **Add Script**, or the **+** icon if you already have scripts.
+3. Give the script a name, such as `CustomerGPT chat`.
+4. Set **Placement** to **End of `<body>`**, **Page** to **All** and **Run** to **Once**.
+5. Paste the embed code and save the script.
+6. Publish the site.
+
+To show the chat on some pages only, select those pages under **Page** instead of **All**.
+
+Use the plugin or Custom Code, not both, so there's one place to change or remove the chat.
+
+## Your framer.app address
+
+Framer publishes your site on an address of its own, such as `acme.framer.app`, until you connect your domain.
+
+The widget loads only on the domain you entered as **Website Domain Link**. A chatbot created for `acme.framer.app` doesn't load on `acme.com`, and the other way round. If you plan to use your own domain, connect it before you create the chatbot. See [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
+
+<Note>
+  On sites with the "Made in Framer" badge, the badge sits in the same corner and covers part of the bubble. Framer removes the badge when you connect a custom domain or move the site to a paid plan, and publish again.
+</Note>
+
+## Train the chatbot on your Framer content
+
+**Connect CustomerGPT** starts a crawl of your site's public pages. To add more pages, or if you pasted the code yourself, crawl your site from **Knowledge Base**, as described in [Add your website](/knowledge/add-your-website).
+
+## If the bubble doesn't appear
+
+- **Preview:** open the published site, not Framer's preview.
+- **Not published:** publish again after you add the plugin or change the script.
+- **Domain:** check that the chatbot's **Website Domain Link** matches the address your visitors use.
+- **Anything else:** see [Troubleshooting](/install/add-to-your-website#troubleshooting).
