@@ -1,6 +1,6 @@
 ---
 title: "MCP server"
-description: "Let Claude, ChatGPT, Cursor or VS Code create, train and manage your chatbots over the Model Context Protocol."
+description: "Let Claude, ChatGPT, Cursor, VS Code, OpenClaw or Hermes create, train and manage your chatbots over the Model Context Protocol."
 ---
 
 The CustomerGPT MCP server gives an AI assistant the same actions as the [API](/api-reference/actions/overview). The assistant can create chatbots, train them on your website, test answers, read conversations and leads, and give you the embed code.
@@ -18,6 +18,31 @@ https://api.customergpt.ai/api/mcp
 Nothing to install. On the sign-in page, choose what to allow: **Read and make changes**, or **Read only**. With read-only access the assistant gets the read tools and can't change anything.
 
 Demo tools that work without an account are at `https://api.customergpt.ai/api/mcp/public`.
+
+### OpenClaw
+
+Add the server, then sign in:
+
+```bash
+openclaw mcp add customergpt --url https://api.customergpt.ai/api/mcp --transport streamable-http --auth oauth --oauth-scope "agents:read agents:write"
+openclaw mcp login customergpt
+```
+
+Your next message to the agent can use CustomerGPT.
+
+To check the connection, run `openclaw mcp doctor customergpt --probe`. See the [OpenClaw MCP docs](https://docs.openclaw.ai/tools/mcp) for other settings.
+
+### Hermes
+
+Add the server:
+
+```bash
+hermes mcp add customergpt --url https://api.customergpt.ai/api/mcp --auth oauth
+```
+
+Hermes opens the sign-in page, then lists the tools so you can pick which ones the agent sees. Start a new session, or run `/reload mcp` in the current one, to use them.
+
+To check the connection, run `hermes mcp test customergpt`. See the [Hermes MCP docs](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp) for other settings.
 
 ## Option 2: local server
 
