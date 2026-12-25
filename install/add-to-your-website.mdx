@@ -28,11 +28,11 @@ On any other site, follow the steps below.
 
 ## Copy the embed code
 
-1. In **My Chatbots**, click your chatbot. The dashboard selects it and opens **Customizer**.
-2. Scroll to **Get Embed Code**.
-3. Choose a tab and click **Copy Code**.
+1. In **Chatbots**, click your chatbot. The dashboard selects it and opens **Chat widget**.
+2. Open the **Embed** tab.
+3. Choose a kind of code and click **Copy Code**.
 
-| Tab | Use it when |
+| Code | Use it when |
 | --- | --- |
 | **HTML Script** | You want the chat bubble in the corner of every page. Start here. |
 | **Lazy HTML** | Same bubble, but it loads only after the page has finished loading. Use it if page speed scores matter to you. |
@@ -90,20 +90,31 @@ The iframe fills its container, so give the container a height, for example `hei
 ## Where the widget is allowed to load
 
 <Warning>
-  The widget works only on the domain you entered as **Website Domain Link** when you created the chatbot, and on its subdomains. On any other site, the chat panel shows **Embedding not allowed on this origin.**
+  The widget works only on the domain you entered as **Website** when you created the chatbot, and on its subdomains. On any other site, the chat panel shows **Embedding not allowed on this origin.**
 </Warning>
 
 - With `https://acme.com`, the widget works on `acme.com`, `www.acme.com`, and `help.acme.com`.
 - With `https://www.acme.com`, it works on `www.acme.com` but not on `acme.com`. If your site answers on both, enter the domain without `www`.
 - It always works on `localhost` and `127.0.0.1`, so you can test before you publish.
 
-The dashboard has no field for changing the domain yet. With the CLI (plans with API access), run:
+### Change the domain
+
+The domain is set in the first step of the chatbot's setup. The workspace administrator can open that step again on any plan:
+
+1. Select your chatbot, open **Chatbot settings**, and click **Copy** next to **Chatbot ID**.
+2. Open this address, with your ID in place of `BOT_ID`:
+
+   ```text
+   https://dashboard.customergpt.ai/#/setup?bot=BOT_ID&step=website
+   ```
+
+3. Change **Website** and click **Continue**. You can leave the setup then with **Finish later**.
+
+With the CLI (plans with API access), run:
 
 ```bash
 customergpt chatbots update BOT_ID --url https://acme.com --yes
 ```
-
-On other plans, email [support@customergpt.ai](mailto:support@customergpt.ai).
 
 ## Content Security Policy
 
@@ -123,9 +134,9 @@ frame-src https://widget.customergpt.ai;
     - An error that mentions Content Security Policy means your CSP blocks the widget. See [Content Security Policy](#content-security-policy).
   </Accordion>
   <Accordion title="The panel says Embedding not allowed on this origin">
-    The page's domain doesn't match the chatbot's **Website Domain Link**. See [Where the widget is allowed to load](#where-the-widget-is-allowed-to-load).
+    The page's domain doesn't match the chatbot's **Website**. See [Where the widget is allowed to load](#where-the-widget-is-allowed-to-load).
   </Accordion>
   <Accordion title="The bot greets visitors with “Hello! I am CustomerGPT” instead of my welcome message">
-    The widget couldn't load your chatbot's settings, usually because the Widget ID in the code is wrong. Copy the code again from **Customizer**.
+    The widget couldn't load your chatbot's settings, usually because the Widget ID in the code is wrong. Copy the code again from **Chat widget → Embed**.
   </Accordion>
 </AccordionGroup>

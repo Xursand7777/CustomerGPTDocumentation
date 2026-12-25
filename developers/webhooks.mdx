@@ -14,7 +14,7 @@ Webhooks are available on the Scale plan and above.
 3. Enter a **Signing secret**: a long random string that only you and the receiver know.
 4. Click **Save integration**.
 
-The same two fields are also in **Customizer**, under **Outgoing Webhooks**, where **Generate Secret** creates a secret for you. Both places change the same settings. The webhook works whether Sales Automation is on or off.
+The same two fields are also in **Chatbot settings**, under **Webhooks**, where **Generate Secret** creates a secret for you and **Save** applies your changes. Both places change the same settings. The webhook works whether Sales Automation is on or off.
 
 <Warning>
   Always set a signing secret. Without one, webhooks arrive without the `x-customergpt-signature` header, so nothing proves that a request came from CustomerGPT.

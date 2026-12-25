@@ -3,7 +3,7 @@ title: "Install on Wix"
 description: "Add the CustomerGPT chat bubble to a Wix site."
 ---
 
-Before you start, copy the **HTML Script** code from **Customizer → Get Embed Code**. See [Add the chatbot to your website](/install/add-to-your-website).
+Before you start, copy the **HTML Script** code from **Chat widget → Embed**. See [Add the chatbot to your website](/install/add-to-your-website).
 
 <Note>
   Wix runs custom code only on a published site with a connected domain, and connecting a domain needs a Wix Premium plan.
@@ -41,13 +41,13 @@ In step 5, choose **Choose specific pages** instead of **All pages**, and pick t
 
 ## Your connected domain
 
-The widget loads only on the domain you entered as **Website Domain Link**. Enter your Wix site's connected domain there, the address your visitors see. See [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
+The widget loads only on the domain you entered as the chatbot's **Website**. Enter your Wix site's connected domain there, the address your visitors see. See [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
 
 Wix keeps custom code per domain. If you connect a different domain to your site, Wix deletes your code snippets: add the embed code again, and change the chatbot's domain to the new one.
 
 ## Train the chatbot on your Wix content
 
-Crawl your site from **Knowledge Base**, as described in [Add your website](/knowledge/add-your-website). Wix publishes a sitemap index at `/sitemap.xml`, and with the CLI you can train on the pages it lists, including those in the sitemaps it points to:
+Crawl your site under **Data sources → Website**, as described in [Add your website](/knowledge/add-your-website). Wix publishes a sitemap index at `/sitemap.xml`, and with the CLI you can train on the pages it lists, including those in the sitemaps it points to:
 
 ```bash
 customergpt knowledge sitemap add https://acme.com/sitemap.xml --chatbot BOT_ID --max-pages 20 --yes --wait

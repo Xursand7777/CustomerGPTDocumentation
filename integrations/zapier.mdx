@@ -25,8 +25,8 @@ You also need a Zapier account. Zapier's Free plan allows one trigger and one ac
 
 Zapier signs in to CustomerGPT with an API key. Only the workspace admin can create one. If that's not you, ask your admin for a key.
 
-1. In the [CustomerGPT dashboard](https://dashboard.customergpt.ai), open **Integrations** in the sidebar and find the **Zapier** card.
-2. Click **Create API key**. **Role Permissions** opens at **Public API Keys**, with the key name **Zapier** filled in.
+1. In the [CustomerGPT dashboard](https://dashboard.customergpt.ai), open **Channels** in the sidebar and find the **Zapier** card.
+2. Click **Set up**, then **Create API key**. **Team & API keys** opens at **Public API Keys**, with the key name **Zapier** filled in.
 3. Click **+ Create key**.
 4. Click **Copy key**, and keep the key somewhere safe until you've pasted it into Zapier. It starts with `cgpt_`.
 5. Click **I've saved the key**.
@@ -37,7 +37,7 @@ Zapier signs in to CustomerGPT with an API key. Only the workspace admin can cre
 
 ## 2. Add CustomerGPT to Zapier
 
-Back on the **Zapier** card in **Integrations**, click **Add to Zapier**. Zapier opens with an invitation to the CustomerGPT app. Sign in to Zapier if it asks you to, then click **Accept Invite & Build a Zap**.
+Back in **Channels**, click **Set up** on the **Zapier** card, then **Add to Zapier**. Zapier opens with an invitation to the CustomerGPT app. Sign in to Zapier if it asks you to, then click **Accept Invite & Build a Zap**.
 
 <Note>
   The app is invite-only for now, so Zapier's app search doesn't show CustomerGPT until you accept the invite. You do this once per Zapier account. After that, CustomerGPT appears in the search with an **Invite Only** label.
@@ -52,7 +52,7 @@ This Zap adds the tag `new-lead` to the conversation of every new lead. It uses 
 Zapier sets up a Zap with real data, so your chatbot needs at least one lead. If it already has some, go to the next step.
 
 1. In CustomerGPT, select your chatbot and open **Sales Automation**. Check that it's on: the button at the top says **Turn off sales automation**. It's on by default.
-2. Open **My Chatbots** and click **Copy** next to the **Widget ID** on your chatbot's card.
+2. Open **Chatbots** and click **Copy** next to the **Widget ID** on your chatbot's card.
 3. In a private (incognito) window, open your widget's test page with that ID: `https://widget.customergpt.ai/?widgetId=YOUR_WIDGET_ID`.
 4. Write as a visitor would, with a name and an email address. For example: `Hi, I'm Jane Doe, jane@example.com. What does it cost?`
 5. Wait for the chatbot to answer.
@@ -152,7 +152,7 @@ Asks your chatbot a question and returns the answer, based on the same knowledge
 **Returns:** **Question** and **Answer**, to use in a later step.
 
 - Each answer counts as one message of your plan, including the ones you get with **Test step**.
-- Every question stands on its own. The chatbot doesn't remember earlier questions from the Zap, and the exchange doesn't appear in **Chat History**.
+- Every question stands on its own. The chatbot doesn't remember earlier questions from the Zap, and the exchange doesn't appear in **Chat history**.
 - With Sales Automation on, the answer can end with a qualification question, as in the chat.
 
 ### Send Reply
@@ -209,7 +209,7 @@ Adds a source to your [knowledge base](/knowledge/add-text) and trains the chatb
 
 **Returns:** **ID**, **Name**, **Training job ID** and **Training status**.
 
-- Training goes on after the step finishes, so **Training status** is usually `pending`. Follow it in **Knowledge Base**, under **Trained Knowledge Sources**.
+- Training goes on after the step finishes, so **Training status** is usually `pending`. Follow it under **Data sources**.
 - Every run adds a new source. It doesn't update an earlier one with the same name.
 - Up to three sources can train at the same time in a workspace. The next one fails until one of them finishes.
 - The text counts toward the content your [plan](/account/plans-and-billing#plans) includes.
@@ -249,7 +249,7 @@ While a conversation waits for your team, the chatbot doesn't answer. This Zap m
 A visitor is waiting for a person in [Chatbot name]
 Visitor: [Visitor name], [Visitor email]
 Last message: [Last message]
-Reply in Chat History, in the conversation marked LIVE
+Reply in Chat history, in the conversation marked LIVE
 ```
 
 For Microsoft Teams, Discord or another team chat, choose that app and its action for sending a message.
@@ -285,7 +285,7 @@ Give the form only to people you trust: the chatbot repeats these answers to vis
 
 Follow this order, so your Zaps keep working until the new key takes over:
 
-1. Create a new key under **Role Permissions → Public API Keys**.
+1. Create a new key under **Team & API keys → Public API Keys**.
 2. In Zapier, open **App Connections**, go to the **Apps** tab and select CustomerGPT. Click the menu next to the connection, choose **Replace connection**, and paste the new key. If the connection is marked as expired, click **Reconnect** instead. See [Manage your app connections](https://help.zapier.com/hc/en-us/articles/8496290788109-Manage-your-app-connections).
 3. Turn every Zap that starts with **New Lead** or **New Handoff** off and on again. Until you do, it still depends on the old key.
 4. Back in CustomerGPT, click **Revoke** next to the old key.
@@ -304,7 +304,7 @@ Zapier counts its own usage in tasks. Each action that succeeds uses one task. T
 
 ### CustomerGPT isn't in Zapier's app search
 
-The invite hasn't been accepted in this Zapier account. Check which Zapier account you're signed in to, then click **Add to Zapier** on the **Zapier** card in **Integrations** and accept the invite.
+The invite hasn't been accepted in this Zapier account. Check which Zapier account you're signed in to, then open **Set up** on the **Zapier** card in **Channels**, click **Add to Zapier** and accept the invite.
 
 ### The test finds no lead
 
@@ -361,7 +361,7 @@ An API key has full access to your workspace. Treat it like a password.
 
 - Use a separate key for Zapier, so you can revoke it without breaking anything else.
 - Paste it only into Zapier's sign-in window. Don't put it in a Zap's fields, an email or a chat.
-- If it leaks, or you stop using Zapier, click **Revoke** next to it under **Role Permissions → Public API Keys**. Zaps that use it stop right away: no more events are sent, and actions fail.
+- If it leaks, or you stop using Zapier, click **Revoke** next to it under **Team & API keys → Public API Keys**. Zaps that use it stop right away: no more events are sent, and actions fail.
 
 ## Bookings and other events
 

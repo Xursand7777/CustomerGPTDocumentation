@@ -12,25 +12,25 @@ You need:
 - Permission to install apps in your Intercom workspace.
 
 <Note>
-  This page is about answering conversations. To train your chatbot on Intercom Help Center articles, use the **Intercom** card under **Knowledge Bases & Helpdesk Sync**. See [Connect cloud storage and help centers](/knowledge/connect-cloud-storage).
+  This page is about answering conversations. To train your chatbot on Intercom Help Center articles, use the **Intercom Articles** card under **Knowledge sources** in **Channels**. See [Connect cloud storage and help centers](/knowledge/connect-cloud-storage).
 </Note>
 
 ## 1. Connect Intercom
 
-1. In CustomerGPT, select your chatbot and open **Integrations**.
-2. On the **Intercom Messenger** card, set **Intercom workspace region** to where your Intercom workspace is hosted: **United States**, **Europe** or **Australia**. With the wrong region, signing in to Intercom with Google fails.
-3. Click **🔌 Connect Intercom**, sign in to Intercom, and approve access.
+1. In CustomerGPT, select your chatbot and open **Channels**.
+2. Click **Connect** on **Intercom Messenger**, and set **Intercom workspace region** to where your Intercom workspace is hosted: **United States**, **Europe** or **Australia**. With the wrong region, signing in to Intercom with Google fails.
+3. Click **Connect Intercom**, sign in to Intercom, and approve access.
 
 You can also install CustomerGPT from the Intercom App Store. Either way, Intercom sends you back to the CustomerGPT dashboard.
 
 ## 2. Link a chatbot
 
-1. Sign in as the owner of your CustomerGPT workspace. The **Intercom Messenger** panel appears at the top of **Integrations**.
+1. Sign in as the owner of your CustomerGPT workspace. The **Intercom Messenger** panel appears at the top of **Channels**.
 2. In **Chatbot**, pick the chatbot that should answer.
 3. Click **Link chatbot**. The panel shows **Connected to** and your workspace, and the card shows **Answering in** with your workspace name and region.
 
 <Warning>
-  The install works once, and only for 15 minutes after Intercom sends you back. If it runs out, click **🔌 Connect Intercom** again and link a chatbot then.
+  The install works once, and only for 15 minutes after Intercom sends you back. If it runs out, connect **Intercom Messenger** again and link a chatbot then.
 </Warning>
 
 ## 3. Turn off other automatic replies
@@ -47,7 +47,7 @@ Open the Intercom Messenger on your site, start a new conversation, and ask a qu
 - **It steps aside for your team.** When a teammate replies in a conversation, the chatbot stops answering there until the conversation is closed.
 - **Replies come from the admin who installed the app.** The chatbot posts as that Intercom admin. Because of this, that admin's own manual replies don't count as a teammate stepping in. Install the app as a dedicated teammate, such as "AI Assistant", to avoid this.
 - **Email is skipped.** The chatbot doesn't answer conversations that started by email, so it never replies to an auto-responder.
-- **One conversation per Intercom conversation.** Each one appears in **Chat History**, tagged `intercom_bot`. Every answer counts toward your monthly messages.
+- **One conversation per Intercom conversation.** Each one appears in **Chat history**, tagged `intercom_bot`. Every answer counts toward your monthly messages.
 - **Sales Automation applies.** If it's on, the chatbot qualifies and collects contact details in Intercom too. See [Collect leads](/leads/collect-leads).
 
 ### Handing a conversation to your team
@@ -58,11 +58,11 @@ When a conversation is closed and the user writes in it again, the chatbot answe
 
 ### Replying from CustomerGPT
 
-You can also reply from CustomerGPT. Click **Take Over Chat** on the conversation in **Chat History**: the user gets **🎧 A team member has joined and will reply here.**, then each reply you send. Click **Release Chat to AI** to hand it back. See [Take over a conversation](/conversations/take-over-a-conversation).
+You can also reply from CustomerGPT. Click **Take Over Chat** on the conversation in **Chat history**: the user gets **🎧 A team member has joined and will reply here.**, then each reply you send. Click **Release Chat to AI** to hand it back. See [Take over a conversation](/conversations/take-over-a-conversation).
 
 ## Switch chatbots or disconnect
 
-- **Switch chatbots:** click **Reconnect** on the **Intercom Messenger** card and link a different chatbot.
+- **Switch chatbots:** click **Manage** on the **Intercom Messenger** card, then **Reconnect**, and link a different chatbot.
 - **Disconnect:** uninstall CustomerGPT from your installed apps in Intercom.
 
 If your workspace drops below the Growth plan, the chatbot stops answering in Intercom until you upgrade.
