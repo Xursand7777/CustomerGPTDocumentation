@@ -13,14 +13,14 @@ Any conversation can switch from the chatbot to a person on your team. While it'
 
 ## Reply as a person
 
-1. Open **Chat History** and select the conversation. Conversations waiting for a person show **🎧 LIVE**.
+1. Open **Activity → Chat history** and select the conversation. Conversations waiting for a person show **LIVE**.
 2. If the chatbot is still answering, click **Take Over Chat**. The banner changes to **Live Agent Mode Active**: the chatbot is paused and you have control.
 3. Type your reply and press **Enter**, or click **Send Reply**.
 
 The visitor sees your messages as you send them, and the chat header changes to **Live Agent Support**.
 
 <Warning>
-  While a conversation is in live mode, the chatbot doesn't answer at all. If nobody is watching **Chat History**, the visitor waits. CustomerGPT doesn't send email or push notifications for handoffs yet. On the Scale plan and above, a [`conversation.escalated` webhook](/developers/webhooks) can forward each handoff to Slack or your helpdesk through Make, n8n or Zapier.
+  While a conversation is in live mode, the chatbot doesn't answer at all. If nobody is watching **Chat history**, the visitor waits. CustomerGPT doesn't send email or push notifications for handoffs yet. On the Scale plan and above, a [`conversation.escalated` webhook](/developers/webhooks) can forward each handoff to Slack or your helpdesk through Make, n8n or Zapier.
 </Warning>
 
 ## Hand the conversation back
@@ -32,7 +32,7 @@ Click **Release Chat to AI**. The visitor sees **🤖 AI Assistant is back onlin
 Taking over works the same way for conversations that come from [Slack](/integrations/slack), [Telegram](/integrations/telegram), [Zendesk](/integrations/zendesk) and [Intercom](/integrations/intercom):
 
 - When you click **Take Over Chat**, the chat in that channel gets **🎧 A team member has joined and will reply here.**
-- Your replies, from **Chat History** or the CLI, are posted there by the chatbot's account in that channel. The person's messages appear in **Chat History** as usual.
+- Your replies, from **Chat history** or the CLI, are posted there by the chatbot's account in that channel. The person's messages appear in **Chat history** as usual.
 - When you click **Release Chat to AI**, they see **🤖 AI Assistant is back online and ready to assist you!**, and the chatbot answers their next message.
 
 In Zendesk and Intercom, your agents can also take a chat over in the help desk itself, and the chatbot stays quiet there. Each channel's page explains when.
