@@ -112,6 +112,7 @@
           {
             "group": "Help desks and live chat",
             "pages": [
+              "integrations/amocrm",
               "integrations/zendesk",
               "integrations/intercom"
             ]
