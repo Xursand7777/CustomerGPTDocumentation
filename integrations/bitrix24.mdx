@@ -1,0 +1,91 @@
+---
+title: "Connect Bitrix24"
+description: "Let your CustomerGPT chatbot answer customers in Bitrix24 Open Channels and send leads from your other channels to the Bitrix24 CRM."
+---
+
+Once connected, your chatbot works in two ways:
+
+- **It answers in Open Channels**: the Bitrix24 website chat, and the messengers you've connected to Bitrix24. When a customer needs a person, it passes the chat to your operators.
+- **It sends leads to the CRM** from your other channels, such as the chat on your website.
+
+You need:
+
+- The Growth plan or above.
+- A cloud Bitrix24 account, and administrator rights in it.
+
+## 1. Install CustomerGPT in Bitrix24
+
+Install [CustomerGPT from the Bitrix24 Market](https://www.bitrix24.kz/apps/app/customergpt.app3/).
+
+<Note>
+  The app is published in the Bitrix24 Market for Kazakhstan. If the Market in your account doesn't list it, email [support@customergpt.ai](mailto:support@customergpt.ai).
+</Note>
+
+## 2. Connect your account
+
+1. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Bitrix24**.
+2. Enter your **Bitrix24 address**, for example `example.bitrix24.com`.
+3. Click **Connect Bitrix24**, sign in to Bitrix24 as an administrator if asked, and allow access.
+
+You return to **Channels**, and the card shows **Connected** and **Answering in** your Bitrix24 address.
+
+## 3. Attach the bot to an Open Channel
+
+The bot answers only in the Open Channels you attach it to.
+
+1. In Bitrix24, open **Contact Center → Open Channels** and pick a channel.
+2. In its **chatbot settings**, choose the CustomerGPT bot. It has the same name as your chatbot.
+3. Save the channel, and repeat for each one the chatbot should answer.
+
+## Test it
+
+Write to the Open Channel as a customer, for example in the Bitrix24 chat on your website, and check the answer.
+
+## How it works
+
+- **One conversation per dialog.** Each Open Channel dialog appears in **Chat history**. When the customer starts a new dialog, a new conversation begins. Every answer counts toward your monthly messages.
+- **Text only.** The chatbot reads text. A message with only a file is ignored.
+- **Customers only.** Messages from your employees and from other bots aren't answered.
+- **Sales Automation applies.** If it's on, the chatbot qualifies and collects contact details in Bitrix24 too. See [Collect leads](/leads/collect-leads).
+
+### Handing a chat to your operators
+
+With [Sales Automation](/leads/collect-leads) on, the chatbot passes the dialog to the channel's next free operator when the customer writes one of your handoff phrases or asks for a person. It sends its reply first, then stays out of that dialog. Your operator continues in Bitrix24.
+
+If your plan stops including integrations, or the connected chatbot is deleted, customers' messages go to your operators instead of waiting for an answer.
+
+You can also reply from CustomerGPT with **Take Over Chat** in **Chat history**. See [Take over a conversation](/conversations/take-over-a-conversation).
+
+## Leads in the Bitrix24 CRM
+
+Connecting Bitrix24 turns on [Sales Automation](/leads/collect-leads) and **Send leads and qualification summaries to the Bitrix24 CRM** for that chatbot.
+
+When a visitor leaves an email or phone number, CustomerGPT creates a lead in Bitrix24. If the chatbot learns more later in the conversation, it updates the same lead. The lead contains:
+
+- the visitor's name, email, phone and company, as far as they gave them;
+- a summary of their answers to your qualification questions, in the comments.
+
+Chats from Open Channels aren't sent, because Bitrix24 creates those leads itself.
+
+To stop sending leads and keep the chatbot answering, open **Actions → Sales Automation**, turn off **Send leads and qualification summaries to the Bitrix24 CRM**, and click **Save sales settings**.
+
+**Sales Automation → Recent deliveries** shows the status of each lead. A failed delivery is retried automatically, and you can also click **Retry**. Reconnecting Bitrix24 in **Channels** resends the ones that failed.
+
+## Things to know
+
+- **One account per chatbot.** A chatbot answers in one Bitrix24 account, and an account is answered by one chatbot. If you connect the account to another chatbot, that one takes over.
+- **Keep the app installed.** Uninstalling CustomerGPT in Bitrix24 disconnects the chatbot.
+
+## Disconnect
+
+In **Channels**, click **Manage** on **Bitrix24**, then **Disconnect**, and confirm. The bot is deleted from your Bitrix24 account, its Open Channels stop getting answers from the chatbot, and leads no longer go to the CRM. You can connect again at any time.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| The card shows **Connected**, but the chatbot doesn't answer | Attach the bot to the Open Channel, as in [step 3](#3-attach-the-bot-to-an-open-channel). Also check that nobody has taken the chat over. |
+| **Only a Bitrix24 administrator can connect the account** | Ask an administrator of your Bitrix24 to connect it. |
+| **The connect link expired** | Click **Connect Bitrix24** again and allow access within 15 minutes. |
+| **Reconnect needed** | Bitrix24 no longer accepts the connection. Click **Reconnect** and allow access again. |
+| **Bot missing** | The bot was deleted in Bitrix24. Click **Reconnect** to add it back, then check that it's still attached to your Open Channels. |

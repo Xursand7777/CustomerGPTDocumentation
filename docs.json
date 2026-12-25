@@ -48,6 +48,8 @@
           {
             "group": "Customize",
             "pages": [
+              "customize/playground",
+              "customize/actions",
               "customize/widget-appearance",
               "customize/quick-prompts",
               "customize/rate-limits"
@@ -113,7 +115,8 @@
             "group": "Help desks and live chat",
             "pages": [
               "integrations/zendesk",
-              "integrations/intercom"
+              "integrations/intercom",
+              "integrations/bitrix24"
             ]
           },
           {

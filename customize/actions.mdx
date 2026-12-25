@@ -1,0 +1,126 @@
+---
+title: "Let the chatbot take actions"
+sidebarTitle: "Actions"
+description: "Let your chatbot book meetings, message your team in Slack, and call your own API during a conversation."
+---
+
+An action is something the chatbot can do in a conversation besides answering. You describe when to use it, and the chatbot decides during the chat whether it fits. Actions work on your website and in every [channel](/integrations/overview) you've connected.
+
+| Action | What it does | Plan | Needs |
+| --- | --- | --- | --- |
+| **Collect leads** | Asks your qualification questions and saves contacts to **Leads** | Any | Nothing. It's part of [Sales Automation](/leads/collect-leads). |
+| **Book a meeting** | Offers free times from your Cal.com calendar and books the one the visitor confirms | Growth and above | [Cal.com](/leads/book-meetings) connected |
+| **Slack message** | Tells your team in one Slack channel what a visitor needs | Growth and above | [Slack](/integrations/slack) connected |
+| **Custom API request** | Reads from or sends to your own system over HTTPS | Scale and above | An HTTPS API |
+
+Only the workspace administrator sees the **Actions** page.
+
+## Add an action
+
+1. Select your chatbot and open **Actions → All actions** in the sidebar.
+2. Click **Add action**, then **Add** next to the one you want. If the button says **Connect Slack** or **Connect Cal.com**, connect it in **Channels** first, then come back.
+3. Fill in **Name** and **When to use**.
+4. Fill in the settings for that action, described below, and click **Save**.
+
+A new action is on right away. A chatbot can have up to 10 actions, not counting **Collect leads**.
+
+### Write a good "When to use"
+
+The model reads this text to decide when to act, so describe the situation, not the feature:
+
+- **Clear:** "When the visitor asks where their order is and gives its number."
+- **Too vague:** "Order status."
+
+It can be up to 500 characters long.
+
+## Book a meeting
+
+In **Cal.com event type**, choose the event the chatbot should book.
+
+In the conversation, the chatbot:
+
+1. asks for the visitor's name, email and preferred time, and offers times that are free in Cal.com;
+2. shows the exact date, time, name and email;
+3. books only after the visitor confirms them.
+
+It makes one booking per conversation. If the event type needs your approval in Cal.com, the chatbot tells the visitor that the meeting is requested, not final.
+
+With this action on, the chatbot books by asking in the chat instead of opening your Cal.com booking page. Without it, visitors pick a time on the booking page, as described in [Book meetings](/leads/book-meetings).
+
+## Slack message
+
+1. In Slack, open the channel's details and copy the **channel ID** from the bottom of the **About** tab. It looks like `C0123456789`.
+2. Add your Slack app to that channel with `/invite`. Without this, Slack refuses the messages.
+3. In CustomerGPT, paste the ID into **Channel ID**. If you've connected more than one workspace, choose the **Slack workspace** too.
+
+Every message goes to this one channel. It contains the chatbot's name, what the visitor needs, and the chat's ID.
+
+## Custom API request
+
+Use it to look something up in your own system, such as an order's status, or to send something to it, such as a support ticket.
+
+1. In **Request**, choose **GET** or **POST** and enter the URL. It must start with `https://`, use the standard port, and be reachable from the internet.
+2. Under **Headers**, click **Add header** for each one your API needs, for example `Authorization`.
+3. Under **Parameters**, click **Add parameter** for each value the chatbot should take from the conversation. Set its name, its type, whether it's **Required**, and a description such as "The order number, like A-1042".
+4. Under **Test**, enter sample values and click **Send test request**. Check the status and the response.
+5. Click **Save**.
+
+<Warning>
+  **Send test request** sends a real request to your API. With **POST**, it can create or change data.
+</Warning>
+
+With **GET**, parameters go into the query string. With **POST**, they go into a JSON body. For example, a **GET** action with the URL `https://api.example.com/orders` and the parameter `order_id` sends:
+
+```http
+GET https://api.example.com/orders?order_id=A-1042
+```
+
+The chatbot reads the response and answers from it.
+
+### Protect your data
+
+- **Put keys in headers, not in the URL.** Administrators can see the URL. Header values are never shown again after you save them. If you change the URL to another host, you enter them again.
+- **Return only what the visitor may see.** The chatbot can repeat anything in the response. It also doesn't verify who the visitor is, so an order number alone shouldn't unlock personal data.
+- **The model fills in parameters only.** It can't change the URL, the method or the headers.
+
+### Limits
+
+- Up to 10 headers and 10 parameters.
+- Your API has 10 seconds to answer.
+- The chatbot reads the first 6,000 characters of the response.
+- Redirects aren't followed, so enter the final address.
+
+## Test an action
+
+Ask for it in the test chat in [Playground](/customize/playground). Nothing is booked or sent: the chat shows the action's name and the values it would have used.
+
+To see it run for real, ask in the chat on your website.
+
+## Check what ran
+
+**Recent runs**, below the actions, lists the latest 50 runs from real conversations. Check **Failures only** to hide the ones that worked. The chat button opens the conversation.
+
+| Result | Meaning |
+| --- | --- |
+| **Done** | The action worked. |
+| **Failed** | It didn't work. The reason is shown under the action's name, for example that the app isn't in the Slack channel. |
+| **Not confirmed** | The other service didn't confirm the result, so it may have gone through. Check there before you repeat it. |
+| **No result** | The run is still going or was interrupted. Check the other service. |
+
+If an action fails, the chatbot is told so, and it offers the visitor another way to get help.
+
+## Turn off or delete an action
+
+Use the switch on the action's card to turn it off and on. **Edit** changes it, and the trash button deletes it.
+
+A card can also show why an action isn't running:
+
+- **Needs a connection**: Slack or Cal.com was disconnected. Click **Connect**.
+- **Not on your plan**: your plan no longer includes this action. Click **See plans**.
+
+## Things to know
+
+- **Messages.** An answer that uses actions counts as one message toward your monthly limit.
+- **No repeats.** Within one conversation, the chatbot can book, send to Slack or make **POST** requests up to 5 times in total. It doesn't repeat the same request within 10 minutes.
+- **Your team comes first.** While someone has [taken over a conversation](/conversations/take-over-a-conversation), the chatbot runs nothing in it.
+- **Custom responses skip actions.** When a question matches a [custom response](/knowledge/custom-responses), the chatbot sends that answer and runs nothing.
