@@ -1,0 +1,77 @@
+---
+title: "Set how the chatbot answers in Playground"
+sidebarTitle: "Playground"
+description: "Give your chatbot instructions, a tone and a model, and try the changes in a test chat before visitors see them."
+---
+
+**Playground** has the answer settings on one side and a test chat on the other. The test chat uses your settings as they are on the page, so you can try a change before you save it.
+
+Select your chatbot and open **Playground** in the sidebar. It's available on every plan. Team members can open it if their permissions include it; see [Team members](/account/team-members).
+
+## Check the training status
+
+The badge at the top shows whether the chatbot has content to answer from:
+
+| Badge | Meaning |
+| --- | --- |
+| **Trained** | At least one source is ready, and none is training or failed. |
+| **Training** | A source is still being read. Wait for it before you judge the answers. |
+| **Needs attention** | A source failed. Click **Sources** to see which one. |
+| **Not trained** | No source is ready. [Add your website](/knowledge/add-your-website) or another source first. |
+
+## Write instructions
+
+**Instructions** describe the chatbot's role, its style, and what to talk about or avoid. They can be up to 6,000 characters long. If you leave the field empty, the chatbot answers with its default behavior.
+
+To start from an example, click **Support agent**, **Sales assistant** or **Short answers** above the field, then edit the text. **Reset to default** clears the field.
+
+For example:
+
+```text
+You are a customer support agent for an online furniture store.
+- Solve the problem step by step, one step per line.
+- If a question is unclear, ask one short question first.
+- Never promise delivery dates.
+```
+
+Instructions add to the chatbot's built-in rules and don't replace them. The chatbot still takes facts only from your content, so put prices, policies and product details in **Data sources**, not here. See [How answers work](/introduction/how-answers-work).
+
+## Choose a tone
+
+| Tone | How it sounds |
+| --- | --- |
+| **Friendly** (default) | Warm and welcoming, with an emoji now and then. |
+| **Professional** | Formal and polite business language. |
+| **Direct** | Short and to the point, without small talk. |
+
+## Choose a model
+
+**Fast** is the default and is included in every plan. All other models need the Growth plan or above.
+
+| Model | When to use it |
+| --- | --- |
+| **Fast** | Answers quickly. Right for most questions. |
+| **Smart** | Thinks harder about complicated questions, so answers can take longer. |
+| A model from OpenAI, Anthropic, Google, DeepSeek, MoonshotAI, Mistral or Z.ai | When you prefer a specific provider. Answers can take longer than with **Fast**. |
+
+If a provider's model is unavailable, **Fast** answers instead, so the visitor still gets a reply. If you move to a plan without these models, **Fast** answers until you upgrade again.
+
+## Try it in the test chat
+
+1. Type a question in **Ask a test question…** and send it.
+2. Change the instructions, tone or model, and ask again. You don't need to save first.
+3. Click the restart button at the top of the chat to begin a new conversation.
+
+Good to know:
+
+- **Test messages count** toward your monthly messages. They aren't saved to **Chat history**.
+- **Actions don't run.** The chat shows which [action](/customize/actions) would have run, and with what values. If the chatbot can book meetings, the free times it offers are the real ones.
+- **Memory is limited.** The chatbot sees the last 20 messages of a test conversation.
+
+## Save your changes
+
+Click **Save** in the bar at the bottom. Visitors get the new settings only after you save. **Discard** returns to the saved settings.
+
+The settings apply everywhere the chatbot answers: on your website and in every [channel](/integrations/overview).
+
+One thing ignores them: when a question matches a [custom response](/knowledge/custom-responses), the chatbot sends your answer exactly as written.
