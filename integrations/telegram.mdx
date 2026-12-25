@@ -3,7 +3,7 @@ title: "Connect Telegram"
 description: "Run your CustomerGPT chatbot as a Telegram bot that answers from your knowledge base."
 ---
 
-Telegram is set up on the **Integrations** page, available on the Growth plan and above.
+Telegram is set up on the **Channels** page, available on the Growth plan and above.
 
 ## 1. Create a bot in Telegram
 
@@ -13,7 +13,7 @@ Telegram is set up on the **Integrations** page, available on the Growth plan an
 
 ## 2. Connect it to CustomerGPT
 
-1. In CustomerGPT, select your chatbot, open **Integrations**, and click **🔌 Configure** on **Telegram Bot**.
+1. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Telegram**.
 2. Paste the token into **Telegram HTTP API Bot Token**.
 3. Click **Save Settings**.
 
@@ -25,16 +25,16 @@ Open your bot in Telegram, for example `t.me/YourBot`, press **Start**, and ask 
 
 ## How it works
 
-- **One conversation per chat.** Each Telegram chat becomes a conversation in **Chat History**, tagged `telegram`. Every answer counts toward your monthly messages.
+- **One conversation per chat.** Each Telegram chat becomes a conversation in **Chat history**, tagged `telegram`. Every answer counts toward your monthly messages.
 - **Text only.** The chatbot answers text messages. Photos, voice messages and files are ignored.
 - **Groups.** You can add the bot to a group. By default, Telegram only passes a bot the messages that mention it or reply to it, so members ask with `@YourBot`.
 - **Sales Automation applies.** If it's on, the chatbot qualifies and collects contact details in Telegram too.
-- **You can reply yourself.** Click **Take Over Chat** on the conversation in **Chat History** to pause the chatbot in that chat. Your bot sends **🎧 A team member has joined and will reply here.**, then each reply you send. Click **Release Chat to AI** to hand the chat back. See [Take over a conversation](/conversations/take-over-a-conversation).
+- **You can reply yourself.** Click **Take Over Chat** on the conversation in **Chat history** to pause the chatbot in that chat. Your bot sends **🎧 A team member has joined and will reply here.**, then each reply you send. Click **Release Chat to AI** to hand the chat back. See [Take over a conversation](/conversations/take-over-a-conversation).
 
 ## If the bot stops answering
 
-CustomerGPT checks that every update really comes from Telegram, using a secret it registers with Telegram when you save your token. Bots connected before October 13, 2026 don't have that secret yet, so they stopped answering. Click **⚙️ Settings** on the **Telegram Bot** card and **Save Settings** again: the secret is registered, and the bot answers again.
+CustomerGPT checks that every update really comes from Telegram, using a secret it registers with Telegram when you save your token. Bots connected before October 13, 2026 don't have that secret yet, so they stopped answering. Click **Manage** on the **Telegram** card in **Channels**, then **Save Settings** again: the secret is registered, and the bot answers again.
 
 ## Pause or disconnect
 
-Click **Pause Bot** on the **Telegram Bot** card to stop answering, and **Activate Bot** to resume. To retire the bot for good, send `/deletebot` to @BotFather.
+Click **Pause Bot** on the **Telegram** card to stop answering, and **Activate Bot** to resume. To retire the bot for good, send `/deletebot` to @BotFather.

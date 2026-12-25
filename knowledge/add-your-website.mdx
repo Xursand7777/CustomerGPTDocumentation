@@ -5,16 +5,18 @@ description: "Train your chatbot on your site: crawl it from the dashboard, or p
 
 ## Crawl from the dashboard
 
-1. Select your chatbot and open **Knowledge Base** in the sidebar.
-2. Under **Crawl Website Links**, paste a URL and click **Crawl Link**.
-3. The source appears under **Trained Knowledge Sources** as **Syncing**. Wait until it shows **completed**.
+1. Select your chatbot and open **Data sources → Website** in the sidebar.
+2. Paste a URL into **Link to start from** and click **Crawl link**.
+3. The source appears in the list below as **Queued**, then **Training**. Wait until it shows **Trained**. The list refreshes about once a minute.
+
+If it shows **Nothing found**, the crawler found no text at that address. Try another page, or [upload a file](/knowledge/upload-files).
 
 How the crawl works:
 
 - **It runs JavaScript.** The crawler opens your pages in a real browser, so text rendered by JavaScript is included.
 - **It follows links under the URL you enter.** Start at `https://acme.com/help` and it reads `/help/...` pages but not `/blog`. Start at your home page to cover the whole site.
 - **It reads up to 50 pages per crawl.** For a larger site, crawl each section separately, for example `/help`, then `/docs`.
-- **It strips page chrome.** **Remove headers, footers, sidebars, and navigation links** is on by default. It drops `nav`, `header`, `footer` and `aside` elements, and elements with the class `sidebar`, `header` or `footer`, so menus don't end up in answers. Turn it off if important facts live there, such as an address or phone number in the footer.
+- **It strips page chrome.** **Skip headers, footers, sidebars and navigation links** is on by default. It drops `nav`, `header`, `footer` and `aside` elements, and elements with the class `sidebar`, `header` or `footer`, so menus don't end up in answers. Turn it off if important facts live there, such as an address or phone number in the footer.
 
 <Warning>
   Crawling the same URL again adds a second copy of those pages instead of updating the first. To refresh a site you've already added, see [Keep your content up to date](/knowledge/keep-content-up-to-date).

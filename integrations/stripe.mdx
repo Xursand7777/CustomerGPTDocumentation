@@ -5,7 +5,7 @@ description: "Let your chatbot take customers to your Stripe customer portal whe
 
 When one of your customers asks about their own subscription, card or invoices, the chatbot tells them it's done in your billing portal and shows a **Manage billing** button. The portal is Stripe's: customers sign in with their email address and make the change there.
 
-The **Stripe Billing Portal** card is on the **Integrations** page, available on the Growth plan and above.
+The **Stripe Billing Portal** card is on the **Channels** page, available on the Growth plan and above.
 
 <Note>
   The chatbot doesn't see billing data. It can't tell a customer their plan, charges or renewal date, and it can't cancel, refund or change anything. CustomerGPT doesn't ask for your Stripe keys: it only stores the link to your portal.
@@ -24,9 +24,9 @@ The **Stripe Billing Portal** card is on the **Integrations** page, available on
 
 ## 2. Connect it to CustomerGPT
 
-1. In CustomerGPT, select your chatbot, open **Integrations**, and click **Configure** on **Stripe Billing Portal**.
+1. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Stripe Billing Portal**.
 2. Paste the link into **Customer portal login link**.
-3. Click **Save Settings**. The card shows **Connected**.
+3. Click **Save Settings**. The card shows **Connected**. To change the link later, click **Manage** on the card.
 
 The link is saved for this chatbot only. Repeat these steps for each chatbot that should use it.
 
@@ -55,7 +55,7 @@ Open the chat on your website and ask "How do I cancel my subscription?" The cha
 
 ## Disconnect
 
-In **Integrations**, click **Disconnect** on **Stripe Billing Portal**. The chatbot stops showing the button and the link. Your portal in Stripe isn't affected.
+In **Channels**, click **Disconnect** on **Stripe Billing Portal**. The chatbot stops showing the button and the link. Your portal in Stripe isn't affected.
 
 <Info>
   This page is about the billing of your own customers. To manage your CustomerGPT subscription, see [Plans and billing](/account/plans-and-billing).

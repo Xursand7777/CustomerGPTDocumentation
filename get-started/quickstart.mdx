@@ -14,62 +14,54 @@ You need:
   <Step title="Create your account">
     Open the [signup page](https://dashboard.customergpt.ai/?mode=register). Sign up with Google, or fill in your name, email address and a password and click **Sign Up**.
 
+    Your account opens on the setup: four steps that take your chatbot from nothing to live. The steps below follow it. If you already have an account, click **New chatbot** on the **Chatbots** page to start the same setup.
+
     The trial is of Starter. To try another plan, start from its button on the [pricing page](https://customergpt.ai/pricing) instead: the signup form then names the plan your trial is for.
   </Step>
 
-  <Step title="Create a chatbot">
-    In **My Chatbots**, click **Create Custom Chatbot** and fill in:
+  <Step title="Create your chatbot">
+    Fill in:
 
-    - **Chatbot Name**: the name visitors see in the chat window, for example `Acme Support`.
-    - **Website Domain Link**: the site the chatbot will live on, for example `https://acme.com`.
+    - **Website**: the site the chatbot will live on, for example `acme.com`.
+    - **Chatbot name**: the name visitors see at the top of the chat. The setup suggests one from your address.
 
-    Click **Create Widget**. The dashboard opens the **Customizer** for your new chatbot.
+    Click **Create chatbot**.
 
     <Warning>
-      The widget loads only on the domain you enter here and its subdomains. With `https://acme.com`, it works on `acme.com` and `help.acme.com`, and on `localhost` while you develop, but not on `acme-store.com`.
+      The widget loads only on the domain you enter here and its subdomains, so leave out `www`. With `acme.com`, it works on `acme.com` and `help.acme.com`, and on `localhost` while you develop, but not on `acme-store.com`. You can [change the domain](/install/add-to-your-website#change-the-domain) later.
     </Warning>
   </Step>
 
-  <Step title="Train it on your website">
-    A new chatbot doesn't know anything yet. Open **Knowledge Base** in the sidebar.
+  <Step title="Choose what it learns from">
+    A new chatbot doesn't know anything yet. On the **Website** tab, **Link to start from** already has your site's address. Keep it, or enter the section you want, and click **Crawl link**. The crawler opens pages in a real browser and follows links under that address, up to 50 pages. Leave **Skip headers, footers, sidebars and navigation links** checked, so menus and page chrome stay out of the answers.
 
-    Under **Crawl Website Links**, paste your home page, or the section you want, and click **Crawl Link**. The crawler opens pages in a real browser and follows links under that address, up to 50 pages. Leave **Remove headers, footers, sidebars, and navigation links** checked, so menus and page chrome stay out of the answers.
+    You can also add:
 
-    To add documents, drag a PDF, DOCX, TXT, MD or CSV file (up to 10 MB) onto the upload area. Scanned PDFs need OCR first. See [Upload files](/knowledge/upload-files).
+    - **Files**: a PDF, DOCX, TXT, MD or CSV file, up to 10 MB. Scanned PDFs need OCR first. See [Upload files](/knowledge/upload-files).
+    - **Text**: facts that aren't on a page. See [Add a text snippet](/knowledge/add-text).
+    - **Q&A**: questions that must always get the same answer. See [Add custom responses](/knowledge/custom-responses).
 
-    Each source appears under **Trained Knowledge Sources**. Wait until it shows **completed** before you test.
+    What you add is listed under **Added**. Training goes on in the background, so you can click **Continue** right away. A source is ready when it shows **Trained**.
 
     <Tip>
-      Start with the pages customers ask about most: pricing, FAQ, shipping and returns, getting started. You can add more at any time. See [Add your website](/knowledge/add-your-website) for crawling a larger site.
+      Start with the pages customers ask about most: pricing, FAQ, shipping and returns, getting started. You can add more at any time under **Data sources**. See [Add your website](/knowledge/add-your-website) for crawling a larger site.
     </Tip>
   </Step>
 
-  <Step title="Make it yours">
-    This step is optional. In **Customizer**, under **General Settings**, set:
+  <Step title="Make it yours, then try it">
+    Set the **Welcome message**, the first message visitors see, and the **Primary color** of the widget.
 
-    - **Welcome Message Greeting**: the first message visitors see.
-    - **Quick Prompts / Icebreakers**: click **+ Add Prompt** to add questions visitors can click to start, such as "How much does it cost?"
-    - **Branding Primary Color**: the widget's main color.
+    Then ask the test chat next to them the questions your customers ask. Also ask something your content doesn't cover: the chatbot should say it can't confirm the answer rather than make one up. If your site is still training, wait until it's done before you judge the answers.
 
-    Changes save as you type.
-  </Step>
-
-  <Step title="Test it">
-    Every chatbot has a **Widget ID**, shown on its card in **My Chatbots** with a copy button. Open this address in your browser, with your ID in place of `YOUR_WIDGET_ID`:
-
-    ```text
-    https://widget.customergpt.ai/?widgetId=YOUR_WIDGET_ID
-    ```
-
-    Ask the questions your customers ask. Then ask something your content doesn't cover: the chatbot should say it can't confirm the answer rather than make one up.
+    Click **Continue** to save the message and the color.
 
     <Note>
-      Test conversations are real conversations. They appear in **Chat History** and count toward your plan's monthly messages.
+      Test messages count toward your plan's monthly messages. They aren't saved to **Chat history**. You can test at any time in **Playground**.
     </Note>
   </Step>
 
-  <Step title="Add it to your website">
-    In **Customizer**, scroll to **Get Embed Code**, keep **HTML Script** selected, and click **Copy Code**. Paste the code into your site's HTML just before the closing `</body>` tag, then publish your site:
+  <Step title="Put it on your website">
+    Keep **HTML Script** selected and click **Copy code**. Paste the code into your site's HTML just before the closing `</body>` tag, then publish your site:
 
     ```html
     <script src="https://widget.customergpt.ai/embed.js" data-widget-id="YOUR_WIDGET_ID" defer></script>
@@ -77,7 +69,9 @@ You need:
 
     A chat bubble appears in the bottom-right corner of your site.
 
-    The other tabs under **Get Embed Code** cover other setups:
+    Open your site once with the code on it, then click **Check again** in the setup to see whether your widget was found. Click **Finish** when you're done.
+
+    The other kinds of code cover other setups:
 
     <CodeGroup>
       ```html Lazy HTML
@@ -112,6 +106,8 @@ You need:
     On WordPress, the [CustomerGPT plugin](/install/wordpress) adds the bubble without any code. Using another platform? See [Webflow](/install/webflow), [Wix](/install/wix), [Squarespace](/install/squarespace), [Framer](/install/framer), [Weebly](/install/weebly), [Bubble](/install/bubble) and [PrestaShop](/install/prestashop).
   </Step>
 </Steps>
+
+You can leave the setup at any time with **Finish later**. The **Chatbots** page then lists what's left to do. To copy the code again, open **Chat widget → Embed**.
 
 ## Prefer the terminal?
 

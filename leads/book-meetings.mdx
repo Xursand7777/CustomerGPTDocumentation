@@ -3,14 +3,14 @@ title: "Book meetings"
 description: "Let visitors book a meeting with your team inside the chat, through Cal.com."
 ---
 
-Connect Cal.com, and visitors who are ready to talk can pick a time and book without leaving the chat. Bookings appear in Cal.com and on the **Meetings** page.
+Connect Cal.com, and visitors who are ready to talk can pick a time and book without leaving the chat. Bookings appear in Cal.com and under **Activity → Meetings**.
 
-You connect Cal.com on the **Integrations** page, which the dashboard shows on the Growth plan and above.
+You connect Cal.com on the **Channels** page, which the dashboard shows on the Growth plan and above.
 
 ## Connect Cal.com
 
 1. In Cal.com, go to **Settings → Developer → API Keys** and create a key.
-2. In CustomerGPT, select your chatbot, open **Integrations**, and click **🔌 Configure** on **Cal.com Connect**.
+2. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Cal.com**.
 3. Paste the key into **Cal.com API Key (v2)** and click **Fetch Event Types**.
 4. In **Select Meeting Type**, choose the event visitors should book, for example a 30-minute demo.
 5. Click **Save Settings**.
@@ -23,10 +23,10 @@ When a visitor wants to book a call, or Sales Automation offers a meeting as the
 
 ## See your meetings
 
-Open **Meetings** in the sidebar. Filter by **Upcoming**, **Past**, **Cancelled** or **All**. Each booking shows the attendee's email and time zone, with **Join Meeting** and **View on Cal.com** links.
+Open **Activity → Meetings** in the sidebar. Filter by **Upcoming**, **Past**, **Cancelled** or **All**. Each booking shows the attendee's email and time zone, with **Join Meeting** and **View on Cal.com** links.
 
 To send bookings to your own systems, use the [`booking.created` webhook](/developers/webhooks) (Scale plan and above).
 
 ## Disconnect
 
-In **Integrations**, click **Disconnect** on **Cal.com Connect**. The chatbot stops offering meetings, and visitors who ask to book are told that direct scheduling isn't available.
+In **Channels**, click **Disconnect** on **Cal.com**. The chatbot stops offering meetings, and visitors who ask to book are told that direct scheduling isn't available.

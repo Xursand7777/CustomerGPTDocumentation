@@ -17,14 +17,14 @@ You need:
 
 ## 1. Install CustomerGPT in Zendesk
 
-1. In Zendesk Admin Center, install **CustomerGPT** from the [Zendesk Marketplace](https://www.zendesk.com/marketplace/).
+1. In Zendesk Admin Center, install **CustomerGPT** from the [Zendesk Marketplace](https://www.zendesk.com/marketplace/). Or start in CustomerGPT: open **Channels**, click **Connect** on **Zendesk Messaging**, then **Connect Zendesk**.
 2. Approve access. Zendesk sends you to the CustomerGPT dashboard.
 
 If you don't have a CustomerGPT account yet, sign up on the page Zendesk opens. A new account started from a Zendesk install begins with a 14-day trial of the Growth plan, so the install can be linked right away.
 
 ## 2. Link a chatbot
 
-1. Sign in as the owner of your CustomerGPT workspace. The **Zendesk messaging bot** panel appears at the top of **Integrations**.
+1. Sign in as the owner of your CustomerGPT workspace. The **Zendesk messaging bot** panel appears at the top of **Channels**.
 2. In **Chatbot**, pick the chatbot that should answer.
 3. Click **Link chatbot**. The panel shows **Connected to** and your Zendesk account, such as `acme.zendesk.com`.
 
@@ -45,12 +45,12 @@ Zendesk's guide, [Managing third-party bots in Admin Center](https://support.zen
 
 ## Test it
 
-Open the Zendesk Web Widget on your site. If you've set a **Welcome Message Greeting**, the chatbot greets you with it, with your [quick prompts](/customize/quick-prompts) as buttons underneath. Ask a question or tap a prompt, and check the answer.
+Open the Zendesk Web Widget on your site. If you've set a **Welcome message**, the chatbot greets you with it, with your [quick prompts](/customize/quick-prompts) as buttons underneath. Ask a question or tap a prompt, and check the answer.
 
 ## How it works
 
-- **One conversation per Zendesk conversation.** Each one appears in **Chat History** under the user's Zendesk display name, tagged `zendesk_bot`. Every answer counts toward your monthly messages.
-- **Greeting.** When a user opens the Web Widget or a mobile SDK, or comes in through a referral link, the chatbot posts your welcome message. A conversation that starts with a message gets an answer to that message instead. If your **Welcome Message Greeting** is empty, the chatbot sends no greeting in Zendesk. See [Widget appearance](/customize/widget-appearance).
+- **One conversation per Zendesk conversation.** Each one appears in **Chat history** under the user's Zendesk display name, tagged `zendesk_bot`. Every answer counts toward your monthly messages.
+- **Greeting.** When a user opens the Web Widget or a mobile SDK, or comes in through a referral link, the chatbot posts your welcome message. A conversation that starts with a message gets an answer to that message instead. If your **Welcome message** is empty, the chatbot sends no greeting in Zendesk. See [Widget appearance](/customize/widget-appearance).
 - **Quick prompts.** Your [quick prompts](/customize/quick-prompts) appear as reply buttons under the greeting. A tap sends the prompt as the user's message, and the chatbot answers it. Without a greeting, there are no buttons. Some social channels show fewer buttons than the Web Widget.
 - **Text replies.** The chatbot answers text messages from users, taps on quick prompts included. Images and files are ignored. Answers longer than 4,096 characters, Zendesk's limit, are cut off.
 - **It answers only while it's in control.** Conversations that your agents or another bot control are left alone.
@@ -60,11 +60,11 @@ Open the Zendesk Web Widget on your site. If you've set a **Welcome Message Gree
 
 With [Sales Automation](/leads/collect-leads) on, which is the default, the chatbot hands a conversation over when the visitor writes one of your handoff phrases, or when the AI decides they need a person, for example because they asked for one. It sends its reply and passes the conversation to the next responder in Zendesk, normally your agents in Agent Workspace. The agent's ticket shows the whole conversation with the chatbot, from the visitor's first message, so nobody has to repeat themselves.
 
-From then on, the chatbot stays out of that conversation and your agents answer in Zendesk. In **Chat History**, the conversation stops at the handoff, and replies sent from there no longer reach the user. When the ticket is closed and the user writes again, the chatbot starts a new conversation.
+From then on, the chatbot stays out of that conversation and your agents answer in Zendesk. In **Chat history**, the conversation stops at the handoff, and replies sent from there no longer reach the user. When the ticket is closed and the user writes again, the chatbot starts a new conversation.
 
 With Sales Automation off, the chatbot never passes conversations to your agents.
 
-If Zendesk refuses the handoff, the chatbot keeps the conversation, and it shows as live in **Chat History**, so someone on your team can [take it over](/conversations/take-over-a-conversation) there.
+If Zendesk refuses the handoff, the chatbot keeps the conversation, and it shows as live in **Chat history**, so someone on your team can [take it over](/conversations/take-over-a-conversation) there.
 
 ### When the user goes quiet
 
@@ -72,7 +72,7 @@ Zendesk requires a Marketplace bot to release a conversation once the user has b
 
 ### Replying from CustomerGPT
 
-You can also reply from CustomerGPT. Click **Take Over Chat** on the conversation in **Chat History**: the user gets **🎧 A team member has joined and will reply here.**, then each reply you send. Click **Release Chat to AI** to hand it back. See [Take over a conversation](/conversations/take-over-a-conversation).
+You can also reply from CustomerGPT. Click **Take Over Chat** on the conversation in **Chat history**: the user gets **🎧 A team member has joined and will reply here.**, then each reply you send. Click **Release Chat to AI** to hand it back. See [Take over a conversation](/conversations/take-over-a-conversation).
 
 ## Switch chatbots
 
@@ -82,13 +82,15 @@ If your workspace drops below the Growth plan, the chatbot stops answering in Ze
 
 ## Uninstall
 
-There's no disconnect button in the CustomerGPT dashboard. To disconnect, uninstall CustomerGPT in Zendesk:
+In CustomerGPT, open **Channels**, click **Manage** on **Zendesk Messaging**, then **Disconnect**, and confirm. This uninstalls CustomerGPT from your Zendesk account. If the dashboard says that Zendesk still routes conversations to CustomerGPT, uninstall it in Zendesk instead.
+
+To uninstall it in Zendesk:
 
 1. In Zendesk Admin Center, go to **AI → AI agents → AI agents** and click **Marketplace bots**.
 2. If CustomerGPT is your default responder, open its options menu and select **Assign default to Zendesk AI agents**. Zendesk doesn't uninstall the bot that holds the default role.
 3. Open the options menu on **CustomerGPT** and select **Uninstall**.
 
-Zendesk then tells CustomerGPT. CustomerGPT checks with Zendesk that its access was revoked, deletes its access token, and unlinks your chatbot. The chatbot stops answering in Zendesk. Your chatbot, its knowledge, and the conversations already in **Chat History** stay in CustomerGPT.
+When you uninstall in Zendesk, it tells CustomerGPT. CustomerGPT checks with Zendesk that its access was revoked, deletes its access token, and unlinks your chatbot. The chatbot stops answering in Zendesk. Your chatbot, its knowledge, and the conversations already in **Chat history** stay in CustomerGPT.
 
 To connect again later, install CustomerGPT from the Marketplace and link a chatbot.
 
@@ -96,11 +98,11 @@ To connect again later, install CustomerGPT from the Marketplace and link a chat
 
 | What | Why |
 | --- | --- |
-| Your Zendesk account's app ID, subdomain and display name | To know which Zendesk account the bot works for, and to show it on the **Integrations** page |
+| Your Zendesk account's app ID, subdomain and display name | To know which Zendesk account the bot works for, and to show it on the **Channels** page |
 | An access token for your Zendesk account | To set up the webhook, send the chatbot's replies, and pass conversations to your agents or back to Zendesk |
 | The ID and secret of the webhook CustomerGPT registers in Zendesk | To check that the messages it receives really come from Zendesk |
-| The messages of the conversations the bot handles: the user's text messages and the chatbot's replies | To show them in **Chat History** |
-| The user's Zendesk display name and Zendesk user ID | To name the conversation in **Chat History** |
+| The messages of the conversations the bot handles: the user's text messages and the chatbot's replies | To show them in **Chat history** |
+| The user's Zendesk display name and Zendesk user ID | To name the conversation in **Chat history** |
 | Zendesk's IDs for the conversation and its first message | To reply in the right conversation, and to show agents the whole conversation after a handoff |
 
 To answer, CustomerGPT sends the text of the user's messages to its AI provider. Messages in conversations the bot isn't handling, such as those with your agents, are ignored and not stored.
@@ -122,7 +124,7 @@ Questions about your data: [support@customergpt.ai](mailto:support@customergpt.a
 
 If the chatbot doesn't answer in Zendesk, check that:
 
-- the **Integrations** panel showed **Connected to** your Zendesk account after you linked a chatbot;
+- the **Zendesk Messaging** card in **Channels** shows **Answering in** your Zendesk account;
 - CustomerGPT is the responder for that channel in Admin Center, under **AI → AI agents → AI agents → Marketplace bots**;
-- the conversation isn't with one of your agents, and nobody has clicked **Take Over Chat** on it in **Chat History**;
+- the conversation isn't with one of your agents, and nobody has clicked **Take Over Chat** on it in **Chat history**;
 - the user sent text, not only an image or a file.

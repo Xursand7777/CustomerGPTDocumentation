@@ -22,11 +22,11 @@ Already have a chatbot? In the plugin, click **Have a Widget ID? Paste it instea
 
 Under **When the chat loads**, pick **As soon as the page opens**, **After the page loads (faster)** or **After a delay**, then click **Save changes**. To take the chat off your site, click **Remove**. Publish after either change.
 
-The chatbot's name, welcome message and color are set in **Customizer**, and its answers come from **Knowledge Base**. Changes there show on your site without publishing it again.
+The chatbot's name, welcome message and color are set on the **Chat widget** page, and its answers come from **Data sources**. Changes there show on your site without publishing it again.
 
 ## Without the plugin
 
-Copy the **HTML Script** code from **Customizer → Get Embed Code** first. See [Add the chatbot to your website](/install/add-to-your-website).
+Copy the **HTML Script** code from **Chat widget → Embed** first. See [Add the chatbot to your website](/install/add-to-your-website).
 
 1. In Framer, open **Project Settings** and select the **Custom Code** tab.
 2. Click **Add Script**, or the **+** icon if you already have scripts.
@@ -43,7 +43,7 @@ Use the plugin or Custom Code, not both, so there's one place to change or remov
 
 Framer publishes your site on an address of its own, such as `acme.framer.app`, until you connect your domain.
 
-The widget loads only on the domain you entered as **Website Domain Link**. A chatbot created for `acme.framer.app` doesn't load on `acme.com`, and the other way round. If you plan to use your own domain, connect it before you create the chatbot. See [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
+The widget loads only on the domain you entered as the chatbot's **Website**. A chatbot created for `acme.framer.app` doesn't load on `acme.com`, and the other way round. If you plan to use your own domain, connect it before you create the chatbot. See [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
 
 <Note>
   On sites with the "Made in Framer" badge, the badge sits in the same corner and covers part of the bubble. Framer removes the badge when you connect a custom domain or move the site to a paid plan, and publish again.
@@ -51,11 +51,11 @@ The widget loads only on the domain you entered as **Website Domain Link**. A ch
 
 ## Train the chatbot on your Framer content
 
-**Connect CustomerGPT** starts a crawl of your site's public pages. To add more pages, or if you pasted the code yourself, crawl your site from **Knowledge Base**, as described in [Add your website](/knowledge/add-your-website).
+**Connect CustomerGPT** starts a crawl of your site's public pages. To add more pages, or if you pasted the code yourself, crawl your site under **Data sources → Website**, as described in [Add your website](/knowledge/add-your-website).
 
 ## If the bubble doesn't appear
 
 - **Preview:** open the published site, not Framer's preview.
 - **Not published:** publish again after you add the plugin or change the script.
-- **Domain:** check that the chatbot's **Website Domain Link** matches the address your visitors use.
+- **Domain:** check that the chatbot's **Website** matches the address your visitors use.
 - **Anything else:** see [Troubleshooting](/install/add-to-your-website#troubleshooting).

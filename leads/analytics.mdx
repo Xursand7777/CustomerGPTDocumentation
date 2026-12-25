@@ -1,37 +1,50 @@
 ---
 title: "Track performance with analytics"
-description: "See your plan usage, how much the chatbot resolves on its own, and the leads it captured."
+description: "See how many conversations your chatbot has, how well it answers, and how much of your plan you've used."
 ---
 
-Select your chatbot and click **Dashboard** in the sidebar.
+Select your chatbot and open **Analytics** in the sidebar. It has three pages: **Overview**, [**Knowledge gaps**](/knowledge/knowledge-gaps) and **Usage**.
+
+## Overview
+
+**Overview** shows how the chatbot did over the last 7, 30 or 90 days. Switch between **Charts** and **Table** to see the same numbers either way. At the top, **on your site now** counts the visitors on a page with your widget at this moment.
+
+| Number | What it measures |
+| --- | --- |
+| **Conversations** | Conversations started in the period |
+| **AI answers** | Replies the chatbot sent |
+| **Hand-offs** | Conversations a person on your team joined |
+| **Leads** | Visitors who left an email address |
+| **Answer coverage** | The share of questions your content had an answer for. It measures coverage, not whether each answer was right. |
+| **Satisfaction** | The share of good ratings among the thumbs up and down that visitors gave answers on your website |
+
+**Answer coverage** rises as you fill [knowledge gaps](/knowledge/knowledge-gaps).
+
+The charts below show the same measures over time, the hours when conversations start, and the leads whose delivery to your CRM or webhook failed. **Channels** and **Countries** show where conversations come from.
+
+To see who the leads are, open **Activity → Leads**. For more ways to see and route them, see [Collect leads](/leads/collect-leads#where-leads-show-up).
 
 ## Plan usage
 
-**Plan Usage & Message Limits** shows how much of your plan you've used:
+**Analytics → Usage** shows how much of your plan you've used:
 
 - **Monthly AI Messages**: messages used this month, one for each answer the chatbot gave. Visitors' questions and your team's replies don't count. The count resets monthly.
 - **Active Chatbots**: chatbots you have, out of your plan's slots.
 - **Knowledge Index Capacity**: files and links indexed, out of your plan's limit.
-- **Total Links**, **Total Files** and **Total Conversations**, each with a link to the matching page.
 
 When you run out of monthly messages, the chatbot stops answering until the count resets or you upgrade. Visitors see a message saying the monthly limit is reached. Manage your plan with **Manage / Upgrade Plan**.
 
-## Performance
+### This chatbot in total
 
-| Card | What it measures |
+The same page has totals for the selected chatbot since you created it:
+
+| Number | What it measures |
 | --- | --- |
-| **Questions Answered** | Replies the chatbot sent |
-| **Avg. Messages / Conversation** | Average length of a conversation |
-| **Positive Feedback** / **Negative Feedback** | The tone of visitors' messages, estimated from their text in English and Russian. Despite the label, these are not thumbs-up or thumbs-down ratings. |
-| **Visitors Online Now** | Visitors on a page with your widget right now |
-| **Context Accuracy** | The share of questions your content had an answer for. It measures coverage, not whether each answer was right. |
-| **Support Tickets Saved** | The share of all conversations that were closed and that only the chatbot answered |
-
-**Context Accuracy** rises as you fill [knowledge gaps](/knowledge/knowledge-gaps), which appear further down the same page.
-
-## Captured leads
-
-**Captured Visitor Leads** lists the email addresses visitors left, with the time each was captured. For more ways to see and route leads, see [Collect leads](/leads/collect-leads#where-leads-show-up).
+| **Conversations** | All its conversations |
+| **Questions answered** | Replies the chatbot sent |
+| **Messages per chat** | Average length of a conversation |
+| **Solved by AI alone** | The share of all conversations that were closed and that only the chatbot answered |
+| **Links** and **Files** | What's in its data sources |
 
 ## From the CLI
 

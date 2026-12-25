@@ -3,17 +3,27 @@ title: "Add custom responses"
 description: "Give an exact answer to a specific question, in your own words, ahead of anything the model would write."
 ---
 
-A custom response is a question and the answer you want given for it. Use one when the wording matters, such as a legal statement or a pricing exception, or to fix a wrong answer right away.
+A custom response is a question and the answer you want given for it. Use one when the wording matters, such as a legal statement or a pricing exception, or to fix a wrong answer right away. In the dashboard, custom responses are called **Q&A**.
 
 ## How the chatbot uses them
 
-- **Same question.** If a visitor's message matches a custom response's question, ignoring capital letters and punctuation, the chatbot sends your answer exactly as written.
+- **Same question.** If a visitor's message matches a custom response's question, ignoring capital letters and punctuation, the chatbot sends your answer exactly as written, whatever the instructions, tone and model you set in **Playground**.
 - **Similar question.** If the message shares most of its words with one or more custom responses, the chatbot receives up to three of them as priority answers. It answers from them and never contradicts them.
 - **Anything else** is answered from your content as usual. See [How answers work](/introduction/how-answers-work).
 
+## Add them in the dashboard
+
+1. Select your chatbot and open **Data sources → Q&A**.
+2. Click **Add Q&A**.
+3. Write the **Question** and the **Answer**, then click **Save**.
+
+It takes effect on the next question. Use **Edit** and **Delete** next to a question to change or remove it, and the search field to find one in a long list.
+
+You can also start from a question the chatbot couldn't answer: open it under **Analytics → Knowledge gaps** and click **Answer in Q&A**. See [Fill knowledge gaps](/knowledge/knowledge-gaps).
+
 ## Manage custom responses with the CLI
 
-Custom responses are managed with the CLI or the API, which need a plan with API access (Growth and above). The dashboard doesn't have them yet.
+The CLI and the API need a plan with API access (Growth and above). They work with the same list as the dashboard.
 
 ```bash
 # Add one

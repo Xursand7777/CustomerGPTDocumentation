@@ -7,21 +7,24 @@ CustomerGPT doesn't re-crawl your site on a schedule. When you change a page, re
 
 | Task | Dashboard | CLI (Growth and above) |
 | --- | --- | --- |
-| See sources and their status | **Knowledge Base** | `knowledge documents list` |
-| Re-sync a website, page list, or sitemap | Not available yet | `knowledge documents resync` |
-| Delete a source | Not available yet | `knowledge documents delete` |
+| See sources and their status | **Data sources** | `knowledge documents list` |
+| Re-sync a website, page list, or sitemap | Delete the source and crawl it again | `knowledge documents resync` |
+| Delete a source | **Delete source**, next to the source | `knowledge documents delete` |
 
-On plans without API access, email [support@customergpt.ai](mailto:support@customergpt.ai) to re-sync or remove a source.
+## Refresh a source in the dashboard
 
-## Find the source ID
+1. Select your chatbot and open the page with the source under **Data sources**: **Website**, **Files**, **Text** or **Cloud sources**.
+2. Click **Delete source** next to it and confirm. You can't delete a source while it's training.
+3. Add the page, file or text again, and wait until it shows **Trained**.
+
+Until then, the chatbot can't answer from that content. For cloud sources, you don't need to delete anything: click **Sync File** again, as described in [Keep synced content current](/knowledge/connect-cloud-storage#keep-synced-content-current).
+
+## Re-sync a website, page list, or sitemap with the CLI
+
+Find the source's ID, then re-sync it:
 
 ```bash
 customergpt knowledge documents list --chatbot BOT_ID
-```
-
-## Re-sync a website, page list, or sitemap
-
-```bash
 customergpt knowledge documents resync SOURCE_ID --chatbot BOT_ID --yes --wait
 ```
 
@@ -34,6 +37,8 @@ customergpt knowledge documents resync SOURCE_ID --chatbot BOT_ID --yes --wait
 </Warning>
 
 ## Delete a source
+
+In the dashboard, click **Delete source** next to it under **Data sources**. With the CLI:
 
 ```bash
 customergpt knowledge documents delete SOURCE_ID --chatbot BOT_ID --yes
