@@ -1,0 +1,76 @@
+---
+title: "Connect amoCRM"
+description: "Let your CustomerGPT chatbot answer the chats in your amoCRM account through a step in Salesbot."
+---
+
+Once connected, your chatbot answers customers in the channels you've connected to amoCRM, such as WhatsApp, Telegram and the website chat. It works as a step in **Salesbot**, amoCRM's bot builder, and passes a chat to your managers when a person is needed.
+
+You need:
+
+- The Growth plan or above.
+- Administrator rights in your amoCRM account.
+
+## 1. Install CustomerGPT in amoCRM
+
+In amoCRM, open **amoМаркет**, find **CustomerGPT**, and install the integration.
+
+## 2. Connect your account
+
+1. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **amoCRM**.
+2. Click **Connect amoCRM**.
+3. On amoCRM's page, choose your account and allow access.
+
+You return to **Channels**, and the card shows **Connected** with your account's name.
+
+## 3. Add the step to a Salesbot
+
+1. In amoCRM, open the **Salesbot** designer and the bot that should answer chats.
+2. Add the **CustomerGPT** step.
+3. Choose what the bot does after each result:
+
+| Result | When it happens | What to do next |
+| --- | --- | --- |
+| `answered` | The chatbot's reply was shown. | Nothing. The step waits for the customer's next message and answers it too. |
+| `handoff` | The customer needs a person. The chatbot's last reply was shown. | Pass the chat to a manager. |
+| `unavailable` | No reply is coming, for example because no chatbot is connected or your plan doesn't include integrations. | Pass the chat to a manager. |
+
+4. Save the bot.
+
+## Test it
+
+Write to one of the channels connected to amoCRM, as a customer would, and check the answer.
+
+## How it works
+
+- **Conversations.** Chats appear in **Chat history** under the contact's name. Every answer counts toward your monthly messages.
+- **Text only.** If the customer sends something without text, the chatbot asks them to write their question.
+- **Sales Automation applies.** If it's on, the chatbot qualifies and collects contact details in amoCRM too. See [Collect leads](/leads/collect-leads).
+- **Handoff needs Sales Automation.** With it on, the chatbot ends with `handoff` when the customer writes one of your handoff phrases or asks for a person. With it off, the chatbot doesn't hand chats over.
+
+### Replying from CustomerGPT
+
+Click **Take Over Chat** on the conversation in **Chat history** to pause the chatbot and reply yourself. See [Take over a conversation](/conversations/take-over-a-conversation). amoCRM works differently from other channels here:
+
+- You can send one reply to each customer message, within an hour. Salesbot takes only one reply per step, so further replies don't reach the customer until they write again.
+- The customer doesn't see a notice that a person has joined or left.
+
+For a longer conversation, reply in amoCRM instead.
+
+## Things to know
+
+**One account per chatbot.** A chatbot answers in one amoCRM account, and an account is answered by one chatbot. To switch, click **Manage** on the card, then **Connect another account**. It replaces the current one.
+
+## Disconnect
+
+In **Channels**, click **Manage** on **amoCRM**, then **Disconnect**, and confirm. The chatbot stops answering, and the Salesbot step continues with `unavailable`.
+
+CustomerGPT keeps its access to the account until an administrator disables the CustomerGPT integration in amoCRM.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| **Reconnect needed** | The integration was disabled in amoCRM, or its access expired. Click **Reconnect**, then **Reconnect amoCRM**, and allow access again. |
+| **The connect link expired** | Click **Connect amoCRM** again and allow access within 15 minutes. |
+| **Access was not granted in amoCRM** | Connect again and allow access on amoCRM's page. |
+| The card shows **Connected**, but the chatbot doesn't answer | Check that the Salesbot with the **CustomerGPT** step runs for that chat, and that nobody has taken the conversation over in **Chat history**. |
