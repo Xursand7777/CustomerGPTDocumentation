@@ -1,6 +1,6 @@
 ---
 title: "Plans and billing"
-description: "What each plan includes, how the free trial works, and how to upgrade, buy more messages, handle a failed payment, or cancel."
+description: "What each plan includes, how the free trial works, and how to upgrade, buy more credits, handle a failed payment, or cancel."
 ---
 
 ## Plans
@@ -12,8 +12,9 @@ Prices are per month. Paying yearly costs about 20% less.
 | **Monthly billing** | $30 | $129 | $429 | Custom |
 | **Yearly billing** | $24 | $99 | $349 | Custom |
 | **Chatbots** | 1 | 2 | 3 | By agreement |
-| **Content you can train on**, in pages of 2,500 characters | 1,000 | 10,000 | 50,000 | By agreement |
-| **AI messages per month** | 4,000 | 10,000 | 40,000 | By agreement |
+| **[Content you can train on](/knowledge/add-your-website#how-much-you-can-train)** | 50 MB | 50 MB | 50 MB | By agreement |
+| **[Credits](#what-an-answer-costs) per month** | 4,000 | 10,000 | 40,000 | By agreement |
+| **[Test credits](#test-credits) per month** | 200 | 500 | 1,000 | By agreement |
 | **Team seats**, including yours | 1 | 4 | 10 | By agreement |
 | **Channels page:** Slack, Telegram, help desks, HubSpot, Cal.com, Stripe billing portal, cloud storage | | Yes | Yes | Yes |
 | **API, CLI, SDK, MCP server** | | Yes | Yes | Yes |
@@ -32,18 +33,48 @@ New accounts start with a 14-day free trial, no credit card required. The trial 
 
 If you sign up while linking a [Zendesk](/integrations/zendesk) or [Intercom](/integrations/intercom) install, and didn't choose a plan, the trial is of Growth, the first plan with integrations.
 
+The trial has its own credits, for all 14 days together:
+
+|  | Starter | Growth | Scale |
+| --- | --- | --- | --- |
+| **Credits for the trial** | 500 | 1,500 | 2,500 |
+| **Test credits for the trial** | 200 | 500 | 1,000 |
+
+When you pay for the plan, you get its monthly credits instead.
+
 In the last three days of the trial, the dashboard shows **Your trial ends in** with the days left, and a **Choose a plan** button.
 
-When a trial or a subscription ends without payment, the workspace drops to the free tier: 1 chatbot, 500 pages of content, 1,000 AI messages a month, and no API access. Nothing is deleted: upgrade any time under **Billing** to get your plan's limits back.
+When a trial or a subscription ends without payment, the workspace drops to the free tier: 1 chatbot, 1 MB of content, 1,000 credits and 50 test credits a month, and no API access. Nothing is deleted: upgrade any time under **Billing** to get your plan's limits back.
+
+## What an answer costs
+
+Each answer the chatbot gives takes credits, on your website and in connected channels. How many depends on the [model](/customize/playground#choose-a-model) you chose:
+
+| Answer | Credits |
+| --- | --- |
+| **Fast**, or the model from MoonshotAI | 1 |
+| **Smart**, or a model from OpenAI, Anthropic, Google, DeepSeek, Mistral or Z.ai | 2 |
+| An answer that runs an [action](/customize/actions) | Twice the model's credits |
+| An answer that starts a procedure | Plus the model's credits once more |
+| A [custom response](/knowledge/custom-responses) | 1, with any model |
+| A reply drafted for your team | The model's credits |
+
+For example, an answer from **Smart** takes 2 credits, and 4 if it books a meeting.
+
+These are free: visitors' questions, the replies your team writes, and answers that failed.
+
+When the month's credits run out, the chatbot stops answering until the count resets on the 1st, or you add more.
+
+## Test credits
+
+Tests in the dashboard have credits of their own, so trying out a model doesn't use up the ones for your visitors. Answers in [Playground](/customize/playground), **Compare answers** and the Sales Automation preview take test credits first, at the same price per answer. When those run out, tests take the credits of your plan.
+
+Test credits reset together with your monthly credits. Questions asked through the API, CLI, MCP server or Zapier always take the credits of your plan.
 
 ## Check your usage
 
-- **Analytics → Usage** shows the messages used this month, your chatbots, and the content indexed. See [Track performance with analytics](/leads/analytics#plan-usage).
+- **Analytics → Usage** shows the credits and test credits used, your chatbots, and the content indexed. See [Track performance with analytics](/leads/analytics#plan-usage).
 - With the CLI: `customergpt limits`.
-
-Each answer the chatbot gives counts as one message, on your website, in connected channels and in test chats. Visitors' questions don't count, and neither do the replies your team writes after taking over a conversation.
-
-When the month's messages run out, the chatbot stops answering until the count resets or you add more.
 
 ## Upgrade
 
@@ -60,9 +91,9 @@ Plans below yours show **Included in your plan**, and your own plan shows **Curr
 
 Payments are processed by Paddle, which also sends your receipts and invoices.
 
-## Buy more messages
+## Buy more credits
 
-If you need more messages without changing plans, buy the **Extra 5k Messages** add-on under **Billing** with **Buy Addon**: 5,000 more messages every month, for $49 a month, or $39 a month billed yearly. While it's active, **Billing** shows **Active Addon** with the extra messages. The add-on is cancelled together with your plan.
+If you need more credits without changing plans, buy the **Extra 5k Credits** add-on under **Billing** with **Buy Addon**: 5,000 more credits every month, for $49 a month, or $39 a month billed yearly. While it's active, **Billing** shows **Active Addon** with the extra credits. The add-on is cancelled together with your plan.
 
 ## Failed payments
 
