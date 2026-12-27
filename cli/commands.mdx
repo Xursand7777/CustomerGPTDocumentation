@@ -94,7 +94,7 @@ Add `--wait` to any `add` or `resync` command to wait for that job.
 | `conversations tag <id> --chatbot <id> --yes` | Add or remove tags with `--add` and `--remove`. |
 | `conversations bulk-update <id> [id…] --chatbot <id> --yes` | Change status, mode or tags of up to 100 conversations at once. Run with `--dry-run` first. |
 | `messages reply <conversation-id> <text> --chatbot <id> --yes` | Send a reply to the real visitor. The conversation must be handed to a person first. |
-| `messages send <question> --chatbot <id> --yes` | Test one answer. Uses your message quota; doesn't reach a visitor. |
+| `messages send <question> --chatbot <id> --yes` | Test one answer. Takes your plan's credits; doesn't reach a visitor. |
 | `leads list --chatbot <id>` | List conversations that captured contact details. |
 | `analytics get --chatbot <id>` | Show conversations, handoffs, leads and source counts. |
 
