@@ -11,6 +11,8 @@ An action is something the chatbot can do in a conversation besides answering. Y
 | **Collect leads** | Asks your qualification questions and saves contacts to **Leads** | Any | Nothing. It's part of [Sales Automation](/leads/collect-leads). |
 | **Book a meeting** | Offers free times from your Cal.com calendar and books the one the visitor confirms | Growth and above | [Cal.com](/leads/book-meetings) connected |
 | **Slack message** | Tells your team in one Slack channel what a visitor needs | Growth and above | [Slack](/integrations/slack) connected |
+| **Shopify products** | Searches your Shopify store and shows products with a photo, price and link | Growth and above | [Shopify](/integrations/shopify) connected |
+| **Shopify order status** | Tells customers the status of their own order, what's in it and where the parcel is | Growth and above | [Shopify](/integrations/shopify#2-set-up-order-status-optional) connected with order status |
 | **Custom API request** | Reads from or sends to your own system over HTTPS | Scale and above | An HTTPS API |
 
 Only the workspace administrator sees the **Actions** page.
@@ -18,7 +20,7 @@ Only the workspace administrator sees the **Actions** page.
 ## Add an action
 
 1. Select your chatbot and open **Actions → All actions** in the sidebar.
-2. Click **Add action**, then **Add** next to the one you want. If the button says **Connect Slack** or **Connect Cal.com**, connect it in **Channels** first, then come back.
+2. Click **Add action**, then **Add** next to the one you want. If the button says **Connect Slack**, **Connect Cal.com** or **Connect Shopify**, connect it in **Channels** first, then come back.
 3. Fill in **Name** and **When to use**.
 4. Fill in the settings for that action, described below, and click **Save**.
 
@@ -92,7 +94,7 @@ The chatbot reads the response and answers from it.
 
 ## Test an action
 
-Ask for it in the test chat in [Playground](/customize/playground). Nothing is booked or sent: the chat shows the action's name and the values it would have used.
+Ask for it in the test chat in [Playground](/customize/playground). Nothing is booked or sent: the chat shows the action's name and the values it would have used. The Shopify actions only read, so they show real products and orders in the test chat too.
 
 To see it run for real, ask in the chat on your website.
 
@@ -115,7 +117,7 @@ Use the switch on the action's card to turn it off and on. **Edit** changes it, 
 
 A card can also show why an action isn't running:
 
-- **Needs a connection**: Slack or Cal.com was disconnected. Click **Connect**.
+- **Needs a connection**: Slack, Cal.com or Shopify was disconnected. Click **Connect**.
 - **Not on your plan**: your plan no longer includes this action. Click **See plans**.
 
 ## Things to know
