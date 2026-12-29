@@ -1,0 +1,204 @@
+---
+title: "Recognize signed-in customers"
+sidebarTitle: "Personalization"
+description: "Let your website tell the chat who is signed in, so the chatbot knows the customer and can look up their orders and payments."
+---
+
+If customers sign in on your website, the site can tell the chat who they are. Then:
+
+- They chat under their own name, and the chatbot doesn't ask for their name or email.
+- They find their last chat on every device where they sign in.
+- [Actions](/customize/actions) can use their details. The [Stripe](/integrations/stripe-account) actions need this. With it, [Shopify order status](/integrations/shopify#orders) doesn't have to ask for the order number and email.
+
+Everyone else chats as before.
+
+It's set up in **Chat widget → Personalization** and available on every plan. Only the workspace owner and administrators can open it.
+
+<Note>
+  You need access to your website's server code. If a developer looks after your site, send them this page.
+</Note>
+
+## How it works
+
+1. You create a secret key in CustomerGPT and keep it on your server.
+2. When a page asks, your server signs a short text, called a token, that says who is signed in.
+3. The chat passes the token to CustomerGPT, which checks the signature.
+
+Only your server has the key, so a visitor can't pretend to be someone else.
+
+## 1. Create the secret key
+
+1. Select your chatbot, open **Chat widget** in the sidebar, and click **Personalization**.
+2. Under **Secret key**, click **Create key**.
+3. Click **Copy key**. The key starts with `cgpt_id_` and is shown only once.
+4. Save it on your server in the environment variable `CUSTOMERGPT_SECRET`.
+
+<Warning>
+  Never put the key in a page or in code that runs in the browser. Anyone who has it can chat as any of your customers.
+</Warning>
+
+Each chatbot has its own key.
+
+## 2. Return a token from your server
+
+Add an address to your site, such as `/chat-token`, that returns a token for the customer who is signed in. If nobody is signed in, return the status 401.
+
+<CodeGroup>
+
+```js Node.js
+// npm install jsonwebtoken
+const jwt = require('jsonwebtoken');
+
+app.get('/chat-token', (req, res) => {
+  const user = req.user; // whoever is signed in on your site
+  if (!user) return res.sendStatus(401);
+  const token = jwt.sign(
+    {
+      sub: String(user.id), // required
+      name: user.name,
+      email: user.email,
+      custom: { plan: user.plan }, // anything else, optional
+    },
+    process.env.CUSTOMERGPT_SECRET,
+    { expiresIn: '1h' }, // 24 hours at most
+  );
+  res.set('Cache-Control', 'no-store').type('text').send(token);
+});
+```
+
+```php PHP
+<?php // composer require firebase/php-jwt
+require __DIR__ . '/vendor/autoload.php';
+use Firebase\JWT\JWT;
+
+session_start();
+$user = $_SESSION['user'] ?? null; // whoever is signed in on your site
+if (!$user) { http_response_code(401); exit; }
+
+header('Content-Type: text/plain');
+header('Cache-Control: no-store');
+echo JWT::encode([
+  'sub' => (string) $user['id'], // required
+  'name' => $user['name'],
+  'email' => $user['email'],
+  'custom' => ['plan' => $user['plan']], // anything else, optional
+  'exp' => time() + 3600, // required, 24 hours at most
+], getenv('CUSTOMERGPT_SECRET'), 'HS256');
+```
+
+```python Python
+# pip install pyjwt (this is Flask with flask-login)
+import os, time, jwt
+
+@app.get("/chat-token")
+def chat_token():
+    if not current_user.is_authenticated:  # whoever is signed in on your site
+        return "", 401
+    token = jwt.encode({
+        "sub": str(current_user.id),  # required
+        "name": current_user.name,
+        "email": current_user.email,
+        "custom": {"plan": current_user.plan},  # anything else, optional
+        "exp": int(time.time()) + 3600,  # required, 24 hours at most
+    }, os.environ["CUSTOMERGPT_SECRET"], algorithm="HS256")
+    return token, 200, {"Content-Type": "text/plain", "Cache-Control": "no-store"}
+```
+
+</CodeGroup>
+
+### What the token holds
+
+The token is a JSON Web Token (JWT) signed with HS256.
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `sub` | Yes | The customer's ID on your site, up to 255 characters. It must never change or be given to someone else. |
+| `exp` | Yes | When the token expires, at most 24 hours from now. |
+| `name` | No | Up to 100 characters |
+| `email` | No | Up to 254 characters. Shopify and Stripe find the customer by it. |
+| `phone` | No | Up to 50 characters |
+| `custom` | No | Other details, such as the plan. Each value is a text, a number, or true or false. All together, up to 1,000 characters as JSON. |
+
+Names of custom fields can have letters, digits and `_`, and can't start with a digit.
+
+<Warning>
+  The customer can read their own token, so put nothing secret in it. Send an email only if your site has confirmed that it belongs to the customer: it opens their orders and payments.
+</Warning>
+
+## 3. Change the code on your page
+
+Use this code in place of the one from the **Embed** tab. In **Personalization**, it already has your chatbot's Widget ID.
+
+```html
+<script>
+  window.customergpt = {
+    // Returns the token, or null when nobody is signed in
+    getToken: () => fetch('/chat-token').then((r) => (r.ok ? r.text() : null)),
+  };
+</script>
+<script
+  src="https://widget.customergpt.ai/embed.js"
+  data-widget-id="YOUR_WIDGET_ID"
+  defer>
+</script>
+```
+
+It doesn't work with the **IFrame** code.
+
+### When customers sign in or out without a page load
+
+If customers sign in without the page loading again, call `login` with a function that returns the token:
+
+```js
+customergpt.login(() => fetch('/chat-token').then((r) => (r.ok ? r.text() : null)));
+```
+
+When a customer signs out, always call `logout`. Otherwise the next person at the same computer may see their chat:
+
+```js
+customergpt.logout();
+```
+
+## 4. Choose what the chatbot may mention
+
+The chatbot always knows the name, email and phone from the token. To let it use the custom fields in answers too, turn on **Use the custom fields in answers**. It may then mention them to the customer.
+
+Actions can use every field either way. For example, a [custom API request](/customize/actions#use-details-of-the-signed-in-customer) can send the customer's ID to your system.
+
+## Test it
+
+1. Sign in on your website as a test customer and open the chat.
+2. Ask "What's my name?" The chatbot answers with the name from the token.
+3. Sign out and open the chat again. The customer's conversation is gone from it.
+
+The test chat in [Playground](/customize/playground) has no signed-in customer.
+
+## Good to know
+
+- **Only on your website.** In connected channels, such as Slack and Telegram, nobody is signed in.
+- **A sign-in lasts up to an hour.** The chat then asks your server for a new token by itself.
+- **Earlier chats stay separate.** A chat from before the customer signed in isn't added to their account. On another device, they find their latest conversation.
+- **The token wins.** If a customer types another name or email in the chat, the details from the token stay.
+- **They aren't leads.** Signed-in customers aren't added to **Leads** or sent to your CRM.
+
+## Replace the key or turn it off
+
+- **Replace key** creates a new key. Tokens signed with the old one stop working, so put the new key on your server right away.
+- **Turn off** makes every visitor anonymous. To turn it on again, you need a new key.
+
+If the key may have leaked, replace it. Chats that are already open can go on for up to an hour.
+
+## Troubleshooting
+
+Open the browser console on your page. After "CustomerGPT: the visitor is not signed in", the chat writes the reason:
+
+- **"getToken failed"**: the request for the token failed, for example because the address is on another domain. Check the address in your page's code.
+- **"getToken must return a string, or null"**: return the token as text, not as JSON.
+- **"Identity token rejected: this chatbot has no secret key"**: click **Create key** for this chatbot, and check the Widget ID in the code.
+- **"Identity token rejected: the signature is wrong or the token has expired"**: check that the server has this chatbot's latest key, that it signs with HS256, and that its clock is right.
+- **"Identity token rejected:"** followed by a message about `exp`: set when the token expires, at most 24 hours from now, in seconds and not milliseconds.
+- **"Identity token rejected:"** followed by a message about `sub`: add the customer's ID as `sub`.
+
+If the console says that the **Referrer-Policy** of the page hides its address, change that policy, for example to `strict-origin-when-cross-origin`. With `no-referrer`, the chat can't tell which site it's on.
+
+If the console is empty and the customer is still anonymous, open `/chat-token` in the browser while you're signed in. It should show a long text with two dots in it.

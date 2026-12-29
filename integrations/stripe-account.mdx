@@ -1,0 +1,108 @@
+---
+title: "Connect your Stripe account"
+description: "Let your chatbot tell signed-in customers their plan, their next payment, and their latest invoices, payments and refunds."
+---
+
+Once connected, your chatbot can answer customers about their own billing:
+
+- **Subscription.** It tells them their plan, its price, and when the next payment is.
+- **Invoices and payments.** It shows their latest invoices, with a link to open each one, or their latest payments and refunds.
+
+The **Stripe account** card is on the **Channels** page, available on the Growth plan and above. Only the workspace owner and administrators can connect it.
+
+<Note>
+  The chatbot only reads. It can't charge, cancel or refund anything. To let customers make changes themselves, also connect your [Stripe billing portal](/integrations/stripe).
+</Note>
+
+## Before you start
+
+The chatbot answers only customers who are signed in on your website, so nobody can see someone else's billing. Your website has to tell the chat who is signed in. Set that up first in **Chat widget → Personalization**: see [Recognize signed-in customers](/customize/personalization). It takes some code on your server.
+
+The chatbot finds the customer in Stripe by the email in the token. If your customers may use another email in Stripe, add their Stripe customer ID to the token as the custom field `stripe_customer_id`:
+
+```js
+custom: { stripe_customer_id: user.stripeCustomerId }, // looks like cus_...
+```
+
+If the token has this field, the chatbot uses it instead of the email.
+
+## 1. Create a restricted key in Stripe
+
+1. In Stripe, open [Developers → API keys](https://dashboard.stripe.com/apikeys) and create a restricted key.
+2. Set these permissions to **Read**, and leave the rest at **None**:
+   - **Customers**
+   - **Subscriptions**
+   - **Invoices**
+   - **Charges**
+   - **Products**
+3. Copy the key. It starts with `rk_live_`.
+
+<Warning>
+  Don't use your secret key, which starts with `sk_`. It could move your money, so CustomerGPT refuses it.
+</Warning>
+
+## 2. Connect it to CustomerGPT
+
+1. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Stripe account**.
+2. Paste the key into **Restricted key**.
+3. Click **Check and save**. CustomerGPT tries each permission first, and saves the key only if all of them work.
+
+The card now shows **Connected**, and whether it's a live or a test key. The key is never shown again, only its last characters. To replace it, click **Manage** on the card.
+
+The key is saved for this chatbot only. Repeat these steps for each chatbot that should use it.
+
+## 3. Turn on the actions
+
+Connecting the account doesn't change what the chatbot does. You turn that on with two [actions](/customize/actions):
+
+1. Open **Actions → All actions** and click **Add action**.
+2. Click **Add** next to **Stripe subscription**.
+3. Check **Name** and **When to use**. Both are filled in, and there's nothing else you need to set.
+4. Click **Save**. The action is on right away.
+5. Do the same for **Stripe invoices and payments**.
+
+## Test it
+
+Sign in on your website as a customer who has a subscription in Stripe. Open the chat there and ask "When is my next payment?"
+
+The test chat in [Playground](/customize/playground) has no signed-in customer, so it can't show any billing data.
+
+## What your customers see
+
+- **Subscription:** a card for each subscription, up to 5. It has the plan, the status, the price, and the date of the next payment, or when the trial or the subscription ends. Subscriptions that have ended appear only if there's no other.
+- **Invoices:** up to 5 of the latest, each with its number, status, total, date and an **Open invoice** link. An unpaid invoice also shows when it's due. Drafts aren't shown.
+- **Payments:** if the customer has no invoices, up to 5 of the latest payments. Each shows its status, amount, date, any refunded amount, and a **Receipt** link.
+
+A visitor who isn't signed in sees no billing data. The chatbot asks them to sign in on your website first.
+
+## How it works
+
+- **Only on your website.** In connected channels, such as Slack and Telegram, nobody is signed in, so the chatbot can't show billing data there.
+- **Prices are before discounts and taxes.** The invoice has the exact amount.
+- **Dates are in UTC**, so they can differ by a day from the customer's own date.
+- **Several customers with one email.** If up to 5 customers in Stripe share the email, the chatbot looks at all of them.
+- **Card labels in two languages.** Words on the cards are in Russian if the customer writes in Cyrillic, and in English otherwise.
+- **Credits.** An answer that runs an action takes twice the credits of your model. See [What an answer costs](/account/plans-and-billing#what-an-answer-costs).
+
+## If something doesn't work
+
+Most of these messages appear in the form when you click **Check and save**. If billing data can't be read later, during a chat, the reason is under **Recent runs** on the **Actions** page.
+
+- **"This key has full access to your Stripe account."** You pasted a key that starts with `sk_`. Create a restricted key instead.
+- **"Enter a restricted key of Stripe."** The key has to start with `rk_live_` or `rk_test_`.
+- **"The Stripe key may not read…"** The message names what's missing. Set it to **Read** for this key in Stripe, then click **Check and save** again.
+- **"Stripe refused the key."** The key was deleted or has expired. Create a new one and connect it again.
+- **"Stripe did not answer."** Try again later.
+- **"The website sends a stripe_customer_id that is not a Stripe customer ID"** under **Recent runs**. The value in the token has to look like `cus_...`. The chatbot doesn't try the email in this case.
+- **The chatbot asks a signed-in customer to sign in.** Your website didn't confirm who they are. See [Troubleshooting](/customize/personalization#troubleshooting) for Personalization.
+- **The chatbot finds no subscription.** Check that the email in the token matches the customer's email in Stripe, and that you connected a live key, not a test one.
+
+## Disconnect
+
+In **Channels**, click **Disconnect** on **Stripe account** and confirm. CustomerGPT deletes the saved key, and both actions stop working. Their cards on the **Actions** page then say **Needs a connection**.
+
+Delete the restricted key in Stripe too.
+
+<Info>
+  This page is about the billing of your own customers. To manage your CustomerGPT subscription, see [Plans and billing](/account/plans-and-billing).
+</Info>
