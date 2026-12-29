@@ -51,6 +51,7 @@
               "customize/playground",
               "customize/actions",
               "customize/widget-appearance",
+              "customize/personalization",
               "customize/quick-prompts",
               "customize/rate-limits"
             ]
@@ -125,6 +126,7 @@
             "pages": [
               "integrations/hubspot",
               "integrations/stripe",
+              "integrations/stripe-account",
               "integrations/shopify",
               "integrations/zapier"
             ]

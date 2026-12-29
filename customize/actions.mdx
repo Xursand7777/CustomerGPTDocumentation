@@ -1,10 +1,10 @@
 ---
 title: "Let the chatbot take actions"
 sidebarTitle: "Actions"
-description: "Let your chatbot book meetings, message your team in Slack, and call your own API during a conversation."
+description: "Let your chatbot book meetings, show cards and forms, ask your team, create tickets, look up orders and payments, and call your own API."
 ---
 
-An action is something the chatbot can do in a conversation besides answering. You describe when to use it, and the chatbot decides during the chat whether it fits. Actions work on your website and in every [channel](/integrations/overview) you've connected.
+An action is something the chatbot can do in a conversation besides answering. You describe when to use it, and the chatbot decides during the chat whether it fits. Actions work on your website and in the [channels](/integrations/overview) you've connected. The few that don't work everywhere say so below.
 
 | Action | What it does | Plan | Needs |
 | --- | --- | --- | --- |
@@ -13,6 +13,13 @@ An action is something the chatbot can do in a conversation besides answering. Y
 | **Slack message** | Tells your team in one Slack channel what a visitor needs | Growth and above | [Slack](/integrations/slack) connected |
 | **Shopify products** | Searches your Shopify store and shows products with a photo, price and link | Growth and above | [Shopify](/integrations/shopify) connected |
 | **Shopify order status** | Tells customers the status of their own order, what's in it and where the parcel is | Growth and above | [Shopify](/integrations/shopify#2-set-up-order-status-optional) connected with order status |
+| **Stripe subscription** | Tells signed-in customers their plan, its price and the next payment | Growth and above | A [Stripe account](/integrations/stripe-account) connected, and [Personalization](/customize/personalization) |
+| **Stripe invoices and payments** | Shows signed-in customers their latest invoices, payments and refunds | Growth and above | A [Stripe account](/integrations/stripe-account) connected, and [Personalization](/customize/personalization) |
+| **Cards** | Shows plans or products that you fill in yourself as cards with a price, a picture and a link | Growth and above | Nothing |
+| **Form** | Shows a form in the chat and saves the answers in **Chat history** | Growth and above | Nothing |
+| **Ask the team** | Asks your team a question in **Helpdesk** and passes the answer on in the same chat | Growth and above | Nothing |
+| **Open a ticket in Helpdesk** | Asks for the details you choose, then hands the chat to your team | Growth and above | Nothing |
+| **Create a ticket** | Creates a ticket in your Zendesk or Freshdesk and goes on with the chat | Growth and above | [Zendesk or Freshdesk](#create-a-ticket) connected |
 | **Custom API request** | Reads from or sends to your own system over HTTPS | Scale and above | An HTTPS API |
 
 Only the workspace administrator sees the **Actions** page.
@@ -20,9 +27,9 @@ Only the workspace administrator sees the **Actions** page.
 ## Add an action
 
 1. Select your chatbot and open **Actions → All actions** in the sidebar.
-2. Click **Add action**, then **Add** next to the one you want. If the button says **Connect Slack**, **Connect Cal.com** or **Connect Shopify**, connect it in **Channels** first, then come back.
+2. Click **Add action**, then **Add** next to the one you want. If the button says **Connect** and a name instead, such as **Connect Slack** or **Connect a help desk**, connect it in **Channels** first, then come back.
 3. Fill in **Name** and **When to use**.
-4. Fill in the settings for that action, described below, and click **Save**.
+4. Fill in the settings for that action, if it has any, and click **Save**. They're described below.
 
 A new action is on right away. A chatbot can have up to 10 actions, not counting **Collect leads**.
 
@@ -34,6 +41,12 @@ The model reads this text to decide when to act, so describe the situation, not 
 - **Too vague:** "Order status."
 
 It can be up to 500 characters long.
+
+### Use an action only in procedures
+
+A procedure is a situation that the chatbot handles step by step, the way you describe it under **Actions → Procedures**. A step of a procedure can call an action.
+
+To keep an action for procedures, turn on **Only use in Procedures** in its form. The chatbot then never uses it on its own, only at a step that calls it. The action's card shows **Only in Procedures**.
 
 ## Book a meeting
 
@@ -57,13 +70,106 @@ With this action on, the chatbot books by asking in the chat instead of opening 
 
 Every message goes to this one channel. It contains the chatbot's name, what the visitor needs, and the chat's ID.
 
+## Cards
+
+Use cards to show plans or products that you describe yourself. If your products are in a Shopify store, use **Shopify products** instead, which takes prices and stock from the store.
+
+1. In **Shows**, choose **Plans** or **Products**.
+2. Fill in the first card. Only **Title** is required. You can add a **Label** such as "Popular", a **Price**, a **Description**, **Details** with one per line, a **Link** with its **Button text**, and an **Image address**.
+3. Click **Add card** for each one more, up to 8 in total.
+
+The chatbot shows all the cards together, side by side below its answer. In messengers, they come as text.
+
+The cards show what you typed, so change them here when a price changes.
+
+## Form
+
+Use a form when you need several details at once, such as for a quote or a callback.
+
+1. In **Name**, enter the title of the form. Visitors see it.
+2. Under **Fields**, set each field's name and type, and whether it's **Required**. The types are **Text**, **Long text**, **Email**, **Phone**, **Number** and **Choice**. For **Choice**, enter 2 to 20 options, one per line.
+3. Click **Add field** for each one more, up to 8 in total.
+4. In **Button text**, enter your own text if you don't want **Send**.
+
+The form appears in the chat on your website. In messengers, the chatbot asks for the answers one at a time.
+
+The answers are saved in **Chat history** as a message from the visitor, with the form's name on the first line.
+
+## Ask the team
+
+Use it for questions that only your team can answer, such as whether a repair is finished. You only set **Name** and **When to use**.
+
+1. The chatbot sends your team the question, tells the visitor so, and goes on with the chat.
+2. The question waits in **Helpdesk → Consultations** for 23 hours. Everyone who can open **Helpdesk** can answer it.
+3. Your teammate writes the answer and clicks **Send answer**, or clicks **Can't answer**.
+4. The chatbot tells the visitor in its own words, in the same chat. If nobody could answer, it says so and suggests contacting your team directly.
+
+<Warning>
+  The answer goes to the chatbot, which passes it on right away. Leave out anything the visitor must not know.
+</Warning>
+
+Good to know:
+
+- Up to 3 requests can wait in a conversation at once, and a conversation can have up to 10. [Approvals](#ask-for-approval-first) count too.
+- If someone takes over the chat, its open questions are cancelled.
+- It isn't available in amoCRM chats, which can't receive a message later.
+
+## Open a ticket in Helpdesk
+
+Use it for requests that a person has to handle, such as a refund. The chatbot asks for the details your team needs, then hands the chat over. It stays silent until the ticket is closed.
+
+First, set up what the chatbot asks for:
+
+1. Open **Settings → Helpdesk**.
+2. Under **Ticket fields**, click **Add field** for each detail, such as an order number.
+3. Under **Ticket types**, click **Add type**, name it, for example "Refund", and check the fields it has.
+4. For each field, choose who fills it in:
+
+| Choice | What the chatbot does |
+| --- | --- |
+| **The AI asks for it** | Asks before it hands the chat over |
+| **The AI takes it if the customer says it** | Saves the detail, but doesn't ask |
+| **Only your team, the AI never asks** | Leaves the field to your team |
+
+If you also check **Needed to close**, your team can't close the ticket while that field is empty.
+
+Then choose the type under **Ticket type** in the action. The form shows what the AI will ask for. With **No type**, it asks for nothing and hands the chat over.
+
+If a visitor doesn't know a detail, the chatbot asks twice at most, then hands the chat over anyway.
+
+This action isn't available in amoCRM, Bitrix24, Intercom and Zendesk chats, because your agents work in those apps.
+
+## Create a ticket
+
+Use it if your team answers customers by email from Zendesk or Freshdesk. The chatbot asks for a name and an email, creates the ticket, tells the visitor its number, and goes on with the chat.
+
+First, connect your help desk in **Channels**:
+
+- **Zendesk:** click **Connect** on **Zendesk Tickets**, enter your **Zendesk address**, such as `acme.zendesk.com`, and click **Connect Account**. A Zendesk admin has to allow the access. If you also [train on your Zendesk help center](/knowledge/connect-cloud-storage), both use the same Zendesk account.
+- **Freshdesk:** click **Connect** on **Freshdesk**, and enter your **Freshdesk address**, such as `acme.freshdesk.com`, and an **API key**. To find the key in Freshdesk, click your picture and open **Profile settings → View API key**. Tickets are created in the name of the agent whose key it is.
+
+Then choose the help desk under **Create it in** in the action.
+
+- **What's in the ticket:** the visitor's name, email and problem. The chat's messages and a link to it go into a private note.
+- **One ticket per day:** a new problem in the same chat within 24 hours is added to the same ticket.
+- **Emails:** your help desk may email the visitor about the ticket, as it does for its other tickets.
+
+This action isn't available in amoCRM, Bitrix24, Intercom and Zendesk chats either.
+
+## Shopify and Stripe
+
+These actions have no settings of their own. Connect the app, add the action, and check **Name** and **When to use**, which are already filled in.
+
+- **Shopify products** and **Shopify order status:** see [Connect Shopify](/integrations/shopify).
+- **Stripe subscription** and **Stripe invoices and payments:** see [Connect your Stripe account](/integrations/stripe-account). They work only on your website, for customers who are signed in there.
+
 ## Custom API request
 
 Use it to look something up in your own system, such as an order's status, or to send something to it, such as a support ticket.
 
 1. In **Request**, choose **GET** or **POST** and enter the URL. It must start with `https://`, use the standard port, and be reachable from the internet.
 2. Under **Headers**, click **Add header** for each one your API needs, for example `Authorization`.
-3. Under **Parameters**, click **Add parameter** for each value the chatbot should take from the conversation. Set its name, its type, whether it's **Required**, and a description such as "The order number, like A-1042".
+3. Under **Parameters**, click **Add parameter** for each value the chatbot should take from the conversation. Set its name, its type, whether it's **Required**, and a description such as "The order number, like A-1042". A value can also come from the [signed-in customer](#use-details-of-the-signed-in-customer).
 4. Under **Test**, enter sample values and click **Send test request**. Check the status and the response.
 5. Click **Save**.
 
@@ -79,11 +185,43 @@ GET https://api.example.com/orders?order_id=A-1042
 
 The chatbot reads the response and answers from it.
 
+### Use details of the signed-in customer
+
+If you've set up [Personalization](/customize/personalization), your website tells the chatbot who is signed in. A parameter can take its value from there instead of from the conversation.
+
+In the parameter, change **From the conversation** to **Customer: ID**, **Customer: email**, **Customer: name**, **Customer: phone** or **Customer: custom field**. For a custom field, enter its name in the token, such as `plan`.
+
+The model doesn't see or choose this value, so a visitor can't ask for someone else's data. If a **Required** value is missing, the action doesn't run. A visitor who isn't signed in is asked to sign in first.
+
+### Ask for approval first
+
+With **POST**, you can turn on **Require approval**. Then nothing is sent until you approve the request.
+
+1. The chatbot tells the visitor that it passed the request to your team, and goes on with the chat.
+2. The request waits in **Helpdesk → Consultations** for 23 hours. It shows the address and every value.
+3. Click **Approve** to send exactly this request, once. Or click **Decline**, with a reason that only your team sees.
+4. The chatbot tells the visitor how it went, unless someone has taken over the chat.
+
+Only the workspace owner and administrators can approve. Without an answer in 23 hours, the request isn't sent. If you change the action's address or parameters while a request waits, it can't be approved any more, so decline it.
+
+Approval isn't available in amoCRM chats. The action's card shows **Needs approval**.
+
+### Show the response as a card
+
+Turn on **Show the response as a card** to show an order, products or plans from your API as cards.
+
+1. Click **Send test request** first, so that the form knows the fields of the response.
+2. In **Shows**, choose **An order**, **Products** or **Plans**.
+3. If the response has a list, choose it in **List in the response**. The chatbot shows up to 8 of its entries.
+4. Fill in the card's texts. Insert fields of the response, such as `{{order.number}}`. A text whose field is missing is left out.
+
+The form shows an example made from the test response. In messengers, cards come as text. A request that needed approval shows no card.
+
 ### Protect your data
 
 - **Put keys in headers, not in the URL.** Administrators can see the URL. Header values are never shown again after you save them. If you change the URL to another host, you enter them again.
-- **Return only what the visitor may see.** The chatbot can repeat anything in the response. It also doesn't verify who the visitor is, so an order number alone shouldn't unlock personal data.
-- **The model fills in parameters only.** It can't change the URL, the method or the headers.
+- **Return only what the visitor may see.** The chatbot can repeat anything in the response. It doesn't verify what visitors say about themselves, so an order number alone shouldn't unlock personal data. To return personal data, use a value of the [signed-in customer](#use-details-of-the-signed-in-customer).
+- **The model fills in parameters only.** It can't change the URL, the method, the headers, or a value that comes from the signed-in customer.
 
 ### Limits
 
@@ -94,7 +232,9 @@ The chatbot reads the response and answers from it.
 
 ## Test an action
 
-Ask for it in the test chat in [Playground](/customize/playground). Nothing is booked or sent: the chat shows the action's name and the values it would have used. The Shopify actions only read, so they show real products and orders in the test chat too.
+Ask for it in the test chat in [Playground](/customize/playground). Nothing is booked, sent or created, and your team isn't asked anything: the chat shows the action's name and the values it would have used.
+
+Some things are real in the test chat too: cards, forms, free times from Cal.com, and products and orders from Shopify. The Stripe actions show nothing there, because the test chat has no signed-in customer.
 
 To see it run for real, ask in the chat on your website.
 
@@ -109,20 +249,22 @@ To see it run for real, ask in the chat on your website.
 | **Not confirmed** | The other service didn't confirm the result, so it may have gone through. Check there before you repeat it. |
 | **No result** | The run is still going or was interrupted. Check the other service. |
 
+A request that needs approval is listed once you approve it. Questions to your team and tickets opened in Helpdesk aren't listed here: you find them in **Helpdesk**.
+
 If an action fails, the chatbot is told so, and it offers the visitor another way to get help.
 
 ## Turn off or delete an action
 
-Use the switch on the action's card to turn it off and on. **Edit** changes it, and the trash button deletes it.
+Use the switch on the action's card to turn it off and on. **Edit** changes it, and the trash button deletes it. If a [procedure](#use-an-action-only-in-procedures) calls an action that is off or deleted, the chatbot skips that procedure.
 
 A card can also show why an action isn't running:
 
-- **Needs a connection**: Slack, Cal.com or Shopify was disconnected. Click **Connect**.
+- **Needs a connection**: the app it uses, such as Slack or Stripe, was disconnected. Click **Connect**.
 - **Not on your plan**: your plan no longer includes this action. Click **See plans**.
 
 ## Things to know
 
-- **Credits.** An answer that runs actions takes twice the credits of your model, however many actions it runs. See [What an answer costs](/account/plans-and-billing#what-an-answer-costs).
-- **No repeats.** Within one conversation, the chatbot can book, send to Slack or make **POST** requests up to 5 times in total. It doesn't repeat the same request within 10 minutes.
+- **Credits.** An answer that runs actions takes twice the credits of your model, however many actions it runs. When your team settles a question or an approval, the chatbot's next message takes the credits of a usual answer. See [What an answer costs](/account/plans-and-billing#what-an-answer-costs).
+- **No repeats.** Within one conversation, the chatbot can book, send to Slack, create tickets in your help desk or make **POST** requests up to 5 times in total. It doesn't repeat the same request within 10 minutes.
 - **Your team comes first.** While someone has [taken over a conversation](/conversations/take-over-a-conversation), the chatbot runs nothing in it.
 - **Custom responses skip actions.** When a question matches a [custom response](/knowledge/custom-responses), the chatbot sends that answer and runs nothing.
