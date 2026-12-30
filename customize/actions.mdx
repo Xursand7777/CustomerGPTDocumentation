@@ -12,7 +12,12 @@ An action is something the chatbot can do in a conversation besides answering. Y
 | **Book a meeting** | Offers free times from your Cal.com calendar and books the one the visitor confirms | Growth and above | [Cal.com](/leads/book-meetings) connected |
 | **Slack message** | Tells your team in one Slack channel what a visitor needs | Growth and above | [Slack](/integrations/slack) connected |
 | **Shopify products** | Searches your Shopify store and shows products with a photo, price and link | Growth and above | [Shopify](/integrations/shopify) connected |
-| **Shopify order status** | Tells customers the status of their own order, what's in it and where the parcel is | Growth and above | [Shopify](/integrations/shopify#2-set-up-order-status-optional) connected with order status |
+| **Shopify cart** | Shows what's in the visitor's cart, with a link to the checkout | Growth and above | [Shopify](/integrations/shopify) connected |
+| **Change the Shopify cart** | Adds products to the visitor's cart, changes how many there are, and removes them | Growth and above | [Shopify](/integrations/shopify) connected |
+| **Shopify order status** | Tells customers the status of their own order, what's in it and where the parcel is | Growth and above | Shopify connected with [an app for orders](/integrations/shopify#2-set-up-orders-optional) |
+| **Place a Shopify order** | Orders what's in the cart with payment on delivery, or sends products free of charge once your team approves | Growth and above | Shopify connected with an app that has [the scope for it](/integrations/shopify#scopes) |
+| **Shopify returns** | Opens a return or an exchange for the customer's own order | Growth and above | Shopify connected with an app that has [the scope for it](/integrations/shopify#scopes) |
+| **Tag a Shopify order** | Puts one of your tags on the customer's own order | Growth and above | Shopify connected with an app that has [the scope for it](/integrations/shopify#scopes) |
 | **Stripe subscription** | Tells signed-in customers their plan, its price and the next payment | Growth and above | A [Stripe account](/integrations/stripe-account) connected, and [Personalization](/customize/personalization) |
 | **Stripe invoices and payments** | Shows signed-in customers their latest invoices, payments and refunds | Growth and above | A [Stripe account](/integrations/stripe-account) connected, and [Personalization](/customize/personalization) |
 | **Cards** | Shows plans or products that you fill in yourself as cards with a price, a picture and a link | Growth and above | Nothing |
@@ -158,10 +163,10 @@ This action isn't available in amoCRM, Bitrix24, Intercom and Zendesk chats eith
 
 ## Shopify and Stripe
 
-These actions have no settings of their own. Connect the app, add the action, and check **Name** and **When to use**, which are already filled in.
+Connect the app, add the action, and check **Name** and **When to use**, which are already filled in.
 
-- **Shopify products** and **Shopify order status:** see [Connect Shopify](/integrations/shopify).
-- **Stripe subscription** and **Stripe invoices and payments:** see [Connect your Stripe account](/integrations/stripe-account). They work only on your website, for customers who are signed in there.
+- **Shopify:** some of the actions have settings, such as which products to leave out or how many days customers have to return something. See [Action settings](/integrations/shopify#action-settings).
+- **Stripe subscription** and **Stripe invoices and payments:** these have no settings of their own. See [Connect your Stripe account](/integrations/stripe-account). They work only on your website, for customers who are signed in there.
 
 ## Custom API request
 
@@ -195,10 +200,10 @@ The model doesn't see or choose this value, so a visitor can't ask for someone e
 
 ### Ask for approval first
 
-With **POST**, you can turn on **Require approval**. Then nothing is sent until you approve the request.
+With **POST**, you can turn on **Require approval**. Then nothing is sent until you approve the request. **Place a Shopify order** and **Shopify returns** have the same switch, and their requests wait in the same place.
 
 1. The chatbot tells the visitor that it passed the request to your team, and goes on with the chat.
-2. The request waits in **Helpdesk → Consultations** for 23 hours. It shows the address and every value.
+2. The request waits in **Helpdesk → Consultations** for 23 hours. It shows the address and every value, or what will change in your Shopify store.
 3. Click **Approve** to send exactly this request, once. Or click **Decline**, with a reason that only your team sees.
 4. The chatbot tells the visitor how it went, unless someone has taken over the chat.
 
@@ -234,7 +239,7 @@ The form shows an example made from the test response. In messengers, cards come
 
 Ask for it in the test chat in [Playground](/customize/playground). Nothing is booked, sent or created, and your team isn't asked anything: the chat shows the action's name and the values it would have used.
 
-Some things are real in the test chat too: cards, forms, free times from Cal.com, and products and orders from Shopify. The Stripe actions show nothing there, because the test chat has no signed-in customer.
+Some things are real in the test chat too: cards, forms, free times from Cal.com, and products and orders from Shopify. The test chat has no Shopify cart, so the cart is empty there. The Stripe actions show nothing there, because the test chat has no signed-in customer.
 
 To see it run for real, ask in the chat on your website.
 
@@ -265,6 +270,6 @@ A card can also show why an action isn't running:
 ## Things to know
 
 - **Credits.** An answer that runs actions takes twice the credits of your model, however many actions it runs. When your team settles a question or an approval, the chatbot's next message takes the credits of a usual answer. See [What an answer costs](/account/plans-and-billing#what-an-answer-costs).
-- **No repeats.** Within one conversation, the chatbot can book, send to Slack, create tickets in your help desk or make **POST** requests up to 5 times in total. It doesn't repeat the same request within 10 minutes.
+- **No repeats.** Within one conversation, the chatbot can book, send to Slack, create tickets in your help desk, make **POST** requests, and place, return or tag Shopify orders up to 5 times in total. It can change a cart more often. It doesn't repeat the same request within 10 minutes.
 - **Your team comes first.** While someone has [taken over a conversation](/conversations/take-over-a-conversation), the chatbot runs nothing in it.
 - **Custom responses skip actions.** When a question matches a [custom response](/knowledge/custom-responses), the chatbot sends that answer and runs nothing.

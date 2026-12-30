@@ -1,31 +1,35 @@
 ---
 title: "Connect Shopify"
-description: "Let your chatbot search the products in your Shopify store and tell customers where their order is."
+description: "Let your chatbot search your Shopify store, fill the cart, check and place orders, open returns and tag orders, with actions you turn on one by one."
 ---
 
-Once connected, your chatbot can do two things with your store:
+Once connected, your chatbot can work with your Shopify store in the chat. You choose which of these it does:
 
 - **Find products.** It searches your store and shows products with a photo, price and link.
+- **Fill the cart.** It adds products to the visitor's cart, changes how many there are, and links to the checkout.
 - **Check an order.** It tells customers the status of their own order, what's in it and its tracking number.
+- **Place an order.** It orders what's in the cart with payment on delivery, or sends products free of charge once your team approves.
+- **Open a return.** It opens a return or an exchange for the customer's own order.
+- **Tag an order.** It puts one of your tags on the customer's own order, so that your team sees what they asked for.
 
 The **Shopify** card is on the **Channels** page, available on the Growth plan and above. Only the workspace owner and administrators can connect a store.
 
 <Note>
-  The chatbot only reads your store. It can't change, cancel or refund an order.
+  The chatbot can't take a payment, refund money or cancel an order. Customers pay online in Shopify's checkout, and your team sends money back in Shopify.
 </Note>
 
-Product search needs only your store's address. Order status also needs a small app that you create in your store, described in step 2. You can add it later.
+Products and the cart need only your store's address. Everything about orders also needs a small app that you create in your store, described in step 2. You can add it later.
 
 ## 1. Connect your store
 
 1. In Shopify, open **Settings → Domains** and copy your store's permanent address. It looks like `my-store.myshopify.com`.
 2. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Shopify**.
 3. Paste the address into **Store address**.
-4. If you don't need order status, click **Check and save** and go to [step 3](#3-turn-on-the-actions). Otherwise, leave the form open and continue with step 2.
+4. If you only need products and the cart, click **Check and save** and go to [step 3](#3-turn-on-the-actions). Otherwise, or if your store is still closed with a password, leave the form open and continue with step 2.
 
 The connection is saved for this chatbot only. Repeat these steps for each chatbot that should use the store.
 
-## 2. Set up order status (optional)
+## 2. Set up orders (optional)
 
 Shopify gives access to orders only through an app, so you create one of your own.
 
@@ -34,7 +38,7 @@ Shopify gives access to orders only through an app, so you create one of your ow
 </Warning>
 
 1. Open Shopify's [Dev Dashboard](https://dev.shopify.com/dashboard), click **Create app**, choose **Start from Dev Dashboard**, name the app, and click **Create**.
-2. On the app's **Versions** page, add `read_orders` under **Scopes**. Shopify then shows orders from the last 60 days. For older orders, add `read_all_orders` too. CustomerGPT doesn't use the other fields.
+2. On the app's **Versions** page, add `read_orders` under **Scopes**, and the other [scopes](#scopes) for what you want the chatbot to do. CustomerGPT doesn't use the other fields.
 3. Click **Release**.
 4. In the app, open **Settings → Access requests** and find **Protected customer data access**. Request level 1, and the **Email** field of level 2. The chatbot compares the email to make sure that an order belongs to the customer.
 5. Click **Install app** and install it in your store.
@@ -43,29 +47,103 @@ Shopify gives access to orders only through an app, so you create one of your ow
 
 The card now shows **Connected**, with your store's name and what the chatbot can read: **products and orders**. The secret is never shown again. To change something later, click **Manage** on the card.
 
+### Scopes
+
+Add only the scopes you use:
+
+| Scope | What it's for |
+| --- | --- |
+| `read_orders` | Always needed. Shopify then shows orders from the last 60 days. |
+| `read_all_orders` | Orders older than 60 days |
+| `write_draft_orders` | **Place a Shopify order** |
+| `write_returns` | **Shopify returns** |
+| `write_orders` | **Tag a Shopify order** |
+| `unauthenticated_read_product_listings`, `unauthenticated_read_product_tags`, `unauthenticated_read_checkouts` and `unauthenticated_write_checkouts` | Products and the cart while your store is closed with a password. You need all four. |
+
+### Add a scope later
+
+1. In the Dev Dashboard, add the scope to the app's version and release it.
+2. Approve the new version in your store.
+3. In CustomerGPT, open **Channels**, click **Manage** on **Shopify**, then **Check and save**. Leave **Client secret** empty to keep the saved one.
+
+Until you save again, CustomerGPT doesn't know about the new scope.
+
 ## 3. Turn on the actions
 
-Connecting the store doesn't change what the chatbot does. You turn that on with two [actions](/customize/actions):
+Connecting the store doesn't change what the chatbot does. You turn that on with [actions](/customize/actions):
+
+| Action | What it does | Needs |
+| --- | --- | --- |
+| **Shopify products** | Finds products and shows them as cards | Your store's address |
+| **Shopify cart** | Shows what's in the visitor's cart, with a link to the checkout | Your store's address |
+| **Change the Shopify cart** | Adds and removes products, and changes how many there are | Your store's address, and **Shopify products** |
+| **Shopify order status** | Tells customers the status of their own order | The app from step 2 |
+| **Place a Shopify order** | Orders what's in the cart, or sends products free of charge | The app with `write_draft_orders` |
+| **Shopify returns** | Opens a return or an exchange | The app with `write_returns` |
+| **Tag a Shopify order** | Puts one of your tags on an order | The app with `write_orders` |
 
 1. Open **Actions → All actions** and click **Add action**.
-2. Click **Add** next to **Shopify products**.
-3. Check **Name** and **When to use**. Both are filled in, and there's nothing else you need to set.
-4. Click **Save**. The action is on right away.
-5. If you set up order status, do the same for **Shopify order status**.
+2. Click **Add** next to the action you want.
+3. Check **Name** and **When to use**. Both are filled in.
+4. Check the [settings](#action-settings) of the action, if it has any, and click **Save**. The action is on right away.
 
-If the button says **Connect Shopify** next to **Shopify order status**, the store is connected without the app from step 2.
+If the button says **Connect Shopify** instead, the store is connected without the app from step 2, or the app lacks a scope. The window names the missing scope.
+
+Each of these counts toward the 10 actions a chatbot can have.
+
+### Action settings
+
+**Shopify cart**, **Change the Shopify cart** and **Shopify order status** have no settings of their own. The others do:
+
+**Shopify products**
+
+- **Leave out sold-out products** hides what isn't available.
+- **Leave out products tagged** hides products with the Shopify tags you enter, such as `wholesale`. Separate them with commas, up to 20.
+
+**Place a Shopify order**
+
+- **Payment:** choose **On delivery** to let visitors order what's in their cart. Add **Shopify cart** and **Change the Shopify cart** too. Choose **Free of charge** for gifts and replacements, and add **Shopify products** too. A free order always waits for your approval.
+- **Require approval** makes orders with payment on delivery wait for your approval as well.
+- **Tags for the order** help you find these orders in Shopify.
+
+**Shopify returns**
+
+- **Days to return** counts from the delivery. It's 30 unless you change it. Leave it empty for no limit.
+- **Allow exchanges** lets customers choose other products instead of the money. Add **Shopify products** too. Your team settles a difference in price.
+- **Require approval** is on for a new action. Turn it off to open returns without asking your team.
+
+**Tag a Shopify order**
+
+- **Tags:** enter up to 20, separated by commas. The chatbot chooses one of them and can't use any other.
+
+A request that needs approval waits in **Helpdesk → Consultations** for 23 hours. See [Ask for approval first](/customize/actions#ask-for-approval-first).
 
 ## Test it
 
-Open the test chat in [Playground](/customize/playground) and ask for a product you sell. Then ask where an order is, and give its number and the email it was placed with. These actions only read, so the test chat shows real products and orders from your store.
+Open the test chat in [Playground](/customize/playground) and ask for a product you sell. Then ask where an order is, and give its number and the email it was placed with. The test chat shows real products and orders, but it changes nothing in your store. It has no cart, so the cart is empty there.
 
 To let customers use it, the chat has to be on your store. Connecting Shopify doesn't add it: see [Add the chatbot to your website](/install/add-to-your-website).
 
+<Warning>
+  In the chat on your store, everything is real. If you place an order there to try it, cancel it in Shopify afterwards.
+</Warning>
+
 ## What your customers see
+
+In connected channels, such as Slack and Telegram, products, carts and orders come as text instead of cards.
 
 ### Products
 
 The chatbot shows up to 6 products as cards. Each has a photo, a price and a **View** link to the product's page, and **Sold out** if it isn't available. Prices and stock are the ones Shopify has at that moment.
+
+In the chat on your store, a card also has an **Add to cart** button. If a product comes in several variants, the button says **Select options** first, and the customer chooses one on the card.
+
+### Cart
+
+The card shows what's in the cart and a link to the checkout, where the customer pays.
+
+- **On your store**, it's the cart the customer has open there. Whether the store's cart icon changes at once depends on your theme.
+- **Anywhere else**, such as in Telegram, the chat has a cart of its own.
 
 ### Orders
 
@@ -78,40 +156,71 @@ What a customer has to give depends on whether your website tells the chat who t
 | Signed in on your website | Nothing, or an order number | Up to 3 of the latest orders placed with their email, or the one they ask about |
 | Anyone else | The order number and the email it was placed with | That order |
 
-Customers count as signed in only if you've set up [Personalization](/customize/personalization), which takes some code on your server. Without it, and in connected channels such as Slack and Telegram, the chatbot asks for the number and the email. It also asks a signed-in customer for both if they ordered with another email.
+Customers count as signed in only if you've set up [Personalization](/customize/personalization), which takes some code on your server. Without it, and in connected channels, the chatbot asks for the number and the email. It also asks a signed-in customer for both if they ordered with another email.
 
-In connected channels, products and orders come as text instead of cards.
+Returns and tags work for the same orders: the customer's own, and no others.
+
+### Payment on delivery
+
+1. The chatbot asks for the customer's name, email, phone number and address.
+2. It takes your cheapest delivery to that address, and shows the items, the total and the address.
+3. It places the order only after the customer confirms. If you turned on **Require approval**, the order then waits for your team.
+
+The order appears in Shopify as not paid, and its items leave the cart. The order's note says which chat it came from. To pay online, customers use the checkout link of the cart.
+
+### Free of charge
+
+For a gift, or a replacement for something that arrived broken, the chatbot asks for the same details and sends the request to your team. Nothing is ordered until the workspace owner or an administrator approves it. The customer pays nothing for the products or the delivery.
+
+### Returns and exchanges
+
+1. The chatbot looks up what can still go back: items that were sent, aren't returned yet, and are within your days to return.
+2. It agrees with the customer which items go back, how many and why.
+3. It opens the return in Shopify, after your team's approval if the action requires it.
+
+In Shopify, the reason is **Other**, with the customer's own words in the note. Once the items arrive, your team sends the money back in Shopify.
+
+### Tags
+
+If a customer asks for something your team has to see, such as gift wrapping, the chatbot adds one of your tags to the order. It doesn't change anything else in the order. What your team does with the tag is up to you.
 
 ## How it works
 
-- **Private details stay private.** The chatbot doesn't request the customer's name, address or phone number from Shopify. If the number or the email is wrong, it doesn't say which one.
+- **Private details stay private.** The chatbot doesn't request the customer's name, address or phone number from Shopify. To place an order, it asks the customer for them. If an order's number or email is wrong, it doesn't say which one.
 - **Guessing is limited.** After 10 wrong tries within an hour with the same email or the same order number, the chatbot refuses more and asks the customer to try again in an hour or contact your team.
-- **Your team sees orders too.** Once order status is connected, a ticket in **Helpdesk** lists the 3 latest orders placed with the email from the chat. Anyone can type an email in a chat, so check that it's the customer's own before you share details.
-- **Other answers don't change.** Questions about shipping, sizes or returns are still answered from your [knowledge base](/knowledge/add-your-website).
+- **Your team sees orders too.** Once the app from step 2 is connected, a ticket in **Helpdesk** lists the 3 latest orders placed with the email from the chat. Anyone can type an email in a chat, so check that it's the customer's own before you share details.
+- **Other answers don't change.** Questions about shipping, sizes or your return policy are still answered from your [knowledge base](/knowledge/add-your-website).
 - **Credits.** An answer that runs an action takes twice the credits of your model. See [What an answer costs](/account/plans-and-billing#what-an-answer-costs).
 
 ## Limits
 
-- **Published products only.** The chatbot finds products that are published in your online store. It can't search them while the store is closed with a password, so until the store is open you can connect it only together with order status.
+- **Published products only.** The chatbot finds products that are published in your online store.
+- **Stores closed with a password.** Products and the cart work only if your app has the four `unauthenticated_` [scopes](#scopes).
 - **60 days of orders**, unless your app has `read_all_orders`.
 - **The customer's 100 latest orders.** An order number is looked up only among these.
+- **One delivery option.** An order with payment on delivery takes your cheapest delivery. Your automatic discounts apply, but discount codes in the cart don't. For another delivery or a code, customers use the checkout.
+- **No approvals in amoCRM chats.** Free orders, and orders and returns that require approval, aren't available there.
 - **Card labels in two languages.** Words on the cards, such as **Sold out** and **Track**, are in Russian if the customer writes in Cyrillic, and in English otherwise.
 
 ## If something doesn't work
 
-Most of these messages appear in the form when you click **Check and save**. If an order can't be read later, during a chat, the reason is under **Recent runs** on the **Actions** page.
+Most of these messages appear in the form when you click **Check and save**. If something goes wrong later, during a chat, the reason is under **Recent runs** on the **Actions** page.
 
 - **"Enter the permanent address of your store…"** You entered your own domain, such as `my-store.com`. Use the address that ends in `.myshopify.com`.
+- **"This store is closed with a password…"** Open the store, or set up the app in step 2 with the four `unauthenticated_` [scopes](#scopes).
 - **"The Shopify app has no read_orders scope."** Add the scope to the app's version, release it, and approve the new version in your store.
 - **"The Shopify app may not read orders with their email."** Allow level 1 and the **Email** field of level 2 under **Protected customer data access**.
 - **"Shopify does not let this app into the store."** The app and the store belong to different accounts. Create the app again with the account that owns the store.
 - **"The Shopify app is not installed in the store."** Open the app in the Dev Dashboard and click **Install app**.
 - **"Shopify refused the Client ID and secret."** Copy both again, and check that the app is installed in the store.
-- **"Shopify did not let the chatbot search products"** on the card. This happens while the store is closed with a password. Once it's open, click **Manage**, then **Check and save**.
+- **"Shopify did not let the AI agent search products"** on the card. This happens while the store is closed with a password. Open the store or [add the four scopes](#add-a-scope-later), then click **Manage** and **Check and save**.
+- **"Your Shopify app needs the scope…"** when you add an action, or **"The Shopify app may not do this"** under **Recent runs**. [Add the scope](#add-a-scope-later) and save the connection again.
 - **The chatbot doesn't find an order.** Check that the number and the email match the order in Shopify, and that the order isn't older than 60 days, unless your app has `read_all_orders`.
+- **The chatbot says you don't deliver to an address.** Shopify has no delivery option for it. Check your shipping zones in Shopify.
+- **The chatbot refuses a return.** The items weren't marked as sent in Shopify, are already returned, or are past your **Days to return**.
 
 ## Disconnect
 
-In **Channels**, click **Disconnect** on **Shopify** and confirm. CustomerGPT deletes the saved keys, and both actions stop working. Their cards on the **Actions** page then say **Needs a connection**.
+In **Channels**, click **Disconnect** on **Shopify** and confirm. CustomerGPT deletes the saved keys, and all Shopify actions stop working. Their cards on the **Actions** page then say **Needs a connection**.
 
-If you created an app for order status, uninstall it in Shopify too.
+If you created an app in step 2, uninstall it in Shopify too.
