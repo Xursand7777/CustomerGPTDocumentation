@@ -9,16 +9,19 @@ Rate limits are available on the Growth plan and above.
 
 ## Set the limits
 
-Select your chatbot, open **Chatbot settings**, and go to **Security**:
+Select your chatbot, open **Settings → Security**, and fill in **Rate limit**:
 
-- **Max messages per conversation**: how many messages one visitor can send in a conversation. Leave it empty for no limit.
-- **Messages per minute (anti-spam)**: how many messages one conversation can send per minute. Leave it empty for no limit.
+- **messages every minute**: how many messages one conversation can send per minute. Leave it empty for no limit.
+- **messages per conversation**: how many messages one visitor can send in a conversation. Leave it empty for no limit.
+- **Message at the limit**: what the visitor reads when they reach a limit.
 
 Click **Save** to apply your changes.
 
 ## What visitors see
 
-When a visitor hits a limit, the chatbot doesn't answer, and the chat shows one of these messages, with your number in the first:
+When a visitor hits a limit, the chatbot doesn't answer their question. They get your **Message at the limit** instead.
+
+If you leave that field empty, messengers stay silent, and the chat on your website shows one of these messages, with your number in the first:
 
 - `CONVERSATION_LIMIT_REACHED: You have reached the maximum limit of 20 messages for this conversation.`
 - `RATE_LIMIT_EXCEEDED: You are sending messages too quickly. Please wait a moment.`

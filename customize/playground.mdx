@@ -21,7 +21,7 @@ The badge at the top shows whether the chatbot has content to answer from:
 
 ## Write instructions
 
-**Instructions** describe the chatbot's role, its style, and what to talk about or avoid. They can be up to 6,000 characters long. If you leave the field empty, the chatbot answers with its default behavior.
+**Instructions** describe the chatbot's role, its style, and what to talk about or avoid. They can be up to 30,000 characters long. If you leave the field empty, the chatbot answers with its default behavior.
 
 To start from an example, click **Support agent**, **Sales assistant** or **Short answers** above the field, then edit the text. **Reset to default** clears the field.
 
@@ -52,17 +52,22 @@ Instructions add to the chatbot's built-in rules and don't replace them. The cha
 | --- | --- | --- |
 | **Fast** | 1 | Answers quickly. Right for most questions. |
 | **Smart** | 2 | Thinks harder about complicated questions, so answers can take longer. |
-| A model from MoonshotAI | 1 | When you prefer this provider. Answers can take longer than with **Fast**. |
-| A model from OpenAI, Anthropic, Google, DeepSeek, Mistral or Z.ai | 2 | When you prefer a specific provider. Answers can take longer than with **Fast**. |
+| A model from OpenAI, Anthropic, Google, DeepSeek, MoonshotAI, Mistral, Z.ai, Qwen or xAI | 1 to 5 | When you prefer a specific provider. Answers can take longer than with **Fast**. |
 
 The list shows the credits next to each model. An answer that runs an action takes twice as many; see [What an answer costs](/account/plans-and-billing#what-an-answer-costs).
 
 If a provider's model is unavailable, **Fast** answers instead, so the visitor still gets a reply. That answer takes the credits of the model you chose. If you move to a plan without these models, **Fast** answers until you upgrade again.
 
+## Set the temperature
+
+**Temperature** sets how much the wording of answers varies. At 0, the same question gets the same answer. Higher values, up to 1, vary the wording more. It's 0.3 until you change it.
+
+Only some models use it. For the others, including **Fast** and **Smart**, the page shows **Not used**.
+
 ## Try it in the test chat
 
 1. Type a question in **Ask a test question…** and send it.
-2. Change the instructions, tone or model, and ask again. You don't need to save first.
+2. Change the instructions, tone, model or temperature, and ask again. You don't need to save first.
 3. Click the restart button at the top of the chat to begin a new conversation.
 
 Good to know:

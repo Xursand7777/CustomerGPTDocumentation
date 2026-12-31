@@ -5,32 +5,23 @@ description: "Let your CustomerGPT chatbot answer direct messages and @mentions 
 
 Once connected, your chatbot answers people who message it directly in Slack or @mention it in a channel. It replies in a thread, from the same knowledge it uses on your website.
 
-Slack is set up on the **Channels** page, available on the Growth plan and above. You create a small Slack app in your workspace, then give CustomerGPT its token.
+Slack is set up on the **Channels** page, available on the Growth plan and above.
 
-## 1. Create the Slack app
-
-1. Go to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From scratch**, name it after your chatbot, and pick your workspace.
-2. Under **OAuth & Permissions → Scopes → Bot Token Scopes**, add `app_mentions:read`, `chat:write`, and `im:history`.
-3. Under **App Home**, turn on the **Messages Tab** and allow users to send messages from it.
-4. Click **Install to Workspace** and approve.
-
-## 2. Connect it to CustomerGPT
+## Connect
 
 1. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Slack**.
-2. Paste the **Bot User OAuth Access Token** from **OAuth & Permissions** in Slack. It starts with `xoxb-`.
-3. Paste the **Signing Secret** from **Basic Information → App Credentials** in Slack.
-4. Copy **Your Slack Event Webhook Link**, then click **Save Settings**.
+2. Click **Add to Slack**.
+3. In Slack, choose your workspace and allow the CustomerGPT app. Slack brings you back to CustomerGPT.
 
-## 3. Send Slack's events to CustomerGPT
+To answer in one more Slack workspace, click **Manage** on the **Slack** card, then **Add another workspace**.
 
-1. Back in your Slack app, open **Event Subscriptions** and turn on **Enable Events**.
-2. Paste the webhook link into **Request URL**. Slack checks it and shows **Verified**.
-3. Under **Subscribe to bot events**, add `app_mention` and `message.im`.
-4. Click **Save Changes**. If Slack asks you to reinstall the app, do so.
+<Note>
+  A Slack workspace answers through one chatbot. If you add a workspace that already uses another of your chatbots, it moves to this one.
+</Note>
 
 ## Test it
 
-Open a direct message with the app in Slack and ask a question, or invite the app to a channel with `/invite @YourApp` and @mention it. The answer arrives in a thread.
+Open a direct message with the CustomerGPT app in Slack and ask a question. To use it in a channel, add it there with `/invite @CustomerGPT`, then @mention it. The answer arrives in a thread.
 
 ## How it works
 
@@ -39,6 +30,36 @@ Open a direct message with the app in Slack and ask a question, or invite the ap
 - **Sales Automation applies.** If it's on, the chatbot qualifies and collects contact details in Slack too. See [Collect leads](/leads/collect-leads).
 - **You can reply yourself.** Click **Take Over Chat** on the conversation in **Chat history** to pause the chatbot in that thread. The app posts **🎧 A team member has joined and will reply here.**, then posts each reply you send. Click **Release Chat to AI** to hand the thread back. See [Take over a conversation](/conversations/take-over-a-conversation).
 
-## Pause or disconnect
+## Disconnect
 
-Click **Pause Bot** on the **Slack** card to stop answering without losing the settings, and **Activate Bot** to resume. To disconnect for good, uninstall the app from your Slack workspace.
+Click **Manage** on the **Slack** card, then **Disconnect** next to the workspace. This removes the CustomerGPT app from that Slack workspace, and the chatbot stops answering there.
+
+## Use your own Slack app
+
+You can connect a Slack app that you create yourself instead, for example to give the bot your own name and picture.
+
+### 1. Create the Slack app
+
+1. Go to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From scratch**, name it after your chatbot, and pick your workspace.
+2. Under **OAuth & Permissions → Scopes → Bot Token Scopes**, add `app_mentions:read`, `chat:write`, and `im:history`.
+3. Under **App Home**, turn on the **Messages Tab** and allow users to send messages from it.
+4. Click **Install to Workspace** and approve.
+
+### 2. Connect it to CustomerGPT
+
+1. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** or **Manage** on **Slack**.
+2. Open **Use your own Slack app instead**.
+3. Paste the **Bot User OAuth Access Token** from **OAuth & Permissions** in Slack. It starts with `xoxb-`.
+4. Paste the **Signing Secret** from **Basic Information → App Credentials** in Slack.
+5. Copy **Your Slack Event Webhook Link**, then click **Save Settings**.
+
+### 3. Send Slack's events to CustomerGPT
+
+1. Back in your Slack app, open **Event Subscriptions** and turn on **Enable Events**.
+2. Paste the webhook link into **Request URL**. Slack checks it and shows **Verified**.
+3. Under **Subscribe to bot events**, add `app_mention` and `message.im`.
+4. Click **Save Changes**. If Slack asks you to reinstall the app, do so.
+
+### Pause or disconnect your own app
+
+Click **Pause AI Agent** on the **Slack** card to stop answering without losing the settings, and **Activate AI Agent** to resume. If you've also connected a workspace with **Add to Slack**, these buttons are called **Pause your own app** and **Activate your own app**. To disconnect for good, uninstall the app from your Slack workspace.

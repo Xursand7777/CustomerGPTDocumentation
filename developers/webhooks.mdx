@@ -1,6 +1,6 @@
 ---
 title: "Webhooks"
-description: "Receive messages, leads, handoffs, and bookings at your own endpoint, signed so you can verify them."
+description: "Receive messages, leads, handoffs, bookings, and tickets at your own endpoint, signed so you can verify them."
 ---
 
 A webhook sends an HTTP POST to your URL when something happens in a conversation. Use it to feed your CRM or helpdesk, or a Make, n8n or Zapier flow.
@@ -9,12 +9,15 @@ Webhooks are available on the Scale plan and above.
 
 ## Set up a webhook
 
-1. Select your chatbot and open **Sales Automation**.
-2. Under **External integration (Webhook)**, enter the **Destination webhook URL**.
-3. Enter a **Signing secret**: a long random string that only you and the receiver know.
-4. Click **Save integration**.
+1. Select your chatbot and open **Settings → Webhooks**.
+2. Under **Events**, check the [events](#events) this endpoint should get. All of them are checked at first.
+3. Enter your URL in **Endpoint**.
+4. Next to **Signing secret**, click **Generate Secret**, and copy the secret to the receiver.
+5. Click **Save**.
 
-The same two fields are also in **Chatbot settings**, under **Webhooks**, where **Generate Secret** creates a secret for you and **Save** applies your changes. Both places change the same settings. The webhook works whether Sales Automation is on or off.
+To send events to more than one address, click **Add endpoint**. A chatbot can have up to five endpoints, each with its own URL, secret and events.
+
+The URL and secret of the first endpoint are also under **Sales Automation → External integration (Webhook)**. Both places change the same settings. Webhooks work whether Sales Automation is on or off.
 
 <Warning>
   Always set a signing secret. Without one, webhooks arrive without the `x-customergpt-signature` header, so nothing proves that a request came from CustomerGPT.
@@ -30,6 +33,10 @@ The URL must be publicly reachable on the standard port, 443 for HTTPS or 80 for
 | `lead.captured` | A visitor leaves an email or phone number for the first time in a conversation, with Sales Automation on. Sent once per conversation. |
 | `conversation.escalated` | A conversation is handed to your team, either by the visitor or by Sales Automation. See [Take over a conversation](/conversations/take-over-a-conversation). |
 | `booking.created` | A visitor books a meeting in the chat. See [Book meetings](/leads/book-meetings). |
+| `ticket.created` | A new ticket in **Helpdesk** matches a rule that sends a webhook. |
+| `ticket.updated` | A rule that runs later, for example on a ticket nobody has answered, matches a ticket and sends a webhook. |
+
+The two ticket events are sent only by Helpdesk rules. To set one up, open **Settings → Helpdesk**, add a rule, and under **Webhook** check that it sends the event.
 
 ## The request
 
@@ -72,10 +79,12 @@ x-customergpt-event-id: 0b5a7c1e-3f0e-4c4b-9b8f-2f6a1d9e7c11
 | `lead.captured` | `chatbotId`, `conversationId`, `visitorName`, `visitorEmail`, `visitorPhone`, `salesProfile` |
 | `conversation.escalated` | `chatbotId`, `conversationId`, `visitorName`, `visitorEmail`, `visitorPhone`, plus `salesProfile` when Sales Automation handed it over or `startedOn` when the visitor asked |
 | `booking.created` | `chatbotId`, `conversationId`, `eventTitle`, `attendeeName`, `attendeeEmail`, `startTime`, `bookingUid` |
+| `ticket.created` | `chatbotId`, `conversationId`, `ticketNumber`, `subject`, `channel`, `visitorName`, `visitorEmail`, `visitorPhone`, `assignee` (`name` and `email`, or `null`), `team`, `type`, `fields` (your own ticket fields by name), `rules` (names of the rules that sent it) |
+| `ticket.updated` | The same as `ticket.created`, plus `status`, `priority` and `tags` |
 
 ## Verify the signature
 
-`x-customergpt-signature` is the hex-encoded HMAC-SHA256 of the raw request body, keyed with your signing secret. A chatbot without a signing secret sends its webhooks without this header, and the example below refuses them with `401`.
+`x-customergpt-signature` is the hex-encoded HMAC-SHA256 of the raw request body, keyed with the signing secret of that endpoint. An endpoint without a signing secret gets its webhooks without this header, and the example below refuses them with `401`.
 
 Compute the signature over the body exactly as received, before parsing the JSON:
 
