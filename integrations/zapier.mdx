@@ -151,7 +151,7 @@ Asks your AI agent a question and returns the answer, based on the same knowledg
 
 **Returns:** **Question** and **Answer**, to use in a later step.
 
-- Each answer [takes credits](/account/plans-and-billing#what-an-answer-costs) of your plan, including the ones you get with **Test step**.
+- Each answer [takes message credits](/account/plans-and-billing#what-an-answer-costs) of your plan, including the ones you get with **Test step**.
 - Every question stands on its own. The AI agent doesn't remember earlier questions from the Zap, and the exchange doesn't appear in **Chat history**.
 - With Sales Automation on, the answer can end with a qualification question, as in the chat.
 
@@ -166,7 +166,7 @@ Sends a message from your team to the visitor. They see it in the chat at once, 
 
 **Returns:** the reply's **ID**, **Conversation ID**, **Sender** and **Reply**.
 
-The conversation must already be handed over to your team, as it is after a **New Handoff**. In any other conversation, first add an **Update Conversation** step that sets **Answered by** to **Your team**. Replies don't take credits.
+The conversation must already be handed over to your team, as it is after a **New Handoff**. In any other conversation, first add an **Update Conversation** step that sets **Answered by** to **Your team**. Replies don't take message credits.
 
 ### Update Conversation
 
@@ -296,7 +296,7 @@ Follow this order, so your Zaps keep working until the new key takes over:
 | --- | --- |
 | Zaps with a CustomerGPT trigger that are on at the same time | 100 per workspace |
 | Requests from Zapier | 120 per minute for each API key |
-| AI agent answers | Your plan's [monthly credits](/account/plans-and-billing#plans). Only **Ask Chatbot** uses them |
+| AI agent answers | Your plan's [monthly message credits](/account/plans-and-billing#plans). Only **Ask Chatbot** uses them |
 
 Zapier counts its own usage in tasks. Each action that succeeds uses one task. Triggers and tests in the editor use none. See [How task usage is measured](https://help.zapier.com/hc/en-us/articles/8496196837261-How-is-task-usage-measured-in-Zapier).
 
