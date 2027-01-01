@@ -1,15 +1,15 @@
 ---
-title: "Limit messages per visitor"
-description: "Protect your monthly credits from spam with limits per conversation and per minute."
+title: "Limit messages and stop spam"
+description: "Protect your monthly credits with limits per conversation and per minute, spam protection, blocked countries and a credit limit."
 ---
 
-Every answer the chatbot gives [takes credits](/account/plans-and-billing#what-an-answer-costs) of your plan. Rate limits stop one visitor, or a script, from using them all up.
+Every answer the AI agent gives [takes credits](/account/plans-and-billing#what-an-answer-costs) of your plan. Rate limits stop one visitor, or a script, from using them all up.
 
-Rate limits are available on the Growth plan and above.
+Rate limits are available on the Growth plan and above. The other settings on this page are on every plan.
 
 ## Set the limits
 
-Select your chatbot, open **Settings → Security**, and fill in **Rate limit**:
+Select your AI agent, open **Settings → Security**, and fill in **Rate limit**:
 
 - **messages every minute**: how many messages one conversation can send per minute. Leave it empty for no limit.
 - **messages per conversation**: how many messages one visitor can send in a conversation. Leave it empty for no limit.
@@ -19,13 +19,27 @@ Click **Save** to apply your changes.
 
 ## What visitors see
 
-When a visitor hits a limit, the chatbot doesn't answer their question. They get your **Message at the limit** instead.
+When a visitor hits a limit, the AI agent doesn't answer their question. They get your **Message at the limit** instead.
 
 If you leave that field empty, messengers stay silent, and the chat on your website shows one of these messages, with your number in the first:
 
 - `CONVERSATION_LIMIT_REACHED: You have reached the maximum limit of 20 messages for this conversation.`
 - `RATE_LIMIT_EXCEEDED: You are sending messages too quickly. Please wait a moment.`
 
+## Stop spam from one address
+
+In **Settings → Security**, turn on **Stop spam from one address**. One IP address can then start up to 10 chats and send up to 60 messages an hour on your website. Over that, the visitor gets your **Message at the limit**.
+
+An office shares one address. Leave this off if many people there write to you.
+
+## Block countries
+
+In **Settings → Security**, choose a country under **Blocked countries**. Visitors from there can't chat on your website. It goes by their IP address, so a VPN gets around it.
+
+## Limit the credits of one AI agent
+
+If you have several AI agents, one of them can use up the credits of all. To prevent that, open **Settings → General** and enter a number under **Credit limit**. At the limit, this AI agent stops answering visitors until the month ends, and the others go on. You can still test it.
+
 ## Monthly credits
 
-Rate limits are separate from your plan's monthly credits. When those run out, the chatbot stops answering everyone until the count resets or you upgrade. Track your usage under **Analytics → Usage**; see [Track performance with analytics](/leads/analytics#plan-usage).
+Rate limits are separate from your plan's monthly credits. When those run out, the AI agent stops answering everyone until the count resets or you upgrade. Track your usage under **Analytics → Usage**; see [Track performance with analytics](/leads/analytics#plan-usage).

@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "CustomerGPT",
-  "description": "Guides and API reference for CustomerGPT, the AI customer support chatbot trained on your own content.",
+  "description": "Guides and API reference for CustomerGPT, the AI customer support agent trained on your own content.",
   "colors": {
     "primary": "#224CFF",
     "light": "#6B8BFF",
@@ -34,7 +34,7 @@
             ]
           },
           {
-            "group": "Train your chatbot",
+            "group": "Train your AI agent",
             "pages": [
               "knowledge/add-your-website",
               "knowledge/upload-files",
@@ -42,24 +42,30 @@
               "knowledge/connect-cloud-storage",
               "knowledge/keep-content-up-to-date",
               "knowledge/custom-responses",
-              "knowledge/knowledge-gaps"
+              "knowledge/knowledge-gaps",
+              "knowledge/facts-and-conflicts"
             ]
           },
           {
             "group": "Customize",
             "pages": [
               "customize/playground",
+              "customize/compare-answers",
               "customize/actions",
+              "customize/procedures",
               "customize/widget-appearance",
               "customize/personalization",
               "customize/quick-prompts",
-              "customize/rate-limits"
+              "customize/visitor-files",
+              "customize/rate-limits",
+              "customize/backoffice"
             ]
           },
           {
             "group": "Install",
             "pages": [
               "install/add-to-your-website",
+              "install/help-page",
               "install/wordpress",
               "install/webflow",
               "install/wix",
@@ -79,6 +85,18 @@
             ]
           },
           {
+            "group": "Helpdesk",
+            "pages": [
+              "helpdesk/overview",
+              "helpdesk/work-on-tickets",
+              "helpdesk/assignment-and-rules",
+              "helpdesk/hours-and-deadlines",
+              "helpdesk/fields-types-and-statuses",
+              "helpdesk/ratings-and-reports",
+              "helpdesk/connect-other-tools"
+            ]
+          },
+          {
             "group": "Leads and sales",
             "pages": [
               "leads/collect-leads",
@@ -91,7 +109,9 @@
             "group": "Account",
             "pages": [
               "account/plans-and-billing",
-              "account/team-members"
+              "account/team-members",
+              "account/workspaces",
+              "account/security"
             ]
           }
         ]
@@ -109,7 +129,8 @@
             "group": "Messaging channels",
             "pages": [
               "integrations/slack",
-              "integrations/telegram"
+              "integrations/telegram",
+              "integrations/instagram"
             ]
           },
           {
@@ -128,7 +149,8 @@
               "integrations/stripe",
               "integrations/stripe-account",
               "integrations/shopify",
-              "integrations/zapier"
+              "integrations/zapier",
+              "integrations/make"
             ]
           }
         ]
@@ -211,6 +233,17 @@
             ]
           },
           {
+            "group": "Actions: Facts",
+            "openapi": "api-reference/actions/openapi.json",
+            "pages": [
+              "POST /api/v1/agents/actions/facts_list",
+              "POST /api/v1/agents/actions/facts_conflicts",
+              "POST /api/v1/agents/actions/facts_mode",
+              "POST /api/v1/agents/actions/facts_pin",
+              "POST /api/v1/agents/actions/facts_unpin"
+            ]
+          },
+          {
             "group": "Actions: Conversations",
             "openapi": "api-reference/actions/openapi.json",
             "pages": [
@@ -221,6 +254,17 @@
               "POST /api/v1/agents/actions/conversations_bulk_update",
               "POST /api/v1/agents/actions/messages_reply",
               "POST /api/v1/agents/actions/messages_send"
+            ]
+          },
+          {
+            "group": "Actions: Tickets",
+            "openapi": "api-reference/actions/openapi.json",
+            "pages": [
+              "POST /api/v1/agents/actions/tickets_options",
+              "POST /api/v1/agents/actions/tickets_list",
+              "POST /api/v1/agents/actions/tickets_get",
+              "POST /api/v1/agents/actions/tickets_create",
+              "POST /api/v1/agents/actions/tickets_update"
             ]
           },
           {

@@ -1,0 +1,62 @@
+---
+title: "Guide the AI agent with procedures"
+sidebarTitle: "Procedures"
+description: "Describe the steps for a situation that always goes the same way, such as a return, and the AI agent follows them one by one."
+---
+
+A procedure is a situation with steps. When a visitor's message fits the situation, the AI agent goes through the steps in order, and waits for an answer where a step needs one. Procedures are on every plan. The [actions](/customize/actions) a procedure calls need their own plan.
+
+Only the workspace owner sees the **Procedures** page.
+
+## Create a procedure
+
+1. Select your AI agent and open **Actions → Procedures** in the sidebar.
+2. Click **New procedure**. Start from scratch, or click **Use template** on **Order return**, **Subscription cancellation** or **Complaint**.
+3. Enter a **Name**, and describe the situation in **When to use**, for example "When the visitor wants to return an order."
+4. Write the steps.
+5. Click **Save**, then turn the procedure on.
+
+An AI agent can have up to 20 procedures, with up to 15 steps each.
+
+### Write the steps
+
+Click **Add step** and say what the AI agent does, one thing per step: "Ask for the order number."
+
+Type `@` in a step to:
+
+- **call an action**, such as looking up an order. The step is done only after the action has run.
+- **hand the chat to your team**, with **Hand over to a person**.
+
+### Add conditions
+
+Click **Add condition** when the next steps depend on something, for example "The order is older than 30 days". Add more cases with **Add "Else if"**, and steps for everything else with **Add "Else"**. A condition can have up to 5 branches.
+
+On the Growth plan and above, a condition can also be **The team is open now**. It goes by the [opening hours](/helpdesk/hours-and-deadlines#set-opening-hours) in **Settings → Helpdesk**.
+
+<Warning>
+  The AI agent decides whether a condition applies. If a rule must never be broken, such as a limit for refunds, check it in your own system too.
+</Warning>
+
+## Test it
+
+Click **Try it in the Playground** on the procedure's page, and write as a visitor would. The [test chat](/customize/playground#try-it-in-the-test-chat) shows which procedure started and which step it's at.
+
+## See how it works out
+
+The list on the **Procedures** page counts the runs of the last 7, 30 or 90 days:
+
+| Column | Meaning |
+| --- | --- |
+| **Started** | How often the procedure began |
+| **Finished** | The AI agent got to the end of the steps |
+| **Handed over** | The chat went to your team |
+| **Left unfinished** | The visitor changed the subject, or was silent for 24 hours |
+
+In **Chat history**, the details of a conversation show its procedure and the step it reached.
+
+## Things to know
+
+- **Changes apply at once**, also in chats that are in the middle of the procedure.
+- **Skipped procedures.** If an action in the steps is off, deleted or not on your plan, the AI agent skips the whole procedure. The list says why.
+- **Credits.** The answer that starts a procedure takes your model's credits once more. See [What an answer costs](/account/plans-and-billing#what-an-answer-costs).
+- **Actions for procedures only.** To keep an action out of ordinary chats, turn on [Only use in Procedures](/customize/actions#use-an-action-only-in-procedures).

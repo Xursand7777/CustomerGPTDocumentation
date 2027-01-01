@@ -1,0 +1,100 @@
+---
+title: "Answer customers in Helpdesk"
+sidebarTitle: "Overview"
+description: "How a conversation becomes a ticket, what the lists and statuses mean, and who can work in Helpdesk."
+---
+
+When a conversation needs a person, it becomes a ticket in **Activity → Helpdesk**. Your team answers there, in the same chat the customer is in. Helpdesk is included in the Growth plan and above.
+
+## When a ticket opens
+
+A ticket opens when:
+
+- the customer asks for a person, or the AI agent [hands the conversation over](/conversations/take-over-a-conversation#how-a-conversation-reaches-your-team);
+- the AI agent uses [Open a ticket in Helpdesk](/customize/actions#open-a-ticket-in-helpdesk);
+- someone on your team clicks **Take Over Chat**;
+- someone on your team [opens a ticket by hand](#open-a-ticket-yourself).
+
+While a ticket is open, the AI agent stays quiet and your team has the chat. If the customer needs a person again later, the same ticket opens again with the same number.
+
+Conversations in Zendesk, Intercom, Bitrix24 and amoCRM have agents of their own in those apps. Your rules and automatic assignment leave them alone.
+
+## Who can work on tickets
+
+You, and the teammates assigned to the AI agent whose [role](/account/team-members) includes **Helpdesk** or **Chat history**. Someone with the **Helpdesk only** role sees tickets and no other conversations.
+
+To change **Settings → Helpdesk**, a teammate also needs access to the page **Playground, chat widget & settings**.
+
+## Find a ticket
+
+The lists are on the left, each with the number of its tickets:
+
+| List | Tickets in it |
+| --- | --- |
+| **All open** | Every ticket that isn't finished |
+| **Unassigned** | Open tickets that nobody has yet |
+| **Your inbox** | Open tickets assigned to you |
+| **Overdue** | Open tickets with a missed [deadline](/helpdesk/hours-and-deadlines#set-deadlines) |
+| **Mentions** | Tickets where a teammate mentioned you in a note |
+| **Consultations** | Chats where the AI agent waits for [an answer or an approval](/customize/actions#ask-the-team) from your team |
+
+Below them are lists for your [teams](/helpdesk/assignment-and-rules#create-teams) and for each status.
+
+Use the search field to find a customer by name, email or phone. Click the filter button to narrow a list by priority, customer rating, tag, type, one of your fields, lead score, channel and more. To keep a set of filters, click **Save filter** and name it. Check **For the whole team** to share it.
+
+To sort a list, choose one of these next to the search: latest update, oldest update, newest chat, oldest chat, most urgent, next deadline or lowest rating.
+
+## What the statuses mean
+
+Helpdesk sets the first four by itself, from who wrote last.
+
+| Status | Meaning |
+| --- | --- |
+| **New** | Nobody on your team has answered yet |
+| **On you** | The customer wrote last and waits for your team |
+| **On customer** | Your team wrote last |
+| **Consultation** | The AI agent still has the chat and waits for your team's answer or approval |
+| **On hold** | You set the ticket aside. It comes back when the customer writes. |
+| **Resolved** | The problem is solved. If the customer writes within 7 days, the ticket opens again for the same person. |
+| **Closed** | The ticket is finished. If the customer writes again, the AI agent answers. |
+| **Cancelled** | Spam or a mistake. Reports count these tickets apart. |
+
+You can change the 7 days under **Settings → Helpdesk → Resolved tickets**, and add [statuses of your own](/helpdesk/fields-types-and-statuses#add-your-own-statuses).
+
+After a ticket is closed or cancelled, the AI agent answers the chat again. The customer isn't told.
+
+## Open a ticket yourself
+
+Use this for a customer who called you or wrote somewhere else.
+
+1. In **Helpdesk**, click **New ticket**.
+2. Enter the customer's name, an email or a phone number, and a subject.
+3. Write the first note for your team, and choose the assignee and priority if you want.
+4. Click **Open ticket**.
+
+Such a ticket is for notes. The form tells you if you can't write to the customer from it, and why.
+
+## Get alerts
+
+- **Sound:** a sound plays when a customer writes in a ticket that is yours or nobody's. Turn it on or off with **Sound** at the top of the list.
+- **Browser tab:** while you're in another tab, the title shows how many tickets wait.
+- **Email:** see [Know when a visitor is waiting](/conversations/take-over-a-conversation#know-when-a-visitor-is-waiting). [Rules](/helpdesk/assignment-and-rules#add-a-rule) can email teammates too.
+
+Mentions don't send an email.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Work on a ticket" icon="message" href="/helpdesk/work-on-tickets">
+    Reply, leave notes, use AI help, merge and close.
+  </Card>
+  <Card title="Assign tickets with rules" icon="list-check" href="/helpdesk/assignment-and-rules">
+    Share tickets between people and teams.
+  </Card>
+  <Card title="Set hours and deadlines" icon="clock" href="/helpdesk/hours-and-deadlines">
+    Opening hours, shifts, time off and deadlines.
+  </Card>
+  <Card title="Measure your team" icon="chart-simple" href="/helpdesk/ratings-and-reports">
+    Customer ratings, reports and working time.
+  </Card>
+</CardGroup>

@@ -1,0 +1,23 @@
+---
+title: "Connect Instagram"
+description: "Let the AI agent answer the direct messages of your Instagram professional account through your own Meta app."
+---
+
+Instagram is set up on the **Channels** page, available on the Growth plan and above. You need an Instagram professional account and an app of your own at [Meta for Developers](https://developers.facebook.com/apps/).
+
+## Connect it
+
+1. In your Meta app, add the **Instagram** product and open **API setup with Instagram business login**.
+2. Add your Instagram account, click **Generate token**, and copy the token. Copy the **Instagram app secret** from the same page too.
+3. In CustomerGPT, select your AI agent, open **Channels**, and click **Connect** on **Instagram**.
+4. Paste the token into **Instagram access token**, and the secret into **Instagram app secret**.
+5. In **Verify token**, enter any word of your own. Click **Save Settings**.
+6. Back in the Meta app, open **Configure webhooks**. Enter the **Callback URL** from CustomerGPT and the same verify token, and subscribe to `messages`.
+
+Until Meta approves your app for everyone, it may deliver messages only from people who have a role in the app. Meta's [documentation](https://developers.facebook.com/docs/instagram-platform) explains how to get access.
+
+## How it works
+
+- **Conversations** appear in **Chat history**, and every answer [takes credits](/account/plans-and-billing#what-an-answer-costs) of your plan.
+- **You can reply yourself.** Click **Take Over Chat** to pause the AI agent in a chat. See [Take over a conversation](/conversations/take-over-a-conversation).
+- **24 hours.** Instagram takes an answer for 24 hours after the customer's last message. A reply your team sends later is saved in **Chat history**, but doesn't reach the customer.

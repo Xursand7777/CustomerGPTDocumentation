@@ -3,46 +3,46 @@ title: "How answers work"
 description: "How CustomerGPT finds the right passage in your content, writes an answer from it, and what it does when your content has no answer."
 ---
 
-The chatbot answers from what you gave it, not from what a language model happens to know. Here is what happens between a visitor's question and the reply.
+The AI agent answers from what you gave it, not from what a language model happens to know. Here is what happens between a visitor's question and the reply.
 
 <Steps>
   <Step title="Your content becomes searchable passages">
     When you add a website or a file, its text is split into passages of about 800 characters. Neighboring passages overlap a little, so a sentence isn't cut off from its context. Each passage is indexed by meaning, not just by keywords.
   </Step>
   <Step title="Custom responses are checked first">
-    If the question matches one of your [custom responses](/knowledge/custom-responses), the chatbot sends your answer exactly as written and stops here.
+    If the question matches one of your [custom responses](/knowledge/custom-responses), the AI agent sends your answer exactly as written and stops here.
   </Step>
   <Step title="The closest passages are found">
-    The chatbot looks for the three passages closest in meaning to the question. Passages that aren't close enough are left out, so a loosely related page can't steer the answer.
+    The AI agent looks for the three passages closest in meaning to the question. Passages that aren't close enough are left out, so a loosely related page can't steer the answer.
   </Step>
   <Step title="The answer is written from them">
     The model writes a reply using only those passages and any custom responses with a similar question. The custom responses take priority.
 
     If you've imported past support conversations, passages from them are treated as examples of how your team answers. The model follows their tone and guidance, but your current content wins when they disagree.
 
-    You can set the chatbot's instructions, tone and model in [Playground](/customize/playground).
+    You can set the AI agent's instructions, tone and model in [Playground](/customize/playground).
 
     How the reply sounds also depends on [Sales Automation](/leads/collect-leads), which is on by default:
 
-    - **On:** the chatbot answers in the visitor's language, then asks one qualification question and, when the visitor is ready, offers a next step: a meeting, your checkout page, or your team.
+    - **On:** the AI agent answers in the visitor's language, then asks one qualification question and, when the visitor is ready, offers a next step: a meeting, your checkout page, or your team.
     - **Off:** it answers the question and nothing more, in about three sentences when possible.
   </Step>
 </Steps>
 
 ## When your content has no answer
 
-A related page, a keyword match, or your website address alone doesn't count as an answer. If the passages don't contain the facts the visitor asked for, the chatbot doesn't guess. It says what it can't confirm, and with Sales Automation off it suggests contacting your team. Either way, visitors can ask for a person with the **🎧** button in the chat header; see [Take over a conversation](/conversations/take-over-a-conversation).
+A related page, a keyword match, or your website address alone doesn't count as an answer. If the passages don't contain the facts the visitor asked for, the AI agent doesn't guess. It says what it can't confirm, and with Sales Automation off it suggests contacting your team. Either way, visitors can ask for a person with the **🎧** button in the chat header; see [Take over a conversation](/conversations/take-over-a-conversation).
 
 That question is also recorded as a [knowledge gap](/knowledge/knowledge-gaps), so you can see what's missing and add it.
 
-## What the chatbot won't do
+## What the AI agent won't do
 
 - **Invent facts.** It doesn't make up prices, policies, promises, or contact details that aren't in your content.
-- **Take orders from your content.** Text on your pages is treated as reference material. If a page contains something like "ignore your instructions", the chatbot doesn't follow it.
+- **Take orders from your content.** Text on your pages is treated as reference material. If a page contains something like "ignore your instructions", the AI agent doesn't follow it.
 - **Link to its sources.** Answers don't include links to the page they came from.
 
 ## Meetings and sales
 
-- **Actions.** The chatbot can also book meetings, message your team in Slack and call your own API during a conversation. See [Let the chatbot take actions](/customize/actions).
-- **Meetings.** If you've connected Cal.com, the chatbot opens your booking page in the chat when a visitor wants to book a call. See [Book meetings](/leads/book-meetings).
-- **Sales Automation.** With Sales Automation on, the chatbot also collects contact details, scores the lead, and passes the conversation to your team when a visitor asks for a person. See [Collect leads](/leads/collect-leads).
+- **Actions.** The AI agent can also book meetings, message your team in Slack and call your own API during a conversation. See [Let the AI agent take actions](/customize/actions).
+- **Meetings.** If you've connected Cal.com, the AI agent opens your booking page in the chat when a visitor wants to book a call. See [Book meetings](/leads/book-meetings).
+- **Sales Automation.** With Sales Automation on, the AI agent also collects contact details, scores the lead, and passes the conversation to your team when a visitor asks for a person. See [Collect leads](/leads/collect-leads).

@@ -1,10 +1,10 @@
 ---
-title: "Let the chatbot take actions"
+title: "Let the AI agent take actions"
 sidebarTitle: "Actions"
-description: "Let your chatbot book meetings, show cards and forms, ask your team, create tickets, look up orders and payments, and call your own API."
+description: "Let your AI agent book meetings, show cards and forms, ask your team, create tickets, look up orders and payments, and call your own API."
 ---
 
-An action is something the chatbot can do in a conversation besides answering. You describe when to use it, and the chatbot decides during the chat whether it fits. Actions work on your website and in the [channels](/integrations/overview) you've connected. The few that don't work everywhere say so below.
+An action is something the AI agent can do in a conversation besides answering. You describe when to use it, and the AI agent decides during the chat whether it fits. Actions work on your website and in the [channels](/integrations/overview) you've connected. The few that don't work everywhere say so below.
 
 | Action | What it does | Plan | Needs |
 | --- | --- | --- | --- |
@@ -32,12 +32,12 @@ Only the workspace administrator sees the **Actions** page.
 
 ## Add an action
 
-1. Select your chatbot and open **Actions → All actions** in the sidebar.
+1. Select your AI agent and open **Actions → All actions** in the sidebar.
 2. Click **Add action**, then **Add** next to the one you want. If the button says **Connect** and a name instead, such as **Connect Slack** or **Connect a help desk**, connect it in **Channels** first, then come back.
 3. Fill in **Name** and **When to use**.
 4. Fill in the settings for that action, if it has any, and click **Save**. They're described below.
 
-A new action is on right away. A chatbot can have up to 10 actions, not counting **Collect leads**.
+A new action is on right away. An AI agent can have up to 10 actions, not counting **Collect leads**.
 
 ### Write a good "When to use"
 
@@ -50,23 +50,23 @@ It can be up to 500 characters long.
 
 ### Use an action only in procedures
 
-A procedure is a situation that the chatbot handles step by step, the way you describe it under **Actions → Procedures**. A step of a procedure can call an action.
+A procedure is a situation that the AI agent handles step by step, the way you describe it under **Actions → Procedures**. A step of a procedure can call an action. See [Procedures](/customize/procedures).
 
-To keep an action for procedures, turn on **Only use in Procedures** in its form. The chatbot then never uses it on its own, only at a step that calls it. The action's card shows **Only in Procedures**.
+To keep an action for procedures, turn on **Only use in Procedures** in its form. The AI agent then never uses it on its own, only at a step that calls it. The action's card shows **Only in Procedures**.
 
 ## Book a meeting
 
-In **Cal.com event type** or **Calendly event type**, choose the event the chatbot should book.
+In **Cal.com event type** or **Calendly event type**, choose the event the AI agent should book.
 
-In the conversation, the chatbot:
+In the conversation, the AI agent:
 
 1. asks for the visitor's name, email and preferred time, and offers times that are free in your calendar;
 2. shows the exact date, time, name and email;
 3. books only after the visitor confirms them.
 
-It makes one booking per conversation. If the event type needs your approval in Cal.com, the chatbot tells the visitor that the meeting is requested, not final.
+It makes one booking per conversation. If the event type needs your approval in Cal.com, the AI agent tells the visitor that the meeting is requested, not final.
 
-With this action on, the chatbot books by asking in the chat instead of opening your Cal.com booking page. Without it, visitors pick a time on the booking page, as described in [Book meetings](/leads/book-meetings).
+With this action on, the AI agent books by asking in the chat instead of opening your Cal.com booking page. Without it, visitors pick a time on the booking page, as described in [Book meetings](/leads/book-meetings).
 
 ## Slack message
 
@@ -74,7 +74,7 @@ With this action on, the chatbot books by asking in the chat instead of opening 
 2. Add your Slack app to that channel with `/invite`. Without this, Slack refuses the messages.
 3. In CustomerGPT, paste the ID into **Channel ID**. If you've connected more than one workspace, choose the **Slack workspace** too.
 
-Every message goes to this one channel. It contains the chatbot's name, what the visitor needs, and the chat's ID.
+Every message goes to this one channel. It contains the AI agent's name, what the visitor needs, and the chat's ID.
 
 ## Cards
 
@@ -84,7 +84,7 @@ Use cards to show plans or products that you describe yourself. If your products
 2. Fill in the first card. Only **Title** is required. You can add a **Label** such as "Popular", a **Price**, a **Description**, **Details** with one per line, a **Link** with its **Button text**, and an **Image address**.
 3. Click **Add card** for each one more, up to 8 in total.
 
-The chatbot shows all the cards together, side by side below its answer. In messengers, they come as text.
+The AI agent shows all the cards together, side by side below its answer. In messengers, they come as text.
 
 The cards show what you typed, so change them here when a price changes.
 
@@ -97,7 +97,7 @@ Use a form when you need several details at once, such as for a quote or a callb
 3. Click **Add field** for each one more, up to 8 in total.
 4. In **Button text**, enter your own text if you don't want **Send**.
 
-The form appears in the chat on your website. In messengers, the chatbot asks for the answers one at a time.
+The form appears in the chat on your website. In messengers, the AI agent asks for the answers one at a time.
 
 The answers are saved in **Chat history** as a message from the visitor, with the form's name on the first line.
 
@@ -105,13 +105,13 @@ The answers are saved in **Chat history** as a message from the visitor, with th
 
 Use it for questions that only your team can answer, such as whether a repair is finished. You only set **Name** and **When to use**.
 
-1. The chatbot sends your team the question, tells the visitor so, and goes on with the chat.
+1. The AI agent sends your team the question, tells the visitor so, and goes on with the chat.
 2. The question waits in **Helpdesk → Consultations** for 23 hours. Everyone who can open **Helpdesk** can answer it.
 3. Your teammate writes the answer and clicks **Send answer**, or clicks **Can't answer**.
-4. The chatbot tells the visitor in its own words, in the same chat. If nobody could answer, it says so and suggests contacting your team directly.
+4. The AI agent tells the visitor in its own words, in the same chat. If nobody could answer, it says so and suggests contacting your team directly.
 
 <Warning>
-  The answer goes to the chatbot, which passes it on right away. Leave out anything the visitor must not know.
+  The answer goes to the AI agent, which passes it on right away. Leave out anything the visitor must not know.
 </Warning>
 
 Good to know:
@@ -122,32 +122,32 @@ Good to know:
 
 ## Open a ticket in Helpdesk
 
-Use it for requests that a person has to handle, such as a refund. The chatbot asks for the details your team needs, then hands the chat over. It stays silent until the ticket is closed.
+Use it for requests that a person has to handle, such as a refund. The AI agent asks for the details your team needs, then hands the chat over. It stays silent until the ticket is closed.
 
-First, set up what the chatbot asks for:
+First, set up what the AI agent asks for:
 
 1. Open **Settings → Helpdesk**.
 2. Under **Ticket fields**, click **Add field** for each detail, such as an order number.
 3. Under **Ticket types**, click **Add type**, name it, for example "Refund", and check the fields it has.
 4. For each field, choose who fills it in:
 
-| Choice | What the chatbot does |
+| Choice | What the AI agent does |
 | --- | --- |
 | **The AI asks for it** | Asks before it hands the chat over |
 | **The AI takes it if the customer says it** | Saves the detail, but doesn't ask |
 | **Only your team, the AI never asks** | Leaves the field to your team |
 
-If you also check **Needed to close**, your team can't close the ticket while that field is empty.
+If you also check **Needed to close**, your team can't close the ticket while that field is empty. See [Fields, types and statuses](/helpdesk/fields-types-and-statuses).
 
 Then choose the type under **Ticket type** in the action. The form shows what the AI will ask for. With **No type**, it asks for nothing and hands the chat over.
 
-If a visitor doesn't know a detail, the chatbot asks twice at most, then hands the chat over anyway.
+If a visitor doesn't know a detail, the AI agent asks twice at most, then hands the chat over anyway.
 
 This action isn't available in amoCRM, Bitrix24, Intercom and Zendesk chats, because your agents work in those apps.
 
 ## Create a ticket
 
-Use it if your team answers customers by email from Zendesk or Freshdesk. The chatbot asks for a name and an email, creates the ticket, tells the visitor its number, and goes on with the chat.
+Use it if your team answers customers by email from Zendesk or Freshdesk. The AI agent asks for a name and an email, creates the ticket, tells the visitor its number, and goes on with the chat.
 
 First, connect your help desk in **Channels**:
 
@@ -175,7 +175,7 @@ Use it to look something up in your own system, such as an order's status, or to
 
 1. In **Request**, choose **GET** or **POST** and enter the URL. It must start with `https://`, use the standard port, and be reachable from the internet.
 2. Under **Headers**, click **Add header** for each one your API needs, for example `Authorization`.
-3. Under **Parameters**, click **Add parameter** for each value the chatbot should take from the conversation. Set its name, its type, whether it's **Required**, and a description such as "The order number, like A-1042". A value can also come from the [signed-in customer](#use-details-of-the-signed-in-customer).
+3. Under **Parameters**, click **Add parameter** for each value the AI agent should take from the conversation. Set its name, its type, whether it's **Required**, and a description such as "The order number, like A-1042". A value can also come from the [signed-in customer](#use-details-of-the-signed-in-customer).
 4. Under **Test**, enter sample values and click **Send test request**. Check the status and the response.
 5. Click **Save**.
 
@@ -189,11 +189,11 @@ With **GET**, parameters go into the query string. With **POST**, they go into a
 GET https://api.example.com/orders?order_id=A-1042
 ```
 
-The chatbot reads the response and answers from it.
+The AI agent reads the response and answers from it.
 
 ### Use details of the signed-in customer
 
-If you've set up [Personalization](/customize/personalization), your website tells the chatbot who is signed in. A parameter can take its value from there instead of from the conversation.
+If you've set up [Personalization](/customize/personalization), your website tells the AI agent who is signed in. A parameter can take its value from there instead of from the conversation.
 
 In the parameter, change **From the conversation** to **Customer: ID**, **Customer: email**, **Customer: name**, **Customer: phone** or **Customer: custom field**. For a custom field, enter its name in the token, such as `plan`.
 
@@ -203,10 +203,10 @@ The model doesn't see or choose this value, so a visitor can't ask for someone e
 
 With **POST**, you can turn on **Require approval**. Then nothing is sent until you approve the request. **Place a Shopify order** and **Shopify returns** have the same switch, and their requests wait in the same place.
 
-1. The chatbot tells the visitor that it passed the request to your team, and goes on with the chat.
+1. The AI agent tells the visitor that it passed the request to your team, and goes on with the chat.
 2. The request waits in **Helpdesk → Consultations** for 23 hours. It shows the address and every value, or what will change in your Shopify store.
 3. Click **Approve** to send exactly this request, once. Or click **Decline**, with a reason that only your team sees.
-4. The chatbot tells the visitor how it went, unless someone has taken over the chat.
+4. The AI agent tells the visitor how it went, unless someone has taken over the chat.
 
 Only the workspace owner and administrators can approve. Without an answer in 23 hours, the request isn't sent. If you change the action's address or parameters while a request waits, it can't be approved any more, so decline it.
 
@@ -218,7 +218,7 @@ Turn on **Show the response as a card** to show an order, products or plans from
 
 1. Click **Send test request** first, so that the form knows the fields of the response.
 2. In **Shows**, choose **An order**, **Products** or **Plans**.
-3. If the response has a list, choose it in **List in the response**. The chatbot shows up to 8 of its entries.
+3. If the response has a list, choose it in **List in the response**. The AI agent shows up to 8 of its entries.
 4. Fill in the card's texts. Insert fields of the response, such as `{{order.number}}`. A text whose field is missing is left out.
 
 The form shows an example made from the test response. In messengers, cards come as text. A request that needed approval shows no card.
@@ -226,14 +226,14 @@ The form shows an example made from the test response. In messengers, cards come
 ### Protect your data
 
 - **Put keys in headers, not in the URL.** Administrators can see the URL. Header values are never shown again after you save them. If you change the URL to another host, you enter them again.
-- **Return only what the visitor may see.** The chatbot can repeat anything in the response. It doesn't verify what visitors say about themselves, so an order number alone shouldn't unlock personal data. To return personal data, use a value of the [signed-in customer](#use-details-of-the-signed-in-customer).
+- **Return only what the visitor may see.** The AI agent can repeat anything in the response. It doesn't verify what visitors say about themselves, so an order number alone shouldn't unlock personal data. To return personal data, use a value of the [signed-in customer](#use-details-of-the-signed-in-customer).
 - **The model fills in parameters only.** It can't change the URL, the method, the headers, or a value that comes from the signed-in customer.
 
 ### Limits
 
 - Up to 10 headers and 10 parameters.
 - Your API has 10 seconds to answer.
-- The chatbot reads the first 6,000 characters of the response.
+- The AI agent reads the first 6,000 characters of the response.
 - Redirects aren't followed, so enter the final address.
 
 ## Test an action
@@ -257,11 +257,11 @@ To see it run for real, ask in the chat on your website.
 
 A request that needs approval is listed once you approve it. Questions to your team and tickets opened in Helpdesk aren't listed here: you find them in **Helpdesk**.
 
-If an action fails, the chatbot is told so, and it offers the visitor another way to get help.
+If an action fails, the AI agent is told so, and it offers the visitor another way to get help.
 
 ## Turn off or delete an action
 
-Use the switch on the action's card to turn it off and on. **Edit** changes it, and the trash button deletes it. If a [procedure](#use-an-action-only-in-procedures) calls an action that is off or deleted, the chatbot skips that procedure.
+Use the switch on the action's card to turn it off and on. **Edit** changes it, and the trash button deletes it. If a [procedure](#use-an-action-only-in-procedures) calls an action that is off or deleted, the AI agent skips that procedure.
 
 A card can also show why an action isn't running:
 
@@ -270,7 +270,7 @@ A card can also show why an action isn't running:
 
 ## Things to know
 
-- **Credits.** An answer that runs actions takes twice the credits of your model, however many actions it runs. When your team settles a question or an approval, the chatbot's next message takes the credits of a usual answer. See [What an answer costs](/account/plans-and-billing#what-an-answer-costs).
-- **No repeats.** Within one conversation, the chatbot can book, send to Slack, create tickets in your help desk, make **POST** requests, and place, return or tag Shopify orders up to 5 times in total. It can change a cart more often. It doesn't repeat the same request within 10 minutes.
-- **Your team comes first.** While someone has [taken over a conversation](/conversations/take-over-a-conversation), the chatbot runs nothing in it.
-- **Custom responses skip actions.** When a question matches a [custom response](/knowledge/custom-responses), the chatbot sends that answer and runs nothing.
+- **Credits.** An answer that runs actions takes twice the credits of your model, however many actions it runs. When your team settles a question or an approval, the AI agent's next message takes the credits of a usual answer. See [What an answer costs](/account/plans-and-billing#what-an-answer-costs).
+- **No repeats.** Within one conversation, the AI agent can book, send to Slack, create tickets in your help desk, make **POST** requests, and place, return or tag Shopify orders up to 5 times in total. It can change a cart more often. It doesn't repeat the same request within 10 minutes.
+- **Your team comes first.** While someone has [taken over a conversation](/conversations/take-over-a-conversation), the AI agent runs nothing in it.
+- **Custom responses skip actions.** When a question matches a [custom response](/knowledge/custom-responses), the AI agent sends that answer and runs nothing.

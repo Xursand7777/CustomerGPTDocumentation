@@ -11,7 +11,7 @@ Prices are per month. Paying yearly costs about 20% less.
 | --- | --- | --- | --- | --- |
 | **Monthly billing** | $30 | $129 | $429 | Custom |
 | **Yearly billing** | $24 | $99 | $349 | Custom |
-| **Chatbots** | 1 | 2 | 3 | By agreement |
+| **AI agents** | 1 | 2 | 3 | By agreement |
 | **[Content you can train on](/knowledge/add-your-website#how-much-you-can-train)** | 50 MB | 50 MB | 50 MB | By agreement |
 | **[Credits](#what-an-answer-costs) per month** | 4,000 | 10,000 | 40,000 | By agreement |
 | **[Test credits](#test-credits) per month** | 200 | 500 | 1,000 | By agreement |
@@ -23,7 +23,11 @@ Prices are per month. Paying yearly costs about 20% less.
 | **[Playground](/customize/playground) models** other than Fast | | Yes | Yes | Yes |
 | **[Actions](/customize/actions):** bookings, Slack messages, cards, forms, tickets, Shopify, Stripe | | Yes | Yes | Yes |
 | **[Actions](/customize/actions):** custom API requests | | | Yes | Yes |
+| **[Helpdesk](/helpdesk/overview)** | | Yes | Yes | Yes |
+| **Chat window without "Powered by CustomerGPT.ai"** | [Add-on](#buy-add-ons) | Yes | Yes | Yes |
 | [**Topics and customer mood**](/leads/analytics#topics-and-customer-mood) in Analytics |  |  | Yes | Yes |
+| **[BackOffice](/customize/backoffice)** | | | Yes | Yes |
+| **[SSO sign-in](/account/security#set-up-sso-for-your-team)** | | | | Yes |
 | **Zapier actions** | | Yes | Yes | Yes |
 | **Zapier triggers and webhooks** | | | Yes | Yes |
 
@@ -46,11 +50,11 @@ When you pay for the plan, you get its monthly credits instead.
 
 In the last three days of the trial, the dashboard shows **Your trial ends in** with the days left, and a **Choose a plan** button.
 
-When a trial or a subscription ends without payment, the workspace drops to the free tier: 1 chatbot, 5 MB of content, 1,000 credits and 50 test credits a month, and no API access. Nothing is deleted: upgrade any time under **Billing** to get your plan's limits back.
+When a trial or a subscription ends without payment, the workspace drops to the free tier: 1 AI agent, 5 MB of content, 1,000 credits and 50 test credits a month, and no API access. Nothing is deleted: upgrade any time under **Billing** to get your plan's limits back.
 
 ## What an answer costs
 
-Each answer the chatbot gives takes credits, on your website and in connected channels. How many depends on the [model](/customize/playground#choose-a-model) you chose:
+Each answer the AI agent gives takes credits, on your website and in connected channels. How many depends on the [model](/customize/playground#choose-a-model) you chose:
 
 | Answer | Credits |
 | --- | --- |
@@ -61,22 +65,23 @@ Each answer the chatbot gives takes credits, on your website and in connected ch
 | An answer that starts a procedure | Plus the model's credits once more |
 | A [custom response](/knowledge/custom-responses) | 1, with any model |
 | A reply drafted for your team | The model's credits |
+| A [photo or file](/customize/visitor-files) from a visitor | Plus 1 for each picture or PDF page |
 
 For example, an answer from **Smart** takes 2 credits, and 4 if it books a meeting.
 
 These are free: visitors' questions, the replies your team writes, and answers that failed.
 
-When the month's credits run out, the chatbot stops answering until the count resets on the 1st, or you add more.
+When the month's credits run out, the AI agent stops answering until the count resets on the 1st, or you add more.
 
 ## Test credits
 
-Tests in the dashboard have credits of their own, so trying out a model doesn't use up the ones for your visitors. Answers in [Playground](/customize/playground), **Compare answers** and the Sales Automation preview take test credits first, at the same price per answer. When those run out, tests take the credits of your plan.
+Tests in the dashboard have credits of their own, so trying out a model doesn't use up the ones for your visitors. Answers in [Playground](/customize/playground), [**Compare answers**](/customize/compare-answers) and the Sales Automation preview take test credits first, at the same price per answer. When those run out, tests take the credits of your plan.
 
 Test credits reset together with your monthly credits. Questions asked through the API, CLI, MCP server or Zapier always take the credits of your plan.
 
 ## Check your usage
 
-- **Analytics → Usage** shows the credits and test credits used, your chatbots, and the content indexed. See [Track performance with analytics](/leads/analytics#plan-usage).
+- **Analytics → Usage** shows the credits and test credits used, your AI agents, and the content indexed. See [Track performance with analytics](/leads/analytics#plan-usage).
 - With the CLI: `customergpt limits`.
 
 ## Upgrade
@@ -96,7 +101,24 @@ Payments are processed by Paddle, which also emails your receipts. To download a
 
 ## Buy more credits
 
-If you need more credits without changing plans, buy the **Extra 5k Credits** add-on under **Billing** with **Buy Addon**: 5,000 more credits every month, for $49 a month, or $39 a month billed yearly. While it's active, **Billing** shows **Active Addon** with the extra credits. To cancel only the add-on, click **Manage or cancel add-ons**. If you cancel your plan, the add-on is cancelled with it.
+If you need more credits without changing plans, buy the **Extra 5k Credits** add-on. See [Buy add-ons](#buy-add-ons).
+
+## Buy add-ons
+
+An add-on extends a paid plan. Choose it under **Add-ons** on the **Billing** page, and click **Buy Addon**.
+
+| Add-on | What you get | Billed monthly | Billed yearly |
+| --- | --- | --- | --- |
+| **Extra 5k Credits** | 5,000 more credits every month | $49 a month | $468 a year |
+| **Extra AI agent** | One more AI agent, for another website or brand | $15 a month each | $180 a year each |
+| **Extra storage** | 10 MB more text to train on | $25 a month each | $300 a year each |
+| **Hide "Powered by CustomerGPT.ai"** | The chat window without our name. Growth and above already include this. | $39 a month | $90 a year |
+
+You can buy several extra AI agents and several packs of storage.
+
+While an add-on is active, **Billing** shows it as **Active Addon**. To cancel only the add-on, click **Manage or cancel add-ons**. If you cancel your plan, its add-ons are cancelled too.
+
+After an add-on ends, nothing is deleted. AI agents and content over your plan's limit keep working, but you can't add more.
 
 ## Failed payments
 

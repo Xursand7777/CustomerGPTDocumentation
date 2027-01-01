@@ -7,7 +7,7 @@ Connect Cal.com or Calendly, and visitors who are ready to talk can book a time 
 
 | | Cal.com | Calendly |
 | --- | --- | --- |
-| The chatbot offers free times and books in the conversation | Yes | Yes |
+| The AI agent offers free times and books in the conversation | Yes | Yes |
 | Your booking page opens inside the chat | Yes | No |
 | Bookings appear under **Activity → Meetings** | Yes | No |
 
@@ -16,7 +16,7 @@ You connect both on the **Channels** page, available on the Growth plan and abov
 ## Connect Cal.com
 
 1. In Cal.com, go to **Settings → Developer → API Keys** and create a key.
-2. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Cal.com**.
+2. In CustomerGPT, select your AI agent, open **Channels**, and click **Connect** on **Cal.com**.
 3. Paste the key into **Cal.com API Key (v2)** and click **Fetch Event Types**.
 4. In **Select Meeting Type**, choose the event visitors should book, for example a 30-minute demo.
 5. Click **Save Settings**.
@@ -26,12 +26,12 @@ Then make sure **Offer meeting booking** is on in **Sales Automation**. It's on 
 ## Connect Calendly
 
 1. In Calendly, open **Developer → Personal access tokens** and create a token with the scopes `users:read`, `event_types:read` and `scheduled_events:write`. Copy it right away: Calendly shows it only once.
-2. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Calendly**.
+2. In CustomerGPT, select your AI agent, open **Channels**, and click **Connect** on **Calendly**.
 3. Paste the token into **Personal access token** and click **Check and save**.
 4. Open **Actions → All actions**, click **Add action**, and add **Book a Calendly meeting**.
 5. In **Calendly event type**, choose the event visitors should book, and click **Save**.
 
-The chatbot books in the calendar of the person who created the token. Calendly then sends its usual emails and calendar invitations.
+The AI agent books in the calendar of the person who created the token. Calendly then sends its usual emails and calendar invitations.
 
 Some event types can't be booked in a chat, and the list says why:
 
@@ -45,7 +45,7 @@ Calendly cancels the token when you change your Calendly password or email. Crea
 
 When a visitor wants to book a call, or Sales Automation offers a meeting as the next step, your Cal.com booking page opens inside the chat with your real-time availability. The visitor picks a slot and books it in Cal.com's form. The chat confirms the booking, and the visitor gets Cal.com's usual confirmation email.
 
-To let the chatbot offer free times from Cal.com and book in the conversation itself, also in messengers, add the **Book a meeting** action. Calendly always works this way. See [Let the chatbot take actions](/customize/actions#book-a-meeting).
+To let the AI agent offer free times from Cal.com and book in the conversation itself, also in messengers, add the **Book a meeting** action. Calendly always works this way. See [Let the AI agent take actions](/customize/actions#book-a-meeting).
 
 ## See your meetings
 
@@ -55,6 +55,6 @@ To send bookings to your own systems, use the [`booking.created` webhook](/devel
 
 ## Disconnect
 
-In **Channels**, click **Disconnect** on **Cal.com**. The chatbot stops offering meetings, and visitors who ask to book are told that direct scheduling isn't available.
+In **Channels**, click **Disconnect** on **Cal.com**. The AI agent stops offering meetings, and visitors who ask to book are told that direct scheduling isn't available.
 
-To disconnect Calendly, click **Disconnect** on **Calendly**. Its saved token is deleted, and the chatbot stops booking there.
+To disconnect Calendly, click **Disconnect** on **Calendly**. Its saved token is deleted, and the AI agent stops booking there.

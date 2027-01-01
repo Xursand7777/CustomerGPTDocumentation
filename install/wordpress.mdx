@@ -21,8 +21,8 @@ In your WordPress admin, go to **Plugins → Add New**, search for **CustomerGPT
    </Frame>
 
 3. The dashboard shows **Connect acme.com to CustomerGPT**, with your site's address in place of `acme.com`. Check that it's your site.
-4. Under **Widget**, pick the chatbot this site should use, or **Create a new widget**. A chatbot made for the same site is selected for you; if there is none, a new widget named after your site is.
-5. Keep **Learn from acme.com now (up to 50 pages)** ticked, so CustomerGPT reads your site's public pages in the background and answers from them. It starts unticked for a chatbot that already learns from this site, so the pages aren't added twice.
+4. Under **Widget**, pick the AI agent this site should use, or **Create a new widget**. An AI agent made for the same site is selected for you; if there is none, a new widget named after your site is.
+5. Keep **Learn from acme.com now (up to 50 pages)** ticked, so CustomerGPT reads your site's public pages in the background and answers from them. It starts unticked for an AI agent that already learns from this site, so the pages aren't added twice.
 6. Click **Connect acme.com**. You're taken back to **Settings → CustomerGPT**, where the Widget ID is filled in and the status says **Live on your site**.
 
 Open your site in a private window: the chat bubble is in the bottom-right corner.
@@ -35,11 +35,11 @@ Open your site in a private window: the chat bubble is in the bottom-right corne
 
 If you'd rather not use **Connect**, paste the Widget ID yourself:
 
-1. In the CustomerGPT dashboard, open **AI Agents** and copy your chatbot's **Widget ID** from its card. It starts with `widget_`.
+1. In the CustomerGPT dashboard, open **AI Agents** and copy your AI agent's **Widget ID** from its card. It starts with `widget_`.
 2. In WordPress, go to **Settings → CustomerGPT** and paste it into **Widget ID**. You can also paste the whole embed code from **Chat widget → Embed**; the plugin takes the ID from it.
 3. Click **Save Changes**.
 
-To switch the site to another chatbot later, paste that chatbot's Widget ID, or click **connect again** under the field.
+To switch the site to another AI agent later, paste that AI agent's Widget ID, or click **connect again** under the field.
 
 ## Plugin settings
 
@@ -53,11 +53,11 @@ To switch the site to another chatbot later, paste that chatbot's Widget ID, or 
 | **When it loads** | **As soon as the page opens** (recommended), **After the page has finished loading** for the best page speed scores, or **After** a number of seconds. These are the `data-lazy` and `data-delay` options of the [embed script](/install/add-to-your-website#script-options). |
 | **Hide on these pages** | One page address per line, such as `/contact`. End a line with `*` to hide the bubble on every page below it too, such as `/my-account/*`. Leave it empty to show the chat everywhere. |
 
-The chatbot's name, welcome message and color are set on the **Chat widget** page, and its answers come from **Data sources**. Changes there show on your site without touching WordPress. See [Change how the widget looks](/customize/widget-appearance).
+The AI agent's name, welcome message and color are set on the **Chat widget** page, and its answers come from **Data sources**. Changes there show on your site without touching WordPress. See [Change how the widget looks](/customize/widget-appearance).
 
 ## WooCommerce
 
-The bubble shows on your shop, product and cart pages like on any other page, so the chatbot can answer questions about products, shipping and returns. To keep checkout free of distractions, add `/checkout` under **Hide on these pages**, or `/checkout/*` to hide it on the order pages under the checkout address too.
+The bubble shows on your shop, product and cart pages like on any other page, so the AI agent can answer questions about products, shipping and returns. To keep checkout free of distractions, add `/checkout` under **Hide on these pages**, or `/checkout/*` to hide it on the order pages under the checkout address too.
 
 For developers, the `customergpt_show_widget` filter decides whether the bubble loads on a page. For example, to show it only to visitors who aren't logged in:
 
@@ -69,7 +69,7 @@ add_filter( 'customergpt_show_widget', function ( $show ) {
 
 ## Without the plugin
 
-If you can't install plugins on your site, or you already manage scripts with another plugin, add the embed code to the footer yourself. Copy the **HTML Script** code from **Chat widget → Embed** first. See [Add the chatbot to your website](/install/add-to-your-website).
+If you can't install plugins on your site, or you already manage scripts with another plugin, add the embed code to the footer yourself. Copy the **HTML Script** code from **Chat widget → Embed** first. See [Add the AI agent to your website](/install/add-to-your-website).
 
 <Tabs>
   <Tab title="WPCode plugin">
@@ -95,10 +95,10 @@ If you added the code this way before and now use the CustomerGPT plugin, remove
 - **Plugin settings:** check that **Settings → CustomerGPT** has a Widget ID, that **Show the chat bubble on my site** is ticked, and that the page isn't listed under **Hide on these pages**.
 - **Caching plugins:** if you use WP Rocket, LiteSpeed Cache, W3 Total Cache or similar, clear the cache after saving.
 - **Script optimization:** if the bubble still doesn't appear and you use a plugin that combines, minifies or delays JavaScript, exclude `widget.customergpt.ai/embed.js` from it.
-- **Domain:** the widget loads only on the domain set as the chatbot's **Website**. A widget created with **Connect** gets your site's address. If you picked a chatbot made for another site, or your site answers on both `www` and the bare domain, see [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
+- **Domain:** the widget loads only on the domain set as the AI agent's **Website**. A widget created with **Connect** gets your site's address. If you picked an AI agent made for another site, or your site answers on both `www` and the bare domain, see [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
 - **Connect didn't finish:** the settings page says why. If it says the connection link has expired or was already used, click the button again, or [set the Widget ID by hand](#set-it-up-by-hand).
 
-## Train the chatbot on your WordPress content
+## Train the AI agent on your WordPress content
 
 **Connect** starts a crawl of your site's public pages. A site that runs on your own computer, sits behind a password or is in maintenance mode can't be read: crawl your public site or upload files instead.
 

@@ -5,33 +5,48 @@ description: "New features, improvements, and fixes in CustomerGPT."
 
 {/* Add the newest entry at the top. Each release is one <Update>. */}
 
+<Update label="January 1, 2027" description="New guides for Helpdesk, BackOffice and more">
+  These features now have guides of their own:
+
+  - **Helpdesk**: answer customers in tickets, with assignment rules, opening hours, deadlines, your own fields and ratings. See [Helpdesk](/helpdesk/overview).
+  - **Procedures**: describe the steps for a return, a cancellation or a complaint, and the AI agent follows them. See [Procedures](/customize/procedures).
+  - **BackOffice**: an assistant that reads your AI agent's conversations, proposes changes for your approval, and sends reports on a schedule. See [BackOffice](/customize/backoffice).
+  - **Compare answers**: ask one question in up to four test chats with different settings. See [Compare answers](/customize/compare-answers).
+  - **Facts & conflicts**: see where your sources disagree on a price or another fact. See [Facts and conflicts](/knowledge/facts-and-conflicts).
+  - **Help page**: show the chat on a page of its own or through a direct link. See [Help page](/install/help-page).
+  - **Photos and files**: the AI agent reads screenshots, photos and PDFs from visitors. See [Photos and files](/customize/visitor-files).
+  - **Workspaces and security**: create several workspaces, hand one over, and turn on two-factor sign-in or SSO. See [Workspaces](/account/workspaces) and [Sign-in and security](/account/security).
+  - **Instagram and Make**: see [Connect Instagram](/integrations/instagram) and [Connect Make](/integrations/make).
+  - **API**: actions for tickets and facts. See [How actions work](/api-reference/actions/overview).
+</Update>
+
 <Update label="December 31, 2026" description="New reports in Analytics">
   - **Topics and customer mood**: on the Scale plan and above, see what customers ask about and how they feel, and open those conversations with one click. See [Topics and customer mood](/leads/analytics#topics-and-customer-mood).
   - **Solved by AI**: the share of conversations that ended without a person on your team. It replaces **Solved by AI alone** on the **Usage** page, which counted a conversation only once you closed it. See [Overview](/leads/analytics#overview).
   - **Changes**: each number in **Overview** shows how it changed against the period before.
-  - **All agents**: see all your chatbots together in **Overview**.
+  - **All agents**: see all your AI agents together in **Overview**.
   - **Actions**: see how often each action ran and failed.
-  - **Credits**: **Usage** shows what your credits went on, over time and by chatbot. See [Credits used](/leads/analytics#credits-used).
+  - **Credits**: **Usage** shows what your credits went on, over time and by AI agent. See [Credits used](/leads/analytics#credits-used).
   - **Today** and **12 months** are new periods in **Overview**, **Usage** and **Helpdesk**, and **Overview** has a **Download CSV** button.
   - **Helpdesk report**: narrow it by person, team, ticket type and channel. See [Helpdesk](/leads/analytics#helpdesk).
 </Update>
 
 <Update label="December 30, 2026" description="Shopify carts, orders and returns">
-  - **Shopify cart**: the chatbot shows what's in the visitor's cart, adds and removes products, and links to the checkout. In the chat on your store, product cards have an **Add to cart** button. See [Cart](/integrations/shopify#cart).
-  - **Shopify orders**: visitors can order what's in their cart with payment on delivery. The chatbot shows the total and the address, and orders only after they confirm. It can also send a gift or a replacement free of charge once your team approves. See [Payment on delivery](/integrations/shopify#payment-on-delivery).
-  - **Shopify returns**: the chatbot opens a return or an exchange for the customer's own order. Your team sends the money back in Shopify. See [Returns and exchanges](/integrations/shopify#returns-and-exchanges).
-  - **Shopify order tags**: the chatbot puts one of your tags on an order, so that your team sees what the customer asked for. See [Tags](/integrations/shopify#tags).
+  - **Shopify cart**: the AI agent shows what's in the visitor's cart, adds and removes products, and links to the checkout. In the chat on your store, product cards have an **Add to cart** button. See [Cart](/integrations/shopify#cart).
+  - **Shopify orders**: visitors can order what's in their cart with payment on delivery. The AI agent shows the total and the address, and orders only after they confirm. It can also send a gift or a replacement free of charge once your team approves. See [Payment on delivery](/integrations/shopify#payment-on-delivery).
+  - **Shopify returns**: the AI agent opens a return or an exchange for the customer's own order. Your team sends the money back in Shopify. See [Returns and exchanges](/integrations/shopify#returns-and-exchanges).
+  - **Shopify order tags**: the AI agent puts one of your tags on an order, so that your team sees what the customer asked for. See [Tags](/integrations/shopify#tags).
   - **Shopify products**: you can leave out sold-out products and products with tags you choose. See [Action settings](/integrations/shopify#action-settings).
-  - **Stores closed with a password**: the chatbot can search products and fill the cart before your store opens, if your Shopify app has four more scopes. To use these or the new order actions with an app you connected earlier, see [Add a scope later](/integrations/shopify#add-a-scope-later).
+  - **Stores closed with a password**: the AI agent can search products and fill the cart before your store opens, if your Shopify app has four more scopes. To use these or the new order actions with an app you connected earlier, see [Add a scope later](/integrations/shopify#add-a-scope-later).
 </Update>
 
 <Update label="December 29, 2026" description="Shopify, Stripe and more actions">
-  - **Shopify**: the chatbot searches your store and shows products as cards, and tells customers where their order is. See [Connect Shopify](/integrations/shopify).
-  - **Stripe account**: the chatbot tells signed-in customers their plan and next payment, and shows their latest invoices, payments and refunds. It uses a key that can only read. See [Connect your Stripe account](/integrations/stripe-account).
-  - **Signed-in customers**: your website can tell the chat who is signed in. The chatbot then knows the customer's name and email, and they find their last chat on every device. See [Recognize signed-in customers](/customize/personalization).
+  - **Shopify**: the AI agent searches your store and shows products as cards, and tells customers where their order is. See [Connect Shopify](/integrations/shopify).
+  - **Stripe account**: the AI agent tells signed-in customers their plan and next payment, and shows their latest invoices, payments and refunds. It uses a key that can only read. See [Connect your Stripe account](/integrations/stripe-account).
+  - **Signed-in customers**: your website can tell the chat who is signed in. The AI agent then knows the customer's name and email, and they find their last chat on every device. See [Recognize signed-in customers](/customize/personalization).
   - **Cards and forms**: show your plans or products as cards, and collect answers with a form in the chat. See [Actions](/customize/actions#cards).
-  - **Ask the team**: when the chatbot doesn't know something, it can ask your team in **Helpdesk** and pass the answer on in the same chat. See [Ask the team](/customize/actions#ask-the-team).
-  - **Tickets**: the chatbot can collect the details your team needs and open a ticket in **Helpdesk**, or create one in your Zendesk or Freshdesk. See [Open a ticket in Helpdesk](/customize/actions#open-a-ticket-in-helpdesk) and [Create a ticket](/customize/actions#create-a-ticket).
+  - **Ask the team**: when the AI agent doesn't know something, it can ask your team in **Helpdesk** and pass the answer on in the same chat. See [Ask the team](/customize/actions#ask-the-team).
+  - **Tickets**: the AI agent can collect the details your team needs and open a ticket in **Helpdesk**, or create one in your Zendesk or Freshdesk. See [Open a ticket in Helpdesk](/customize/actions#open-a-ticket-in-helpdesk) and [Create a ticket](/customize/actions#create-a-ticket).
   - **Custom API requests** can wait for your approval, use details of the signed-in customer, and show the response as a card. See [Custom API request](/customize/actions#custom-api-request).
   - **Only use in Procedures** keeps an action for the steps of your procedures. See [Use an action only in procedures](/customize/actions#use-an-action-only-in-procedures).
 </Update>
@@ -45,7 +60,7 @@ description: "New features, improvements, and fixes in CustomerGPT."
 </Update>
 
 <Update label="December 20, 2026" description="Monthly messages">
-  - **One answer, one message**: only the chatbot's answers count toward your plan's monthly messages. Visitors' questions used to count too, so the same plan now covers twice as many answers. Messages visitors send after you take over a conversation don't count either. See [Check your usage](/account/plans-and-billing#check-your-usage).
+  - **One answer, one message**: only the AI agent's answers count toward your plan's monthly messages. Visitors' questions used to count too, so the same plan now covers twice as many answers. Messages visitors send after you take over a conversation don't count either. See [Check your usage](/account/plans-and-billing#check-your-usage).
 </Update>
 
 <Update label="December 2, 2026" description="WordPress plugin">
@@ -55,17 +70,17 @@ description: "New features, improvements, and fixes in CustomerGPT."
 <Update label="October 24, 2026" description="Manage your subscription, and Crisp">
   - **Cancel and resume** your subscription in **Profile Settings**. A cancelled plan stays active until the end of the period you paid for, and you can take the cancellation back until then. See [Cancel](/account/plans-and-billing#cancel).
   - **Failed payments** no longer cost you your plan after 14 days. It keeps working for up to 30 days while Paddle retries, and **Update payment** opens Paddle's card form. A subscription Paddle paused can be resumed from **Billing & Plans**. See [Failed payments](/account/plans-and-billing#failed-payments).
-  - **Crisp**: the chatbot answers Crisp chats through a website token and a web hook, and stays quiet once one of your operators replies.
+  - **Crisp**: the AI agent answers Crisp chats through a website token and a web hook, and stays quiet once one of your operators replies.
 </Update>
 
 <Update label="October 23, 2026" description="Freshchat and Zoho SalesIQ">
-  - **Freshchat**: the chatbot answers as a Freshchat agent, hands chats to a group you choose, and stays quiet while one of your agents has the chat.
-  - **Zoho SalesIQ**: the chatbot answers SalesIQ chats as a Zobot and forwards visitors to your operators when they need a person.
-  - **Intercom Messenger** card shows which Intercom workspace the chatbot answers in.
+  - **Freshchat**: the AI agent answers as a Freshchat agent, hands chats to a group you choose, and stays quiet while one of your agents has the chat.
+  - **Zoho SalesIQ**: the AI agent answers SalesIQ chats as a Zobot and forwards visitors to your operators when they need a person.
+  - **Intercom Messenger** card shows which Intercom workspace the AI agent answers in.
 </Update>
 
 <Update label="October 22, 2026" description="Intercom Messenger">
-  - **Intercom Messenger**: the chatbot answers Intercom conversations no teammate is assigned to, and leaves a note for your team when it hands one over. See [Connect Intercom Messenger](/integrations/intercom).
+  - **Intercom Messenger**: the AI agent answers Intercom conversations no teammate is assigned to, and leaves a note for your team when it hands one over. See [Connect Intercom Messenger](/integrations/intercom).
   - **Slack** answers each message once, even when Slack delivers it again, and formats replies with Markdown.
 </Update>
 
@@ -75,7 +90,7 @@ description: "New features, improvements, and fixes in CustomerGPT."
 </Update>
 
 <Update label="October 19, 2026" description="Zendesk messaging">
-  - **Zendesk messaging**: install CustomerGPT from the Zendesk Marketplace, link a chatbot, and it answers your messaging conversations and passes them to your agents when needed. See [Connect Zendesk messaging](/integrations/zendesk).
+  - **Zendesk messaging**: install CustomerGPT from the Zendesk Marketplace, link an AI agent, and it answers your messaging conversations and passes them to your agents when needed. See [Connect Zendesk messaging](/integrations/zendesk).
   - **Zendesk Help Center sync** connects your own Zendesk account: type your Zendesk address on the card before you connect. If you connected Zendesk earlier, reconnect it. See [Connect cloud storage and help centers](/knowledge/connect-cloud-storage).
 </Update>
 
@@ -86,7 +101,7 @@ description: "New features, improvements, and fixes in CustomerGPT."
 
 <Update label="October 14, 2026" description="Upgrades without a second subscription">
   - **Upgrading** a paid plan switches your current subscription and charges the difference for the rest of the period, instead of starting a second subscription. See [Upgrade](/account/plans-and-billing#upgrade).
-  - **Only the workspace owner** can create chatbots. Team members work with the chatbots assigned to them.
+  - **Only the workspace owner** can create AI agents. Team members work with the AI agents assigned to them.
   - **Team members** see the workspace's plan usage on **Dashboard**.
 </Update>
 
@@ -96,15 +111,15 @@ description: "New features, improvements, and fixes in CustomerGPT."
 </Update>
 
 <Update label="October 11, 2026" description="Documents are read properly everywhere">
-  - **PDF and Word uploads in the dashboard** are now read and trained on. Before this fix, a PDF uploaded in the dashboard trained the chatbot on placeholder text instead of your document. If you uploaded PDFs before October 11, [upload them again](/knowledge/upload-files).
+  - **PDF and Word uploads in the dashboard** are now read and trained on. Before this fix, a PDF uploaded in the dashboard trained the AI agent on placeholder text instead of your document. If you uploaded PDFs before October 11, [upload them again](/knowledge/upload-files).
   - **Cloud storage** syncs from Google Drive, OneDrive and SharePoint now read the text of PDF and Word files, too. See [Connect cloud storage](/knowledge/connect-cloud-storage).
   - **Cloud storage** syncs now respect your plan's content limit before training.
   - **Phone numbers** typed with spaces, dashes or brackets, such as `+1 555 123 4567`, are now recognized and saved to the conversation's contact details.
 </Update>
 
-<Update label="October 10, 2026" description="Chatbot management and HubSpot">
-  - **Delete a chatbot** from its card in **My Chatbots**. The dashboard shows what will be removed before you confirm.
-  - **The full Widget ID** is shown on each chatbot's card, with a **Copy** button.
+<Update label="October 10, 2026" description="AI agent management and HubSpot">
+  - **Delete an AI agent** from its card in **My Chatbots**. The dashboard shows what will be removed before you confirm.
+  - **The full Widget ID** is shown on each AI agent's card, with a **Copy** button.
   - **HubSpot** contacts are created or updated by email, and the **Integrations** page shows which HubSpot portal you're connected to. See [Connect HubSpot](/integrations/hubspot).
 </Update>
 
@@ -113,5 +128,5 @@ description: "New features, improvements, and fixes in CustomerGPT."
   - **API, CLI and MCP** can now reply to visitors, tag and bulk-update conversations, wait for training to finish, change Sales Automation settings, and manage API keys and team members. See the [developer overview](/developers/overview).
   - **Request IDs** are returned with every API error, so support can find a failed request.
   - **The CLI agent skill** teaches AI coding agents to build a support bot with the CLI.
-  - **Security:** tighter checks on who can open a chatbot's data in the dashboard and in cloud sync, and on account recovery.
+  - **Security:** tighter checks on who can open an AI agent's data in the dashboard and in cloud sync, and on account recovery.
 </Update>
