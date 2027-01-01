@@ -24,8 +24,8 @@ If you don't have a CustomerGPT account yet, sign up on the page Zendesk opens. 
 
 ## 2. Link an AI agent
 
-1. Sign in as the owner of your CustomerGPT workspace. The **Zendesk messaging bot** panel appears at the top of **Channels**.
-2. In **AI agent**, pick the AI agent that should answer.
+1. Sign in as the owner of your CustomerGPT workspace. The **AI agent for Zendesk messaging** panel appears at the top of **Channels**.
+2. In **AI Agent**, pick the AI agent that should answer.
 3. Click **Link AI agent**. The panel shows **Connected to** and your Zendesk account, such as `acme.zendesk.com`.
 
 <Warning>
@@ -62,9 +62,9 @@ With [Sales Automation](/leads/collect-leads) on, which is the default, the AI a
 
 From then on, the AI agent stays out of that conversation and your agents answer in Zendesk. In **Chat history**, the conversation stops at the handoff, and replies sent from there no longer reach the user. When the ticket is closed and the user writes again, the AI agent starts a new conversation.
 
-With Sales Automation off, the AI agent never passes conversations to your agents.
+With Sales Automation off, the AI agent passes a conversation on only when a [procedure](/customize/procedures) reaches a **Hand over to a person** step.
 
-If Zendesk refuses the handoff, the AI agent keeps the conversation, and it shows as live in **Chat history**, so someone on your team can [take it over](/conversations/take-over-a-conversation) there.
+If Zendesk refuses the handoff, the conversation stays in CustomerGPT with the AI agent paused. It shows as live in **Chat history**, where your team can [reply or give it back to the AI agent](/conversations/take-over-a-conversation).
 
 ### When the user goes quiet
 
@@ -116,7 +116,7 @@ Questions about your data: [support@customergpt.ai](mailto:support@customergpt.a
 | Message in the dashboard | What to do |
 | --- | --- |
 | **This Zendesk install is no longer valid** | The 15 minutes ran out, or the install was already linked. Install CustomerGPT again from Zendesk Admin Center. |
-| **Only the owner of this CustomerGPT workspace can link the Zendesk bot** | Ask the workspace owner to sign in and link an AI agent. |
+| **Only the owner of this CustomerGPT workspace can link Zendesk to an AI agent** | Ask the workspace owner to sign in and link an AI agent. |
 | A message about your plan, with **See plans** | Your plan doesn't include integrations. Upgrade before the install runs out, then link it. |
 | **Zendesk did not respond while CustomerGPT was connecting to it** | Nothing was linked. Click **Retry** before the time shown in the panel. |
 | **The install was cancelled in Zendesk** | Nothing was connected. Install CustomerGPT again. |

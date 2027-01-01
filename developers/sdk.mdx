@@ -32,7 +32,7 @@ Create an API key under **Workspace settings → API keys** in the dashboard. Se
 
 ## Train on files
 
-`.pdf`, `.docx`, `.md`, `.txt` and `.csv` files up to 10 MB:
+`.pdf`, `.docx`, `.md`, `.txt` and `.csv` files up to 10 MB. The first 50,000 characters are read:
 
 ```ts
 import { readFile } from "node:fs/promises";
@@ -90,7 +90,7 @@ try {
 }
 ```
 
-`jobs.wait` and `knowledge.wait` throw `TRAINING_FAILED` if training fails and `WAIT_TIMEOUT` on timeout. The error carries the last known job, so you can resume waiting.
+`jobs.wait` and `knowledge.wait` throw `TRAINING_FAILED` if training fails and `WAIT_TIMEOUT` on timeout. The error carries the last known state, `job` from `jobs.wait` or `training` from `knowledge.wait`, so you can resume waiting.
 
 ## Try without an account
 

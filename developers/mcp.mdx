@@ -3,13 +3,13 @@ title: "MCP server"
 description: "Let Claude, ChatGPT, Cursor, VS Code, OpenClaw or Hermes create, train and manage your AI agents over the Model Context Protocol."
 ---
 
-The CustomerGPT MCP server gives an AI assistant the same actions as the [API](/api-reference/actions/overview). The assistant can create AI agents, train them on your website, test answers, read conversations and leads, and give you the embed code.
+The CustomerGPT MCP server gives an AI assistant most of the actions of the [API](/api-reference/actions/overview). The assistant can create AI agents, train them on your website, test answers, read conversations and leads, and give you the embed code.
 
 Tools that change data ask the assistant to run a dry run and get your approval first.
 
 ## Option 1: hosted server (recommended)
 
-If your client supports remote MCP servers, add this URL and sign in when the browser opens:
+If your client supports remote MCP servers, add this URL and sign in when the browser opens. Only the workspace owner can sign in.
 
 ```text
 https://api.customergpt.ai/api/mcp
@@ -68,7 +68,7 @@ The local server forwards every request to the hosted one, so new tools appear w
 
 ## Tools
 
-The tools are the [actions](/api-reference/actions/overview), with the same names and inputs. Each one is a read, a write, or a sensitive write.
+The tools are [actions](/api-reference/actions/overview) of the API, with the same names and inputs. Helpdesk tickets, knowledge facts and creating API keys aren't among them: use the API or the CLI for those. Each one is a read, a write, or a sensitive write.
 
 Writes and sensitive writes run only with `confirm: true`. With `dryRun: true` they check the change without making it. Lists take `page` and `limit` (up to 100 items).
 
@@ -85,7 +85,7 @@ They return data and change nothing.
 | `training_status` | `chatbotId` | What is still training, and sources that failed in the last 24 hours |
 | `jobs_get` | `jobId` | The progress of one training job |
 | `responses_list` | `chatbotId`, `page`, `limit` | Custom responses |
-| `conversations_list` | `chatbotId`, `mode`, `leadsOnly`, `page`, `limit` | Conversations, newest first, with contact details visitors left |
+| `conversations_list` | `chatbotId`, `mode`, `leadsOnly`, `page`, `limit` | Conversations, the most recently active first, with contact details visitors left |
 | `conversations_get` | `chatbotId`, `conversationId`, `page`, `limit` | One conversation and a page of its messages |
 | `analytics_get` | `chatbotId` | Totals of conversations, escalations, leads and sources |
 | `account_usage` | None | Subscription limits and stored characters |
@@ -102,8 +102,8 @@ They create or change something in your workspace.
 | `messages_send` | `chatbotId`, `message` | Asks your AI agent a test question. Takes your plan's message credits; visitors don't see it |
 | `chatbots_create` | `name`, `websiteUrl` | Creates an AI agent |
 | `chatbots_update` | `chatbotId` and the fields to change | Changes the name, greeting, color, website, conversation starters, booking link or behavior |
-| `sources_add` | `chatbotId`, `name`, and one of `url`, `urls`, `sitemapUrl`, `file` or `content` | Trains the AI agent on public pages, a document or text, and returns a job |
-| `sources_sync` | `chatbotId`, `sourceId` | Reads a website source again. The old knowledge is used until the new one is ready |
+| `sources_add` | `chatbotId`, `name`, and one of `url`, `urls`, `sitemapUrl`, `file` or `content` | Trains the AI agent on public pages, a document or text, up to 50,000 characters, and returns a job |
+| `sources_sync` | `chatbotId`, `sourceId` | Reads a website source again. The old knowledge is used until the new one is ready. A website added in the dashboard with crawl options can only be retrained there |
 | `responses_create` | `chatbotId`, `question`, `answer` | Adds a custom response |
 | `responses_update` | `chatbotId`, `responseId`, and `question` or `answer` | Changes a custom response |
 | `conversations_update` | `chatbotId`, `conversationId`, and `status` or `mode` | Opens or closes a conversation, or hands it to a person or the AI |
@@ -123,7 +123,11 @@ They delete something for good, remove access, or send a message to a visitor. N
 | `tokens_revoke` | `tokenId` | Revokes an API key. Anything that uses it stops working at once. Owner only |
 | `members_remove` | `memberId` | Deletes a team member's account. Owner only |
 
-An assistant can't create API keys over MCP. Create them in the dashboard or with the [CLI](/cli/overview).
+The hosted server doesn't let an assistant create API keys. Create them in the dashboard or with the [CLI](/cli/overview).
+
+<Note>
+  `customergpt mcp` from the CLI offers every action of the API, including `tokens_create`. To keep an assistant from creating keys or changing anything, sign in with `customergpt login --read-only`.
+</Note>
 
 ### Demo tools
 

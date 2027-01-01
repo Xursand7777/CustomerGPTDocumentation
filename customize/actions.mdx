@@ -28,7 +28,7 @@ An action is something the AI agent can do in a conversation besides answering. 
 | **Create a ticket** | Creates a ticket in your Zendesk or Freshdesk and goes on with the chat | Growth and above | [Zendesk or Freshdesk](#create-a-ticket) connected |
 | **Custom API request** | Reads from or sends to your own system over HTTPS | Scale and above | An HTTPS API |
 
-Only the workspace administrator sees the **Actions** page.
+Only the workspace owner sees the **Actions** page.
 
 ## Add an action
 
@@ -139,7 +139,9 @@ First, set up what the AI agent asks for:
 
 If you also check **Needed to close**, your team can't close the ticket while that field is empty. See [Fields, types and statuses](/helpdesk/fields-types-and-statuses).
 
-Then choose the type under **Ticket type** in the action. The form shows what the AI will ask for. With **No type**, it asks for nothing and hands the chat over.
+Then choose the type under **Ticket type** in the action. The form shows what the AI will ask for. With **No type**, it asks for nothing and hands the chat over. To collect the details all at once on your website, turn on **Ask with a form in the chat**.
+
+You can also say when a ticket gets each **Priority**, and which **Tags** the AI agent adds to it, up to 10.
 
 If a visitor doesn't know a detail, the AI agent asks twice at most, then hands the chat over anyway.
 
@@ -208,7 +210,7 @@ With **POST**, you can turn on **Require approval**. Then nothing is sent until 
 3. Click **Approve** to send exactly this request, once. Or click **Decline**, with a reason that only your team sees.
 4. The AI agent tells the visitor how it went, unless someone has taken over the chat.
 
-Only the workspace owner and administrators can approve. Without an answer in 23 hours, the request isn't sent. If you change the action's address or parameters while a request waits, it can't be approved any more, so decline it.
+Only the workspace owner can approve. Without an answer in 23 hours, the request isn't sent. If you change the action's address or parameters while a request waits, it can't be approved any more, so decline it.
 
 Approval isn't available in amoCRM chats. The action's card shows **Needs approval**.
 
@@ -225,7 +227,7 @@ The form shows an example made from the test response. In messengers, cards come
 
 ### Protect your data
 
-- **Put keys in headers, not in the URL.** Administrators can see the URL. Header values are never shown again after you save them. If you change the URL to another host, you enter them again.
+- **Put keys in headers, not in the URL.** The URL stays visible on the **Actions** page. Header values are never shown again after you save them. If you change the URL to another host, you enter them again.
 - **Return only what the visitor may see.** The AI agent can repeat anything in the response. It doesn't verify what visitors say about themselves, so an order number alone shouldn't unlock personal data. To return personal data, use a value of the [signed-in customer](#use-details-of-the-signed-in-customer).
 - **The model fills in parameters only.** It can't change the URL, the method, the headers, or a value that comes from the signed-in customer.
 
@@ -240,7 +242,7 @@ The form shows an example made from the test response. In messengers, cards come
 
 Ask for it in the test chat in [Playground](/customize/playground). Nothing is booked, sent or created, and your team isn't asked anything: the chat shows the action's name and the values it would have used.
 
-Some things are real in the test chat too: cards, forms, free times from Cal.com, and products and orders from Shopify. The test chat has no Shopify cart, so the cart is empty there. The Stripe actions show nothing there, because the test chat has no signed-in customer.
+Some things are real in the test chat too: cards, forms, free times from Cal.com and Calendly, and products and orders from Shopify. The test chat has no Shopify cart, so the cart is empty there. The Stripe actions show nothing there, because the test chat has no signed-in customer.
 
 To see it run for real, ask in the chat on your website.
 

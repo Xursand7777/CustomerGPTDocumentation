@@ -16,7 +16,7 @@ The AI agent answers from what you gave it, not from what a language model happe
     The AI agent looks for the three passages closest in meaning to the question. Passages that aren't close enough are left out, so a loosely related page can't steer the answer.
   </Step>
   <Step title="The answer is written from them">
-    The model writes a reply using only those passages and any custom responses with a similar question. The custom responses take priority.
+    The model writes a reply using only those passages and any custom responses with a similar question. The custom responses take priority. If you let [Facts & conflicts](/knowledge/facts-and-conflicts) correct answers, its current facts win over the passages.
 
     If you've imported past support conversations, passages from them are treated as examples of how your team answers. The model follows their tone and guidance, but your current content wins when they disagree.
 

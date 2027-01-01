@@ -25,11 +25,17 @@ Use this to build input forms, validate requests before you send them, or let an
     <ResponseField name="annotations" type="object">
       Hints for AI clients: `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`.
     </ResponseField>
+    <ResponseField name="authentication" type="string">
+      `api_key`, or `optional` for the demo actions that work without an account.
+    </ResponseField>
     <ResponseField name="scopes" type="string[]">
       OAuth scopes the action needs: `agents:read`, `agents:write`, or both.
     </ResponseField>
     <ResponseField name="ownerOnly" type="boolean">
       `true` for actions only the workspace owner can run, such as managing API keys and team members.
+    </ResponseField>
+    <ResponseField name="mcp" type="boolean">
+      `true` if the hosted [MCP server](/developers/mcp) offers the action.
     </ResponseField>
   </Expandable>
 </ResponseField>
@@ -52,10 +58,11 @@ Use this to build input forms, validate requests before you send them, or let an
         "required": ["page", "limit"],
         "additionalProperties": false
       },
-      "annotations": { "title": "List chatbots", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true },
+      "annotations": { "title": "List chatbots", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false },
       "authentication": "api_key",
       "scopes": ["agents:read"],
-      "ownerOnly": false
+      "ownerOnly": false,
+      "mcp": true
     }
   ]
 }

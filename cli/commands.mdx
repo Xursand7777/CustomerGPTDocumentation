@@ -66,10 +66,10 @@ Options for `chatbots update`:
 | `knowledge website add <url> --chatbot <id> --yes` | Crawl a site from this page: 5 pages by default, `--max-pages` up to 20. |
 | `knowledge links add <url> [url…] --chatbot <id> --yes` | Train on exactly these pages, up to 20, without following links. |
 | `knowledge sitemap add <sitemap-url> --chatbot <id> --yes` | Train on the pages listed in a sitemap. |
-| `knowledge files add <path> --chatbot <id> --yes` | Train on a `.pdf`, `.docx`, `.md`, `.txt` or `.csv` file up to 10 MB. |
+| `knowledge files add <path> --chatbot <id> --yes` | Train on a `.pdf`, `.docx`, `.md`, `.txt` or `.csv` file up to 10 MB. The first 50,000 characters are read. |
 | `knowledge text add <text> --chatbot <id> --name <name> --yes` | Train on a piece of text. |
 | `knowledge documents list --chatbot <id>` | List sources with their IDs and status. |
-| `knowledge documents resync <source-id> --chatbot <id> --yes` | Re-crawl a website, page-list or sitemap source. |
+| `knowledge documents resync <source-id> --chatbot <id> --yes` | Re-crawl a website, page-list or sitemap source. A website added in the dashboard with crawl options can only be retrained there. |
 | `knowledge documents delete <source-id> --chatbot <id> --yes` | Delete a source and what was learned from it. |
 | `knowledge status --chatbot <id>` | Show what's training now and recent failures. |
 | `knowledge wait --chatbot <id>` | Wait until all training finishes. Exits nonzero if any of it failed. |

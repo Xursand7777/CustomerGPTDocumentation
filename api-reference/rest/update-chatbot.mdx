@@ -32,7 +32,7 @@ import ChatbotFields from '/snippets/chatbot-fields.mdx';
   Maximum messages per minute in one conversation; `null` for no limit. Growth plan and above.
 </ParamField>
 <ParamField body="webhookUrl" type="string | null">
-  Where [webhooks](/developers/webhooks) are sent; `null` turns them off. Scale plan and above.
+  The first address [webhooks](/developers/webhooks) are sent to; `null` removes it. If you added more addresses in the dashboard, the next one takes its place. Scale plan and above.
 </ParamField>
 <ParamField body="webhookSecret" type="string | null">
   The signing secret, up to 255 characters. It's never returned. Scale plan and above.
@@ -74,6 +74,7 @@ curl -X PATCH https://api.customergpt.ai/api/v1/chatbots/e8503caf-9761-4a69-a3bf
   "webhookUrl": null,
   "calendarLink": null,
   "salesConfig": { "enabled": true, "bookingEnabled": true, "handoffKeywords": ["human agent", "custom contract"] },
+  "factsMode": "off",
   "createdAt": "2026-10-11T09:20:00.000Z"
 }
 ```

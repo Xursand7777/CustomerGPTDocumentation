@@ -32,6 +32,8 @@ The HTTP status matches `error.status`. When there's no specific code, `code` is
 | `OWNER_REQUIRED` | 403 | API key and team actions are for the workspace owner only | Use the owner's credentials |
 | `CONVERSATIONS_NOT_FOUND` | 404 | One or more conversation IDs don't exist in this chatbot | Check the IDs |
 | `HTTP_404` | 404 | The chatbot, source, or other item doesn't exist in your workspace | Check the ID; use the chatbot's `id`, not its `widgetId` |
+| `HTTP_409` | 409 | Training is already running, or a demo draft isn't ready yet | Wait for it to finish, then retry |
+| `HTTP_503` | 503 | The daily limit of demo chatbots was reached | Try again tomorrow |
 | `INTERNAL_ERROR` | 500 | Something failed on our side | Retry later; if it persists, send the request ID to support |
 
 ## Chatbots REST API
