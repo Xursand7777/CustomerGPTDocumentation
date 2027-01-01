@@ -1,0 +1,49 @@
+---
+title: "Let customers talk to the AI agent"
+sidebarTitle: "Voice"
+description: "Turn on voice in the chat on your website, choose how the AI agent sounds, and decide who takes over a phone call."
+---
+
+With voice on, the AI agent listens and answers out loud, from the same sources and with the same actions as in the chat. It works in two places:
+
+- **In the chat on your website**, behind a microphone button.
+- **On the phone**, on your own Twilio numbers. See [Answer phone calls and texts](/integrations/twilio).
+
+Voice is available on the Growth plan and above, and it's off by default.
+
+## Turn it on for your website
+
+1. Select your AI agent and open **Settings → Voice**.
+2. Turn on **Let visitors talk to the AI agent in the chat on your website**.
+3. Click **Save**.
+
+Visitors click the microphone button next to the message field, allow the microphone in their browser, and talk. The same button ends the call.
+
+## Choose how it sounds
+
+These settings are for the website and the phone together:
+
+| Setting | What it does |
+| --- | --- |
+| **Voice** | One of 12 voices |
+| **Language** | The language the AI agent starts in. By default, it speaks the one the customer speaks |
+| **Greeting** | What it says first. If it's empty, it says the welcome message of the chat |
+| **How to speak** | Your own words, such as "Calm and friendly, without slang" |
+| **End a call after** | 15 minutes by default, up to 60 |
+| **Put phone calls through to** | The number of a person on your team. See [Put a caller through to a person](/integrations/twilio#put-a-caller-through-to-a-person) |
+
+## What a call costs
+
+Each started minute takes 6 message credits, on top of what the [answers](/account/plans-and-billing#what-an-answer-costs) take. A call of 2 minutes and 10 seconds with three answers from **Fast** takes 21: 18 for three started minutes and 3 for the answers.
+
+A call starts only if you have more than 6 message credits left.
+
+## How many calls at once
+
+Up to 10 on Growth and 20 on Scale, on the website and the phone together. On Enterprise, it's by agreement. When all lines are busy, visitors see that in the chat, and callers hear a busy tone.
+
+## When a call ends
+
+A call ends when the customer hangs up, when it reaches its longest length, after two minutes of silence, or when your message credits run out.
+
+The conversation is saved as text in **Chat history**, tagged `voice`. The sound isn't recorded.
