@@ -1,0 +1,54 @@
+---
+title: "Answer phone calls and texts"
+sidebarTitle: "Phone and SMS"
+description: "Connect your own Twilio account, and the AI agent answers calls and text messages to your numbers."
+---
+
+Phone and SMS are set up on the **Channels** page, available on the Growth plan and above. You need a [Twilio](https://www.twilio.com) account with a phone number. Twilio bills you for the number, the calls and the messages.
+
+## 1. Connect Twilio
+
+1. Open the [Twilio Console](https://console.twilio.com). On its first page, under **Account Info**, copy the **Account SID** and the **Auth Token**. Keep the token secret: anyone with it controls your Twilio account.
+2. In CustomerGPT, select your AI agent, open **Channels**, and click **Connect** on **Phone and SMS**.
+3. Paste both values and click **Connect Twilio**.
+
+## 2. Add your numbers
+
+1. Click **Add numbers** and choose them from the list.
+2. Next to each number, turn on **Calls**, **Texts** or both.
+
+A number can belong to one AI agent. While calls or texts are on, the number no longer goes where it went before. Turn them off, remove the number or disconnect Twilio, and it does again.
+
+## Test it
+
+Call the number and ask a question, or send it a text.
+
+## How calls work
+
+- **The voice, the language and the greeting** are in **Settings → Voice**. See [Voice](/customize/voice).
+- **What it costs.** Each started minute takes 6 message credits, on top of the answers. See [What a call costs](/customize/voice#what-a-call-costs).
+- **Busy tone.** Callers hear it when all your [lines](/customize/voice#how-many-calls-at-once) are taken or your message credits have run out.
+- **Conversations** appear in **Chat history** as text, tagged `voice`. The sound isn't recorded.
+
+### Put a caller through to a person
+
+1. Open **Settings → Voice**.
+2. In **Put phone calls through to**, enter the number with its country code, such as `+1 415 555 0123`.
+3. In **What the caller hears first**, change the message if you like, and click **Save**.
+
+When a caller asks for a person, the AI agent says the message and connects them. Twilio charges you for that call too. If you leave the number empty, the AI agent only passes the chat to your team.
+
+## How texts work
+
+- **One conversation for each customer and number.** Every answer [takes message credits](/account/plans-and-billing#what-an-answer-costs) of your plan. Texts have no charge per minute.
+- **Text only.** The AI agent doesn't read pictures sent to the number.
+- **You can reply yourself.** Click **Take Over Chat** in **Chat history**, and your replies go out as texts. In the conversation of a phone call, they go to the caller's number, unless the caller hid it. See [Take over a conversation](/conversations/take-over-a-conversation).
+- **STOP and START.** Twilio handles these words itself, and the AI agent doesn't answer them.
+
+## What it doesn't do
+
+The AI agent doesn't make calls or send texts first, and it doesn't work with SIP trunks.
+
+## Disconnect
+
+Click **Disconnect** on the **Phone and SMS** card. Your numbers go back to where they pointed before.
