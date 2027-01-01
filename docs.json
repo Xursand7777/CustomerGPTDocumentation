@@ -58,6 +58,7 @@
               "customize/personalization",
               "customize/quick-prompts",
               "customize/visitor-files",
+              "customize/voice",
               "customize/rate-limits",
               "customize/backoffice"
             ]
@@ -133,7 +134,8 @@
             "pages": [
               "integrations/slack",
               "integrations/telegram",
-              "integrations/instagram"
+              "integrations/instagram",
+              "integrations/twilio"
             ]
           },
           {
