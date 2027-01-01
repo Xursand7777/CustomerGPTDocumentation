@@ -1,0 +1,44 @@
+---
+title: "Manage your sources"
+description: "Find a source, check its status, read the text the AI agent learned from a file, download the original, and delete several sources at once."
+---
+
+**Data sources** has a page for each kind of source: **Files**, **Website**, **Text snippets** and **Cloud sources**. Each page lists the sources of that kind. [Q&A](/knowledge/custom-responses) has a list of its own.
+
+## Find a source
+
+Type a part of the name into **Search by name**, or choose an order under **Sort by**: **Status**, **Newest**, **Oldest**, or by name from A to Z or Z to A. **Status** puts the failed sources first, then the ones in training.
+
+## Check the status
+
+| Status | What it means |
+| --- | --- |
+| **Queued** | The source waits for its turn. |
+| **Training** | The AI agent is reading it. The list updates by itself about once a minute. |
+| **Trained** | The AI agent answers from it. |
+| **Failed** | The source couldn't be read. If it was trained before, the AI agent keeps what it learned then. **Retrain** it, or delete it if the page or file is gone. |
+| **Nothing found** | The crawler brought back no text, so the AI agent learned nothing. Check that the page opens without a login and has text on it. |
+
+**Size** is the size of the text, not of the file. That's what counts toward your [plan's limit](/knowledge/add-your-website#how-much-you-can-train).
+
+## See what the AI agent learned from a file
+
+Under **Data sources → Files**, click the name of a file. The window shows when it was added, its size, and the **Text the AI agent learned from this file**.
+
+Look here first when an answer from a file is wrong. If words are missing or a table is jumbled, the AI agent can't answer from them. Save the file in another format, such as `.csv` for a table, and upload it again.
+
+To see the text of a snippet, click its title under **Text snippets**. You can [edit it](/knowledge/add-text#change-or-remove-a-snippet) there.
+
+## Download a file
+
+Click **Download file** next to a file to get the original you uploaded. If there's no such button, the original wasn't kept.
+
+## Delete sources
+
+Click **Delete source** next to one. To delete several, check them, or check the box at the top of the list to select all, and click **Delete 3 selected**, with your number. A source in training can't be deleted until the training ends.
+
+<Warning>
+  The AI agent stops answering from deleted sources right away. Their text, facts and uploaded files are removed, and this can't be undone.
+</Warning>
+
+To train on a page or file again instead, see [Keep your content up to date](/knowledge/keep-content-up-to-date).
