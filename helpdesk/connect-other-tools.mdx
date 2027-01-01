@@ -1,0 +1,60 @@
+---
+title: "Use Helpdesk with Slack, Linear and other tools"
+sidebarTitle: "Slack, Linear and other tools"
+description: "Answer tickets from a Slack channel, and create tasks in Linear or ClickUp and tickets in Zendesk or Freshdesk."
+---
+
+## Answer tickets in Slack
+
+Every new ticket can get a thread in one Slack channel, and your team can answer from there.
+
+1. [Connect Slack](/integrations/slack) in **Channels**.
+2. Add the app to the channel with `/invite`.
+3. Open the channel's details in Slack, and copy the channel ID from the bottom of **About**.
+4. In CustomerGPT, open **Settings → Helpdesk → Tickets in Slack**, choose the workspace, paste the **Channel ID** and click **Turn on**.
+
+To answer the customer, mention the app in the ticket's thread. What you write without a mention stays in your team.
+
+<Warning>
+  Everyone in the channel sees the customers' messages and contact details, and can answer them.
+</Warning>
+
+Tickets opened before you turned this on get no thread. Notes from Helpdesk don't go to Slack.
+
+## Create tasks in Linear or ClickUp
+
+Turn a chat into a task for your developers or another team. Customers never see it.
+
+Connect one of them in **Channels** first:
+
+<Tabs>
+  <Tab title="Linear">
+    1. In Linear, open **Settings → Security & access → Personal API keys** and create a key that can read and write.
+    2. In CustomerGPT, open **Channels**, click **Connect** on **Linear**, paste the key and click **Choose a team**.
+    3. In **Create issues in**, choose the team, and click **Connect**.
+  </Tab>
+  <Tab title="ClickUp">
+    1. In ClickUp, click your picture and open **Settings → Apps → API token**.
+    2. In CustomerGPT, open **Channels**, click **Connect** on **ClickUp**, and paste the token.
+    3. In ClickUp, right-click the list for new tasks, choose **Copy link**, and paste it in **Link to the list for new tasks**. Then click **Connect**.
+  </Tab>
+</Tabs>
+
+Tasks are created in the name of the person whose key you enter.
+
+Then open a ticket, and click **Create a task** under **Tickets in other systems**. Enter a title and, if you want, a description. The conversation, the customer's contact details and a link to the chat go into a comment. Your team's notes don't.
+
+A [rule](/helpdesk/assignment-and-rules#add-a-rule) can create tasks too, with **Create a ticket or a task in**.
+
+## Create tickets in Zendesk or Freshdesk
+
+If part of your team works in Zendesk or Freshdesk, a rule can create a ticket there for each ticket that fits. [Connect your help desk](/customize/actions#create-a-ticket) in **Channels** first.
+
+The chat also stays in Helpdesk. What your agents answer in Zendesk or Freshdesk goes to the customer by email, not into the chat.
+
+If the other system doesn't take the ticket, CustomerGPT tries again for about an hour. After that the ticket shows **Not created** with the reason and a **Retry** button.
+
+## Use tickets in your own systems
+
+- [Webhooks](/developers/webhooks) send `ticket.created` and `ticket.updated` when a rule says so.
+- The [API](/api-reference/actions/overview) can list, read, create and update tickets.

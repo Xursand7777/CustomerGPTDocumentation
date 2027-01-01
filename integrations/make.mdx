@@ -1,0 +1,14 @@
+---
+title: "Connect Make"
+description: "Start a Make scenario when the AI agent captures a lead, books a meeting or hands a chat to your team."
+---
+
+Make passes the details of a lead, a booking or a handoff on to your other apps. It uses [webhooks](/developers/webhooks), which are available on the Scale plan and above.
+
+1. In Make, start a scenario with the module **Webhooks → Custom webhook**. Add a webhook and copy its address.
+2. In CustomerGPT, select your AI agent and open **Settings → Webhooks**. Paste the address in **Endpoint**. If another service already uses the first endpoint, click **Add endpoint**.
+3. Choose the events that start the scenario, and click **Save**.
+4. While Make waits for data, cause one of these events. For example, write a message with an email address in the chat on your website. Make then knows the fields.
+5. Add what should happen next, and switch the scenario on.
+
+[Events](/developers/webhooks) lists every event with its fields. The same steps are on the **Make** card in **Channels**.

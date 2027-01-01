@@ -1,0 +1,51 @@
+---
+title: "Add ticket fields, types and statuses"
+sidebarTitle: "Fields, types and statuses"
+description: "Keep the details your team needs on each ticket, let the AI agent collect them, and use your own status names."
+---
+
+Everything on this page is in **Settings → Helpdesk**.
+
+## Add fields
+
+A field is a detail your team needs on a ticket, such as an order number.
+
+1. Under **Ticket fields**, click **Add field**.
+2. Name it and choose what it holds: **Text**, **Number**, **Yes or no**, **Date**, **Email** or **Choice from a list**.
+3. Add a **Hint for the AI** if the answer has a certain form, for example "Starts with SL, then 8 digits".
+4. Click **Save**.
+
+You can have up to 50 fields. Once a ticket has a value in a field, you can't change what the field holds.
+
+If you remove a field that tickets use, its values stay readable. You find the field under **Removed fields**, where you can restore it.
+
+## Add types
+
+A type says what a ticket is about, such as "Refund", and which fields it has. Fields show up on a ticket only through its type.
+
+1. Under **Ticket types**, click **Add type**, and name it.
+2. Check its fields.
+3. For each field, choose who fills it in:
+
+| Choice | What happens |
+| --- | --- |
+| **The AI asks for it** | The AI agent asks before it hands the chat over |
+| **The AI takes it if the customer says it** | The AI agent saves the detail, but doesn't ask |
+| **Only your team, the AI never asks** | Your team fills it in |
+
+4. Check **Needed to close** if nobody on your team may close the ticket without the field. Rules that close tickets aren't stopped by this.
+5. Click **Save**.
+
+You can have up to 20 types, with up to 20 fields each.
+
+A ticket gets its type from your team, from a [rule](/helpdesk/assignment-and-rules#add-a-rule), or from the AI agent. For the AI agent to collect the fields, add the action [Open a ticket in Helpdesk](/customize/actions#open-a-ticket-in-helpdesk).
+
+## Add your own statuses
+
+Your own statuses are names on top of the [built-in ones](/helpdesk/overview#what-the-statuses-mean), such as "Waiting for a part".
+
+1. Under **Your statuses**, click **Add status**.
+2. Name it and choose its group: **Open**, **On hold**, **Resolved**, **Closed** or **Cancelled**.
+3. Click **Save**.
+
+A ticket with your status works like any other ticket in that group. The name comes off when the ticket moves to another group. For example, a ticket "Waiting for a part" in the group **On hold** loses this name when the customer writes.

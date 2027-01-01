@@ -1,14 +1,14 @@
 ---
 title: "Connect your Stripe billing portal"
-description: "Let your chatbot take customers to your Stripe customer portal when they want to cancel, change a card, or find an invoice."
+description: "Let your AI agent take customers to your Stripe customer portal when they want to cancel, change a card, or find an invoice."
 ---
 
-When one of your customers asks about their own subscription, card or invoices, the chatbot tells them it's done in your billing portal and shows a **Manage billing** button. The portal is Stripe's: customers sign in with their email address and make the change there.
+When one of your customers asks about their own subscription, card or invoices, the AI agent tells them it's done in your billing portal and shows a **Manage billing** button. The portal is Stripe's: customers sign in with their email address and make the change there.
 
 The **Stripe Billing Portal** card is on the **Channels** page, available on the Growth plan and above.
 
 <Note>
-  With this card alone, the chatbot doesn't see billing data, and CustomerGPT stores only the link to your portal. To let the chatbot tell signed-in customers their plan, next payment and invoices, also connect your [Stripe account](/integrations/stripe-account) with a key that can only read. Either way, the chatbot can't cancel, refund or change anything.
+  With this card alone, the AI agent doesn't see billing data, and CustomerGPT stores only the link to your portal. To let the AI agent tell signed-in customers their plan, next payment and invoices, also connect your [Stripe account](/integrations/stripe-account) with a key that can only read. Either way, the AI agent can't cancel, refund or change anything.
 </Note>
 
 ## 1. Activate the portal link in Stripe
@@ -24,28 +24,28 @@ The **Stripe Billing Portal** card is on the **Channels** page, available on the
 
 ## 2. Connect it to CustomerGPT
 
-1. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Stripe Billing Portal**.
+1. In CustomerGPT, select your AI agent, open **Channels**, and click **Connect** on **Stripe Billing Portal**.
 2. Paste the link into **Customer portal login link**.
 3. Click **Save Settings**. The card shows **Connected**. To change the link later, click **Manage** on the card.
 
-The link is saved for this chatbot only. Repeat these steps for each chatbot that should use it.
+The link is saved for this AI agent only. Repeat these steps for each AI agent that should use it.
 
 ## Test it
 
-Open the chat on your website and ask "How do I cancel my subscription?" The chatbot answers, and the **Manage billing** button appears under its reply. Click it to check that your portal's sign-in page opens in a new tab.
+Open the chat on your website and ask "How do I cancel my subscription?" The AI agent answers, and the **Manage billing** button appears under its reply. Click it to check that your portal's sign-in page opens in a new tab.
 
 ## What your customers see
 
 1. The customer asks to cancel, change their card, or find an invoice or receipt.
-2. The chatbot points them to the billing portal. On your website, the **Manage billing** button appears. In connected channels, such as Slack and Telegram, there's no button, so the link comes in the text of the reply.
+2. The AI agent points them to the billing portal. On your website, the **Manage billing** button appears. In connected channels, such as Slack and Telegram, there's no button, so the link comes in the text of the reply.
 3. On Stripe's page, the customer enters their email address, and Stripe emails them a link that signs them in.
 4. They see their own subscription and invoices, and can make the changes you allowed.
 
 ## How it works
 
 - **Only for existing customers' billing.** Questions about plans and prices before buying, and questions about refunds, are answered from your [knowledge base](/knowledge/add-your-website) as usual.
-- **Custom responses come first.** If a message matches the question of a [custom response](/knowledge/custom-responses), the chatbot sends that answer without the button.
-- **A person comes first too.** If [Sales Automation](/leads/collect-leads) is on and the customer asks for a person, the chatbot hands over the conversation instead of showing the button.
+- **Custom responses come first.** If a message matches the question of a [custom response](/knowledge/custom-responses), the AI agent sends that answer without the button.
+- **A person comes first too.** If [Sales Automation](/leads/collect-leads) is on and the customer asks for a person, the AI agent hands over the conversation instead of showing the button.
 
 ## If something doesn't work
 
@@ -55,7 +55,7 @@ Open the chat on your website and ask "How do I cancel my subscription?" The cha
 
 ## Disconnect
 
-In **Channels**, click **Disconnect** on **Stripe Billing Portal**. The chatbot stops showing the button and the link. Your portal in Stripe isn't affected.
+In **Channels**, click **Disconnect** on **Stripe Billing Portal**. The AI agent stops showing the button and the link. Your portal in Stripe isn't affected.
 
 <Info>
   This page is about the billing of your own customers. To manage your CustomerGPT subscription, see [Plans and billing](/account/plans-and-billing).

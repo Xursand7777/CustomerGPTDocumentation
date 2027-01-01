@@ -1,12 +1,12 @@
 ---
 title: "Recognize signed-in customers"
 sidebarTitle: "Personalization"
-description: "Let your website tell the chat who is signed in, so the chatbot knows the customer and can look up their orders and payments."
+description: "Let your website tell the chat who is signed in, so the AI agent knows the customer and can look up their orders and payments."
 ---
 
 If customers sign in on your website, the site can tell the chat who they are. Then:
 
-- They chat under their own name, and the chatbot doesn't ask for their name or email.
+- They chat under their own name, and the AI agent doesn't ask for their name or email.
 - They find their last chat on every device where they sign in.
 - [Actions](/customize/actions) can use their details. The [Stripe](/integrations/stripe-account) actions need this. With it, [Shopify order status](/integrations/shopify#orders) doesn't have to ask for the order number and email.
 
@@ -28,7 +28,7 @@ Only your server has the key, so a visitor can't pretend to be someone else.
 
 ## 1. Create the secret key
 
-1. Select your chatbot, open **Chat widget** in the sidebar, and click **Personalization**.
+1. Select your AI agent, open **Chat widget** in the sidebar, and click **Personalization**.
 2. Under **Secret key**, click **Create key**.
 3. Click **Copy key**. The key starts with `cgpt_id_` and is shown only once.
 4. Save it on your server in the environment variable `CUSTOMERGPT_SECRET`.
@@ -37,7 +37,7 @@ Only your server has the key, so a visitor can't pretend to be someone else.
   Never put the key in a page or in code that runs in the browser. Anyone who has it can chat as any of your customers.
 </Warning>
 
-Each chatbot has its own key.
+Each AI agent has its own key.
 
 ## 2. Return a token from your server
 
@@ -127,7 +127,7 @@ Names of custom fields can have letters, digits and `_`, and can't start with a 
 
 ## 3. Change the code on your page
 
-Use this code in place of the one from the **Embed** tab. In **Personalization**, it already has your chatbot's Widget ID.
+Use this code in place of the one from the **Embed** tab. In **Personalization**, it already has your AI agent's Widget ID.
 
 ```html
 <script>
@@ -159,16 +159,16 @@ When a customer signs out, always call `logout`. Otherwise the next person at th
 customergpt.logout();
 ```
 
-## 4. Choose what the chatbot may mention
+## 4. Choose what the AI agent may mention
 
-The chatbot always knows the name, email and phone from the token. To let it use the custom fields in answers too, turn on **Use the custom fields in answers**. It may then mention them to the customer.
+The AI agent always knows the name, email and phone from the token. To let it use the custom fields in answers too, turn on **Use the custom fields in answers**. It may then mention them to the customer.
 
 Actions can use every field either way. For example, a [custom API request](/customize/actions#use-details-of-the-signed-in-customer) can send the customer's ID to your system.
 
 ## Test it
 
 1. Sign in on your website as a test customer and open the chat.
-2. Ask "What's my name?" The chatbot answers with the name from the token.
+2. Ask "What's my name?" The AI agent answers with the name from the token.
 3. Sign out and open the chat again. The customer's conversation is gone from it.
 
 The test chat in [Playground](/customize/playground) has no signed-in customer.
@@ -194,8 +194,8 @@ Open the browser console on your page. After "CustomerGPT: the visitor is not si
 
 - **"getToken failed"**: the request for the token failed, for example because the address is on another domain. Check the address in your page's code.
 - **"getToken must return a string, or null"**: return the token as text, not as JSON.
-- **"Identity token rejected: this chatbot has no secret key"**: click **Create key** for this chatbot, and check the Widget ID in the code.
-- **"Identity token rejected: the signature is wrong or the token has expired"**: check that the server has this chatbot's latest key, that it signs with HS256, and that its clock is right.
+- **"Identity token rejected: this chatbot has no secret key"**: click **Create key** for this AI agent, and check the Widget ID in the code.
+- **"Identity token rejected: the signature is wrong or the token has expired"**: check that the server has this AI agent's latest key, that it signs with HS256, and that its clock is right.
 - **"Identity token rejected:"** followed by a message about `exp`: set when the token expires, at most 24 hours from now, in seconds and not milliseconds.
 - **"Identity token rejected:"** followed by a message about `sub`: add the customer's ID as `sub`.
 

@@ -1,22 +1,22 @@
 ---
 title: "Connect Slack"
-description: "Let your CustomerGPT chatbot answer direct messages and @mentions in your Slack workspace."
+description: "Let your CustomerGPT AI agent answer direct messages and @mentions in your Slack workspace."
 ---
 
-Once connected, your chatbot answers people who message it directly in Slack or @mention it in a channel. It replies in a thread, from the same knowledge it uses on your website.
+Once connected, your AI agent answers people who message it directly in Slack or @mention it in a channel. It replies in a thread, from the same knowledge it uses on your website.
 
 Slack is set up on the **Channels** page, available on the Growth plan and above.
 
 ## Connect
 
-1. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** on **Slack**.
+1. In CustomerGPT, select your AI agent, open **Channels**, and click **Connect** on **Slack**.
 2. Click **Add to Slack**.
 3. In Slack, choose your workspace and allow the CustomerGPT app. Slack brings you back to CustomerGPT.
 
 To answer in one more Slack workspace, click **Manage** on the **Slack** card, then **Add another workspace**.
 
 <Note>
-  A Slack workspace answers through one chatbot. If you add a workspace that already uses another of your chatbots, it moves to this one.
+  A Slack workspace answers through one AI agent. If you add a workspace that already uses another of your AI agents, it moves to this one.
 </Note>
 
 ## Test it
@@ -25,14 +25,14 @@ Open a direct message with the CustomerGPT app in Slack and ask a question. To u
 
 ## How it works
 
-- **One conversation per thread.** Each Slack thread becomes a conversation in **Chat history**, tagged `slack`. A new message outside a thread starts a new conversation, so ask follow-up questions in the thread where the chatbot answered. Every answer [takes credits](/account/plans-and-billing#what-an-answer-costs) of your plan, as on your website.
-- **Text only.** The chatbot reads the text of messages and ignores messages from other bots.
-- **Sales Automation applies.** If it's on, the chatbot qualifies and collects contact details in Slack too. See [Collect leads](/leads/collect-leads).
-- **You can reply yourself.** Click **Take Over Chat** on the conversation in **Chat history** to pause the chatbot in that thread. The app posts **🎧 A team member has joined and will reply here.**, then posts each reply you send. Click **Release Chat to AI** to hand the thread back. See [Take over a conversation](/conversations/take-over-a-conversation).
+- **One conversation per thread.** Each Slack thread becomes a conversation in **Chat history**, tagged `slack`. A new message outside a thread starts a new conversation, so ask follow-up questions in the thread where the AI agent answered. Every answer [takes credits](/account/plans-and-billing#what-an-answer-costs) of your plan, as on your website.
+- **Text only.** The AI agent reads the text of messages and ignores messages from other bots.
+- **Sales Automation applies.** If it's on, the AI agent qualifies and collects contact details in Slack too. See [Collect leads](/leads/collect-leads).
+- **You can reply yourself.** Click **Take Over Chat** on the conversation in **Chat history** to pause the AI agent in that thread. The app posts **🎧 A team member has joined and will reply here.**, then posts each reply you send. Click **Release Chat to AI** to hand the thread back. See [Take over a conversation](/conversations/take-over-a-conversation).
 
 ## Disconnect
 
-Click **Manage** on the **Slack** card, then **Disconnect** next to the workspace. This removes the CustomerGPT app from that Slack workspace, and the chatbot stops answering there.
+Click **Manage** on the **Slack** card, then **Disconnect** next to the workspace. This removes the CustomerGPT app from that Slack workspace, and the AI agent stops answering there.
 
 ## Use your own Slack app
 
@@ -40,14 +40,14 @@ You can connect a Slack app that you create yourself instead, for example to giv
 
 ### 1. Create the Slack app
 
-1. Go to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From scratch**, name it after your chatbot, and pick your workspace.
+1. Go to [api.slack.com/apps](https://api.slack.com/apps), click **Create New App**, choose **From scratch**, name it after your AI agent, and pick your workspace.
 2. Under **OAuth & Permissions → Scopes → Bot Token Scopes**, add `app_mentions:read`, `chat:write`, and `im:history`.
 3. Under **App Home**, turn on the **Messages Tab** and allow users to send messages from it.
 4. Click **Install to Workspace** and approve.
 
 ### 2. Connect it to CustomerGPT
 
-1. In CustomerGPT, select your chatbot, open **Channels**, and click **Connect** or **Manage** on **Slack**.
+1. In CustomerGPT, select your AI agent, open **Channels**, and click **Connect** or **Manage** on **Slack**.
 2. Open **Use your own Slack app instead**.
 3. Paste the **Bot User OAuth Access Token** from **OAuth & Permissions** in Slack. It starts with `xoxb-`.
 4. Paste the **Signing Secret** from **Basic Information → App Credentials** in Slack.

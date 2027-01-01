@@ -1,0 +1,111 @@
+---
+title: "Work on a ticket"
+description: "Reply to customers, leave notes for your team, get help from AI, split or merge tickets, and close them."
+---
+
+Open **Activity → Helpdesk** and select a ticket. The conversation is in the middle, and the details are on the right.
+
+## Reply to the customer
+
+1. Write in the **Reply** tab.
+2. Press **Enter**, or click **Send Reply**. To finish the ticket at the same time, click **Send and close**.
+
+If nobody has the ticket yet, the first person who answers gets it.
+
+Click **Attach files** to add up to 5 files of 10 MB each.
+
+<Warning>
+  Anyone who has the link to an attached file can open it. Don't attach documents with private data.
+</Warning>
+
+### Use a saved reply
+
+Choose one in **Insert a saved reply…**. It goes into the reply box, where you can change it before you send it.
+
+To write saved replies, open **Settings → Helpdesk**, and under **Saved replies** click **Add reply**. A saved reply can have:
+
+- **Placeholders:** `{name}` becomes the customer's name. With a [Shopify](/integrations/shopify) store that lets the AI agent read orders, `{order}`, `{order_status}`, `{order_total}` and `{tracking_number}` come from the customer's latest order.
+- **Tags:** the ticket gets them when the reply is sent.
+- **Files:** up to 5 files of 10 MB each.
+
+### Get help from AI
+
+| Button | What it does | Credits |
+| --- | --- | --- |
+| **Draft with AI** | Writes a reply from the conversation and your content | One answer |
+| **Change my text with AI…** | Fixes spelling, rephrases, changes the tone, shortens, or translates into the customer's language | Free |
+| **Summarize** | Sums up the conversation for whoever takes it over | Free |
+| **Translate** | Translates up to 30 of the latest messages for your team | One answer |
+
+Nothing goes to the customer until you send it. The AI doesn't read your team's notes.
+
+## Leave a note for your team
+
+Switch to the **Note** tab, write, and click **Add note**. Customers never see notes. Notes also don't go to webhooks, the API or exports, and the AI agent doesn't read them.
+
+Type `@` to mention a teammate. They find the ticket under **Mentions**.
+
+## Change the details
+
+On the right, in **Details**, you can set the **Assignee**, **Team**, **Status**, **Priority**, **Tags**, **Type** and your own [fields](/helpdesk/fields-types-and-statuses). Click the subject at the top to rename the ticket.
+
+You also see:
+
+- **Other chats of this visitor.** **Not confirmed** means only the email is the same. Anyone can type an email, so check before you share private data.
+- **Shopify orders**, the latest ones placed with the customer's email, if the connected store lets the AI agent read orders.
+
+The **AI Agent** tab shows the lead score, the customer's mood and what the AI agent did in the chat.
+
+## Split a ticket into parts
+
+Use parts when several people have to do something for one customer.
+
+1. Under **Parts**, click **Add a part**.
+2. Write what has to be done, and choose a team, an assignee and a priority.
+3. Click **Add the part**.
+
+A part is a ticket of its own with notes only. The customer never sees it. A ticket can have up to 20 parts.
+
+## Merge duplicates
+
+If a customer has several tickets about the same thing, join them:
+
+1. Open the ticket you want to keep.
+2. Click **More**, then **Merge duplicates**.
+3. Check up to 10 other tickets of this customer, and click **Merge**.
+
+The other tickets are closed and point to this one. You can read their messages and notes here, and what the customer writes there appears here too. The customer isn't told. To undo it, reopen the merged ticket.
+
+## Put on hold, close or reopen
+
+- **Hold** sets the ticket aside until the customer writes. **Take off hold** brings it back.
+- **Close** finishes the ticket.
+- **More → Mark as resolved** finishes it, but an answer from the customer opens it again for the same person.
+- **More → Cancel the ticket** is for spam and mistakes.
+- **Reopen** brings back a finished ticket.
+
+If the ticket has open parts, you choose which of them end too. If its type has a field that is **Needed to close**, fill it in first.
+
+[What the statuses mean](/helpdesk/overview#what-the-statuses-mean) explains who answers the customer afterwards.
+
+## Change several tickets at once
+
+Check the tickets in the list, up to 100. Then choose someone in **Give to…** and click **Apply**, or finish them with **Close tickets**.
+
+## Export tickets
+
+Click the export button above the list to download the tickets it shows as a CSV file, up to 10,000. The file has no messages and no notes.
+
+## Keyboard shortcuts
+
+| Key | What it does |
+| --- | --- |
+| `J` / `K` | Next ticket / previous ticket |
+| `R` | Write a reply |
+| `N` | Write a note |
+| `Shift` + `C` | Close the ticket |
+| `Esc` | Leave the reply or the note |
+| `/` | Search tickets |
+| `?` | Show this list |
+
+Under **Preferences** you can turn the shortcuts off, choose what opens after you close a ticket, and pick the columns of the list. These settings are only for you, in this browser.

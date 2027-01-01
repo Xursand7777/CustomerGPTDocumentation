@@ -1,0 +1,62 @@
+---
+title: "Set hours, shifts and deadlines"
+sidebarTitle: "Hours and deadlines"
+description: "Tell customers when your team is open, share tickets only with people on duty, and set reply and closing deadlines."
+---
+
+Everything on this page is in **Settings → Helpdesk**. Opening hours and shifts do different things:
+
+- **Opening hours** say when customers can reach your team.
+- **Shifts** say who gets new tickets, and when.
+
+You can use one without the other.
+
+## Set opening hours
+
+1. Under **Opening hours**, click **Set opening hours**.
+2. Choose the time zone, and the hours of each day. A day can have several ranges, such as 9:00 to 13:00 and 14:00 to 18:00.
+3. Click **Save**.
+
+The AI agent still answers at any time. Outside these hours, it tells customers who want a person when you open again.
+
+For holidays, click **Add special days**. Choose the dates, whether they repeat every year, and whether you're closed or open at other hours.
+
+## Set shifts
+
+1. Under **Shifts**, click **Add shift**.
+2. Name it, choose the time zone, the days and the hours. A shift can end the next day.
+3. Check who works it, and click **Save**.
+
+A person is in one shift. Whoever is in none is always on duty.
+
+[Automatic assignment](/helpdesk/assignment-and-rules#choose-how-tickets-are-assigned) gives new tickets only to people on duty. Tickets someone already has stay with them when their shift ends.
+
+### Time away
+
+- **Now:** under **Who is on duty now**, mark a person away for an hour, until tomorrow, until a day, or with no end. Teammates can do this for themselves in **Helpdesk**.
+- **Later:** click **Plan time off** and choose the people and the dates. Customers never see the reason.
+
+## Tell customers that nobody is there
+
+Write a text under **Message out of hours**, and click **Save message**. Customers get it when a chat is handed over while nobody is on duty or you're closed. The time you're back is added below it. Leave the text empty to send nothing.
+
+If you're open, the message isn't sent while anyone is on duty. A person in no shift is always on duty, so put everyone in a shift if you rely on shifts here.
+
+## Set deadlines
+
+Under **Deadlines**, choose for each priority how long your team has:
+
+| Deadline | Counted from |
+| --- | --- |
+| For the first reply | The moment the chat was handed over |
+| For each later reply | The customer's first message that waits for it |
+| To close the ticket | The moment the chat was handed over |
+
+Two switches change how the time counts:
+
+- **Count only the hours you are open** stops the clock outside your opening hours. Without opening hours, an hour counts when at least one shift works. Without either, the clock never stops.
+- **Stop the time to close while a ticket is on hold or waits for the customer**.
+
+Click **Save deadlines**.
+
+Late tickets are marked in the list and appear under **Overdue**. A missed deadline does nothing else by itself. To be emailed about it, [add a rule](/helpdesk/assignment-and-rules#add-a-rule) for open tickets. A missed deadline stays missed, even if you change the settings later.

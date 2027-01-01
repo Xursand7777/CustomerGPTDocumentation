@@ -1,35 +1,35 @@
 ---
 title: "Take over a conversation"
-description: "Pause the chatbot and reply to a visitor yourself, then hand the conversation back."
+description: "Pause the AI agent and reply to a visitor yourself, then hand the conversation back."
 ---
 
-Any conversation can switch from the chatbot to a person on your team. While it's in this live mode, the chatbot stays quiet, and you and the visitor talk directly.
+Any conversation can switch from the AI agent to a person on your team. While it's in this live mode, the AI agent stays quiet, and you and the visitor talk directly.
 
 ## How a conversation reaches your team
 
-- **The visitor asks for a person.** The chat header has a **🎧** button, **Speak to a Human Agent**. Clicking it pauses the chatbot and adds a message to the chat: **🎧 Live Agent support requested. AI is now paused.**
+- **The visitor asks for a person.** The chat header has a **🎧** button, **Speak to a Human Agent**. Clicking it pauses the AI agent and adds a message to the chat: **🎧 Live Agent support requested. AI is now paused.**
 - **Sales Automation hands it over.** With [Sales Automation](/leads/collect-leads) on, which is the default, the conversation switches to live mode when the visitor asks for a person or a custom contract, or writes one of your handoff phrases. The visitor sees **Your request has been passed to our team.** The default phrases are "human agent", "custom contract", "менеджер" and "оператор".
 - **You take over.** You can step into any conversation yourself, for example a hot lead.
 
 ## Reply as a person
 
 1. Open **Activity → Chat history** and select the conversation. Conversations waiting for a person show **LIVE**.
-2. If the chatbot is still answering, click **Take Over Chat**. The banner changes to **Live Agent Mode Active**: the chatbot is paused and you have control.
+2. If the AI agent is still answering, click **Take Over Chat**. The banner changes to **Live Agent Mode Active**: the AI agent is paused and you have control.
 3. Type your reply and press **Enter**, or click **Send Reply**.
 
 The visitor sees your messages as you send them, and the chat header changes to **Live Agent Support**.
 
 <Warning>
-  While a conversation is in live mode, the chatbot doesn't answer at all. If nobody on your team replies, the visitor waits.
+  While a conversation is in live mode, the AI agent doesn't answer at all. If nobody on your team replies, the visitor waits.
 </Warning>
 
 ## Know when a visitor is waiting
 
-When the chatbot hands a conversation to your team, CustomerGPT sends an email with the visitor's contact details, the last messages and a link to the conversation. You, the workspace owner, get it, and so do the teammates assigned to the chatbot who can answer its conversations.
+When the AI agent hands a conversation to your team, CustomerGPT sends an email with the visitor's contact details, the last messages and a link to the conversation. You, the workspace owner, get it, and so do the teammates assigned to the AI agent who can answer its conversations.
 
-The emails are on by default. To turn them off, select your chatbot, open **Settings → Preferences**, turn off **Email when a visitor needs a person**, and click **Save**. Chats in Zendesk, Intercom and other help desks don't send this email, because your agents get that tool's own notifications.
+The emails are on by default. To turn them off, select your AI agent, open **Settings → Preferences**, turn off **Email when a visitor needs a person**, and click **Save**. Chats in Zendesk, Intercom and other help desks don't send this email, because your agents get that tool's own notifications.
 
-On the Growth plan and above, a conversation handed to your team also becomes a ticket in **Activity → Helpdesk**. On the Scale plan and above, a [`conversation.escalated` webhook](/developers/webhooks) can forward each handoff to your own systems.
+On the Growth plan and above, a conversation handed to your team also becomes a ticket in **Activity → Helpdesk**. See [Helpdesk](/helpdesk/overview). On the Scale plan and above, a [`conversation.escalated` webhook](/developers/webhooks) can forward each handoff to your own systems.
 
 ## If the visitor leaves before you reply
 
@@ -39,17 +39,17 @@ This is on by default. To turn it off, use **Email visitors who left before your
 
 ## Hand the conversation back
 
-Click **Release Chat to AI**. The visitor sees **🤖 AI Assistant is back online and ready to assist you!**, and the chatbot answers their next message. The visitor can do the same from their side with the **🤖** button, **Switch to AI Bot**.
+Click **Release Chat to AI**. The visitor sees **🤖 AI Assistant is back online and ready to assist you!**, and the AI agent answers their next message. The visitor can do the same from their side with the **🤖** button, **Switch to AI Bot**.
 
 ## In other channels
 
 Taking over works the same way for conversations that come from [Slack](/integrations/slack), [Telegram](/integrations/telegram), [Zendesk](/integrations/zendesk), [Intercom](/integrations/intercom) and [Bitrix24](/integrations/bitrix24):
 
 - When you click **Take Over Chat**, the chat in that channel gets **🎧 A team member has joined and will reply here.**
-- Your replies, from **Chat history** or the CLI, are posted there by the chatbot's account in that channel. The person's messages appear in **Chat history** as usual.
-- When you click **Release Chat to AI**, they see **🤖 AI Assistant is back online and ready to assist you!**, and the chatbot answers their next message.
+- Your replies, from **Chat history** or the CLI, are posted there by the AI agent's account in that channel. The person's messages appear in **Chat history** as usual.
+- When you click **Release Chat to AI**, they see **🤖 AI Assistant is back online and ready to assist you!**, and the AI agent answers their next message.
 
-In Zendesk and Intercom, your agents can also take a chat over in the help desk itself, and the chatbot stays quiet there. Each channel's page explains when.
+In Zendesk and Intercom, your agents can also take a chat over in the help desk itself, and the AI agent stays quiet there. Each channel's page explains when.
 
 ## From the CLI
 

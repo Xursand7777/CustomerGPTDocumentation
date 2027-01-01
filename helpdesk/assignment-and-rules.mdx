@@ -1,0 +1,101 @@
+---
+title: "Assign tickets and add rules"
+sidebarTitle: "Assignment and rules"
+description: "Share new tickets between people and teams, and let rules assign, tag, answer, escalate or close tickets for you."
+---
+
+Everything on this page is in **Settings → Helpdesk**.
+
+## Choose how tickets are assigned
+
+Under **Assignment**, choose who gets a new ticket when no rule assigns it:
+
+| Option | Who gets the ticket |
+| --- | --- |
+| **By hand** | Whoever takes the chat over or answers first |
+| **In turn** | The person who has waited longest for a ticket |
+| **By load** | The person with the fewest open tickets |
+
+With **In turn** and **By load**, you can also:
+
+- **Leave people out:** uncheck them under **Who takes part**. People who join later take part too.
+- **Set a limit:** in **Open tickets for one person, at most**, enter a number. Whoever has that many gets no new ones until a ticket is closed. Tickets on hold count too.
+
+Only people [on duty](/helpdesk/hours-and-deadlines#set-shifts) get tickets automatically. While nobody is on duty, or everybody is full, a ticket waits unassigned and goes to the next person who can take it.
+
+## Create teams
+
+Teams send tickets to the right group, such as Sales or Support.
+
+1. Under **Teams**, click **Add team**.
+2. Name it and check who is in it. A person can be in several teams.
+3. Click **Save**.
+
+A ticket goes to a team by a rule, or when someone chooses the team on the ticket. Automatic assignment then picks a person from that team. Teams don't limit access: everybody still sees every ticket.
+
+Open **Settings of this team** to give a team its own assignment, opening hours or deadlines. Without them, the general ones count.
+
+## Add a rule
+
+There are two lists of rules:
+
+- **Rules for new tickets** run once, a few seconds after a chat is handed to a person.
+- **Rules for open tickets** run later, when a ticket changes, gets late, or nobody has answered for some time.
+
+To add one:
+
+1. Click **Add rule** in the list you need, and name it.
+2. For open tickets, choose **When** it runs.
+3. Set the conditions. Under **When all of this is true**, every condition you fill in must fit. Under **And at least one of these is true**, one is enough. Leave a condition empty if it doesn't matter.
+4. Under **Do this**, choose what happens.
+5. Click **Save**.
+
+Use the arrows to change the order. Each list can have up to 50 rules.
+
+### When rules for open tickets run
+
+| When | Good to know |
+| --- | --- |
+| **The customer has not answered for** | You set the hours or days. Tickets on hold are left alone. |
+| **The team has not answered for** | Counts nights and weekends too |
+| **A deadline of the ticket is near** | From 15 minutes to 24 hours before a [deadline](/helpdesk/hours-and-deadlines#set-deadlines) |
+| **A deadline of the ticket is missed** | Once for each late reply, and once for closing |
+| **The ticket comes to meet the conditions below** | Tickets that meet them already are left alone |
+
+These rules are checked once a minute. What one of them changes doesn't start another.
+
+### What a rule can look at
+
+- The channel, words the customer wrote, and the customer's email or its domain
+- The ticket's [type and your own fields](/helpdesk/fields-types-and-statuses)
+- For open tickets, also the status, priority, team and tags
+
+### What a rule can do
+
+- Give the ticket to a team or a person
+- Set the type, the priority, the status or your own fields
+- Add or remove tags
+- Leave a note for your team
+- Send the customer a saved reply. Replies with files or order details can't be sent by a rule. It doesn't count as an answer from your team.
+- Email people on your team
+- Send a [webhook](/developers/webhooks), on the Scale plan and above
+- Create a ticket or a task in [another system](/helpdesk/connect-other-tools)
+
+### When several rules fit
+
+Every rule that fits runs, from top to bottom. The first one that names a person decides who gets the ticket. The same goes for the priority, the status, a saved reply and each field: the first rule counts. Tags from all rules are added.
+
+A rule that names a person assigns the ticket even when they're off duty or over the limit.
+
+Rules for new tickets skip a chat that someone has already taken over. When a ticket is opened again, they don't run a second time.
+
+### Examples
+
+| Goal | Rule |
+| --- | --- |
+| Telegram questions go to one person | New tickets. The channel is Telegram. Assign to Mike. |
+| Refunds come first | New tickets. The customer wrote "refund". Set the priority to High and add the tag `refund`. |
+| Warn a manager | Open tickets. A deadline is missed. Email the manager. |
+| Clean up | Open tickets. The customer has not answered for 3 days. Set the status to Closed. |
+
+If a rule names a person, team, type or field that no longer exists, it shows **Needs attention**.

@@ -1,9 +1,9 @@
 ---
 title: "Keep your content up to date"
-description: "Retrain on pages that changed, by hand or every week, and remove sources the chatbot should stop using."
+description: "Retrain on pages that changed, by hand or every week, and remove sources the AI agent should stop using."
 ---
 
-The chatbot answers from the copy of your content it read last. When a page changes, retrain the source that contains it. On the Growth plan and above, it can also retrain every week by itself.
+The AI agent answers from the copy of your content it read last. When a page changes, retrain the source that contains it. On the Growth plan and above, it can also retrain every week by itself.
 
 | Task | Dashboard | CLI (Growth and above) |
 | --- | --- | --- |
@@ -16,20 +16,20 @@ The chatbot answers from the copy of your content it read last. When a page chan
 
 ## Retrain in the dashboard
 
-1. Select your chatbot and open **Data sources**.
+1. Select your AI agent and open **Data sources**.
 2. Click **Retrain agent** to read all your websites and cloud files again. To retrain just one, open **Website** or **Cloud sources** and click **Retrain** next to it.
 3. Wait until the source shows **Trained**.
 
-**Retrain agent** appears once the chatbot has a website or a file from a [connected app](/knowledge/connect-cloud-storage).
+**Retrain agent** appears once the AI agent has a website or a file from a [connected app](/knowledge/connect-cloud-storage).
 
-- The old content keeps answering until the new content is in. If retraining fails, the chatbot keeps what it learned before.
+- The old content keeps answering until the new content is in. If retraining fails, the AI agent keeps what it learned before.
 - Each source can be retrained once an hour.
 - Uploaded files can't be retrained. Delete the file and add the new version.
-- To change a text snippet, [edit it](/knowledge/add-text#change-or-remove-a-snippet). The chatbot learns the new text when you save.
+- To change a text snippet, [edit it](/knowledge/add-text#change-or-remove-a-snippet). The AI agent learns the new text when you save.
 
 ## Retrain every week
 
-On the Growth plan and above, open **Data sources** and turn on **Retrain every week** under **Retraining**. It's off by default, and you set it for each chatbot.
+On the Growth plan and above, open **Data sources** and turn on **Retrain every week** under **Retraining**. It's off by default, and you set it for each AI agent.
 
 Each website and cloud file is then read again a week after it was last trained. When a price or a policy changes, don't wait for that: click **Retrain** the same day.
 
@@ -43,7 +43,7 @@ customergpt knowledge documents resync SOURCE_ID --chatbot BOT_ID --yes --wait
 ```
 
 - A re-sync repeats the source the way it was added: the same list of pages, or the same sitemap.
-- The old content keeps answering until the new crawl succeeds, so visitors never meet an empty chatbot.
+- The old content keeps answering until the new crawl succeeds, so visitors never meet an empty AI agent.
 - It reads as many pages as the source has now. A lower `--max-pages` drops the pages above it.
 - Only website, page-list and sitemap sources can be re-synced. For files, delete the source and add the new version. Edit text snippets in the dashboard.
 
@@ -59,7 +59,11 @@ In the dashboard, click **Delete source** next to it under **Data sources**. Wit
 customergpt knowledge documents delete SOURCE_ID --chatbot BOT_ID --yes
 ```
 
-The chatbot stops using that content right away.
+The AI agent stops using that content right away.
+
+## Find outdated facts
+
+If an old page still gives an old price, [Facts and conflicts](/knowledge/facts-and-conflicts) shows where your sources disagree.
 
 ## Fix one answer now
 

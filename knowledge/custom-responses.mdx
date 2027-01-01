@@ -5,21 +5,21 @@ description: "Give an exact answer to a specific question, in your own words, ah
 
 A custom response is a question and the answer you want given for it. Use one when the wording matters, such as a legal statement or a pricing exception, or to fix a wrong answer right away. In the dashboard, custom responses are called **Q&A**.
 
-## How the chatbot uses them
+## How the AI agent uses them
 
-- **Same question.** If a visitor's message matches a custom response's question, ignoring capital letters and punctuation, the chatbot sends your answer exactly as written, whatever the instructions, tone and model you set in **Playground**.
-- **Similar question.** If the message shares most of its words with one or more custom responses, the chatbot receives up to three of them as priority answers. It answers from them and never contradicts them.
+- **Same question.** If a visitor's message matches a custom response's question, ignoring capital letters and punctuation, the AI agent sends your answer exactly as written, whatever the instructions, tone and model you set in **Playground**.
+- **Similar question.** If the message shares most of its words with one or more custom responses, the AI agent receives up to three of them as priority answers. It answers from them and never contradicts them.
 - **Anything else** is answered from your content as usual. See [How answers work](/introduction/how-answers-work).
 
 ## Add them in the dashboard
 
-1. Select your chatbot and open **Data sources → Q&A**.
+1. Select your AI agent and open **Data sources → Q&A**.
 2. Click **Add Q&A**.
 3. Write the **Question** and the **Answer**, then click **Save**.
 
 It takes effect on the next question. Use **Edit** and **Delete** next to a question to change or remove it, and the search field to find one in a long list.
 
-You can also start from a question the chatbot couldn't answer: open it under **Analytics → Knowledge gaps** and click **Answer in Q&A**. See [Fill knowledge gaps](/knowledge/knowledge-gaps).
+You can also start from a question the AI agent couldn't answer: open it under **Analytics → Knowledge gaps** and click **Answer in Q&A**. See [Fill knowledge gaps](/knowledge/knowledge-gaps).
 
 ## Manage custom responses with the CLI
 
@@ -41,9 +41,9 @@ customergpt knowledge responses delete RESPONSE_ID --chatbot BOT_ID --dry-run
 
 ## Limits
 
-- Up to 200 custom responses per chatbot.
+- Up to 200 custom responses per AI agent.
 - Questions up to 500 characters; answers up to 4,000 characters.
-- Each question can exist only once per chatbot.
+- Each question can exist only once per AI agent.
 
 ## Writing good custom responses
 

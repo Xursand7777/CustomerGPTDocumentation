@@ -1,6 +1,6 @@
 ---
 title: "CLI"
-description: "Create, train and test chatbots from your terminal, scripts and CI with @customergpt/cli."
+description: "Create, train and test AI agents from your terminal, scripts and CI with @customergpt/cli."
 ---
 
 The CLI does everything the [Actions API](/api-reference/actions/overview) does, with tables for people and JSON for scripts. It needs Node.js 20 or later. Commands that use your account need a plan with API access (Growth and above).
@@ -30,13 +30,13 @@ Your browser opens CustomerGPT. Sign in and approve the connection, then return 
 - `customergpt whoami` checks that you're signed in and shows your usage.
 - `customergpt logout` signs out.
 
-## Build a chatbot in five commands
+## Build an AI agent in five commands
 
 ```bash
 customergpt chatbots create "Acme Support" --url https://acme.com --yes
 ```
 
-The output includes the new chatbot's `id`. Use it in place of `BOT_ID`:
+The output includes the new AI agent's `id`. Use it in place of `BOT_ID`:
 
 ```bash
 customergpt knowledge website add https://acme.com --chatbot BOT_ID --max-pages 20 --yes --wait
@@ -157,6 +157,6 @@ Add the line to `~/.zshrc` or `~/.bashrc` to keep it.
 | 401, or the sign-in expired | Run `customergpt login` again. Check that `CUSTOMERGPT_API_KEY` isn't overriding your sign-in. |
 | 400 "API Access Denied" | Your plan doesn't include API access. Upgrade to Growth or above. |
 | `CONFIRMATION_REQUIRED` | Review the change, then add `--yes`. Use `--dry-run` to check first. |
-| Chatbot not found | Use the chatbot's `id`, not its Widget ID, and check which account you're signed in to. |
+| `Chatbot not found` | Use the AI agent's `id`, not its Widget ID, and check which account you're signed in to. |
 | Training times out | Run `customergpt jobs get JOB_ID`. A timeout doesn't stop the training. |
 | Something else | Run `customergpt doctor`. It checks Node.js, your config, the server, and your sign-in, and reports what's wrong. |

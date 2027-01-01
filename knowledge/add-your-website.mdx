@@ -1,11 +1,11 @@
 ---
 title: "Add your website"
-description: "Train your chatbot on your site: crawl it from the dashboard, or pick exact pages and sitemaps with the CLI."
+description: "Train your AI agent on your site: crawl it from the dashboard, or pick exact pages and sitemaps with the CLI."
 ---
 
 ## Crawl from the dashboard
 
-1. Select your chatbot and open **Data sources → Website** in the sidebar.
+1. Select your AI agent and open **Data sources → Website** in the sidebar.
 2. Paste a URL into **Link to start from** and click **Crawl link**.
 3. The source appears in the list below as **Queued**, then **Training**. Wait until it shows **Trained**. The list refreshes about once a minute.
 
@@ -17,6 +17,16 @@ How the crawl works:
 - **It follows links under the URL you enter.** Start at `https://acme.com/help` and it reads `/help/...` pages but not `/blog`. Start at your home page to cover the whole site.
 - **It reads up to 50 pages per crawl.** For a larger site, crawl each section separately, for example `/help`, then `/docs`.
 - **It strips page chrome.** **Skip headers, footers, sidebars and navigation links** is on by default. It drops `nav`, `header`, `footer` and `aside` elements, and elements with the class `sidebar`, `header` or `footer`, so menus don't end up in answers. Turn it off if important facts live there, such as an address or phone number in the footer.
+
+### Choose which pages are read
+
+Open **Advanced options** before you click **Crawl link**:
+
+- **Include only paths**: only pages whose address starts with one of these are read, for example `/docs`. The crawl starts at each of them instead of the link above.
+- **Exclude paths**: pages whose address starts with one of these are skipped, for example `/careers`.
+- **Slow crawl**: reads one page at a time. Use it if your website blocks fast visitors.
+
+Write one path on a line, up to 20 in each field. Retraining reads the website with the same options.
 
 <Warning>
   Crawling the same URL again adds a second copy of those pages instead of updating the first. To refresh a site you've already added, click **Retrain** next to it. See [Keep your content up to date](/knowledge/keep-content-up-to-date).
@@ -45,7 +55,7 @@ The CLI crawler works differently from the dashboard's:
 
 ## How much you can train
 
-Your plan limits the total text across all your chatbots. Starter, Growth and Scale include 50 MB, and the free tier 5 MB.
+Your plan limits the total text across all your AI agents. Starter, Growth and Scale include 50 MB, and the free tier 5 MB.
 
 Only the text counts, not the size of the page or file it came from. 1 MB is 1,000,000 characters.
 
@@ -54,5 +64,5 @@ See [pricing](https://customergpt.ai/pricing) for the full plan comparison.
 ## What makes a good source
 
 - **Pages that answer questions.** Pricing, FAQ, shipping and returns, and getting-started guides do more than marketing pages.
-- **One fact in one place.** If two pages give different refund windows, the chatbot may quote either. Keep prices, dates, and policies on one page and link to it.
-- **Facts written as text.** The crawler reads text. A price that only appears in an image never reaches the chatbot.
+- **One fact in one place.** If two pages give different refund windows, the AI agent may quote either. Keep prices, dates, and policies on one page and link to it.
+- **Facts written as text.** The crawler reads text. A price that only appears in an image never reaches the AI agent.

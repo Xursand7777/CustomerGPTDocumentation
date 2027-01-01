@@ -43,7 +43,7 @@ await client.jobs.wait(job);
 
 `data` can also be a `Blob` or `File`, for example when your server forwards a user's upload.
 
-To wait for everything a chatbot is training, including sources added in the dashboard:
+To wait for everything an AI agent is training, including sources added in the dashboard:
 
 ```ts
 const { trained } = await client.knowledge.wait(bot.id, { timeoutMs: 600_000 });

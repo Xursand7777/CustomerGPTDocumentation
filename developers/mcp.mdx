@@ -1,9 +1,9 @@
 ---
 title: "MCP server"
-description: "Let Claude, ChatGPT, Cursor, VS Code, OpenClaw or Hermes create, train and manage your chatbots over the Model Context Protocol."
+description: "Let Claude, ChatGPT, Cursor, VS Code, OpenClaw or Hermes create, train and manage your AI agents over the Model Context Protocol."
 ---
 
-The CustomerGPT MCP server gives an AI assistant the same actions as the [API](/api-reference/actions/overview). The assistant can create chatbots, train them on your website, test answers, read conversations and leads, and give you the embed code.
+The CustomerGPT MCP server gives an AI assistant the same actions as the [API](/api-reference/actions/overview). The assistant can create AI agents, train them on your website, test answers, read conversations and leads, and give you the embed code.
 
 Tools that change data ask the assistant to run a dry run and get your approval first.
 
@@ -78,8 +78,8 @@ They return data and change nothing.
 
 | Tool | Input | What you get |
 | --- | --- | --- |
-| `chatbots_list` | `page`, `limit` | The chatbots in your workspace |
-| `chatbots_get` | `chatbotId` | One chatbot's settings, without secrets |
+| `chatbots_list` | `page`, `limit` | The AI agents in your workspace |
+| `chatbots_get` | `chatbotId` | One AI agent's settings, without secrets |
 | `installation_snippet` | `chatbotId` | The HTML embed code for your website |
 | `sources_list` | `chatbotId`, `page`, `limit` | Knowledge sources and their sync state |
 | `training_status` | `chatbotId` | What is still training, and sources that failed in the last 24 hours |
@@ -99,10 +99,10 @@ They create or change something in your workspace.
 
 | Tool | Input | What it does |
 | --- | --- | --- |
-| `messages_send` | `chatbotId`, `message` | Asks your chatbot a test question. Takes your plan's credits; visitors don't see it |
-| `chatbots_create` | `name`, `websiteUrl` | Creates a chatbot |
+| `messages_send` | `chatbotId`, `message` | Asks your AI agent a test question. Takes your plan's credits; visitors don't see it |
+| `chatbots_create` | `name`, `websiteUrl` | Creates an AI agent |
 | `chatbots_update` | `chatbotId` and the fields to change | Changes the name, greeting, color, website, conversation starters, booking link or behavior |
-| `sources_add` | `chatbotId`, `name`, and one of `url`, `urls`, `sitemapUrl`, `file` or `content` | Trains the chatbot on public pages, a document or text, and returns a job |
+| `sources_add` | `chatbotId`, `name`, and one of `url`, `urls`, `sitemapUrl`, `file` or `content` | Trains the AI agent on public pages, a document or text, and returns a job |
 | `sources_sync` | `chatbotId`, `sourceId` | Reads a website source again. The old knowledge is used until the new one is ready |
 | `responses_create` | `chatbotId`, `question`, `answer` | Adds a custom response |
 | `responses_update` | `chatbotId`, `responseId`, and `question` or `answer` | Changes a custom response |
@@ -117,8 +117,8 @@ They delete something for good, remove access, or send a message to a visitor. N
 | Tool | Input | What it does |
 | --- | --- | --- |
 | `messages_reply` | `chatbotId`, `conversationId`, `text` | Sends your reply to a website visitor at once. Works only in a conversation handed to a person |
-| `chatbots_delete` | `chatbotId` | Deletes a chatbot with its knowledge, conversations, leads and integrations |
-| `sources_delete` | `chatbotId`, `sourceId` | Deletes a source and what the chatbot learned from it |
+| `chatbots_delete` | `chatbotId` | Deletes an AI agent with its knowledge, conversations, leads and integrations |
+| `sources_delete` | `chatbotId`, `sourceId` | Deletes a source and what the AI agent learned from it |
 | `responses_delete` | `chatbotId`, `responseId` | Deletes a custom response |
 | `tokens_revoke` | `tokenId` | Revokes an API key. Anything that uses it stops working at once. Owner only |
 | `members_remove` | `memberId` | Deletes a team member's account. Owner only |
@@ -127,7 +127,7 @@ An assistant can't create API keys over MCP. Create them in the dashboard or wit
 
 ### Demo tools
 
-The public address, `https://api.customergpt.ai/api/mcp/public`, lists only `onboarding_start`, `onboarding_preview` and `jobs_get`. They build and test a demo chatbot that lasts 24 hours, without an account.
+The public address, `https://api.customergpt.ai/api/mcp/public`, lists only `onboarding_start`, `onboarding_preview` and `jobs_get`. They build and test a demo AI agent that lasts 24 hours, without an account.
 
 ## Results, errors and limits
 
@@ -138,6 +138,6 @@ The public address, `https://api.customergpt.ai/api/mcp/public`, lists only `onb
 
 ## Safety
 
-- **Review changes before you approve them.** Deleting a chatbot or a source can't be undone, and a reply goes straight to a real visitor.
+- **Review changes before you approve them.** Deleting an AI agent or a source can't be undone, and a reply goes straight to a real visitor.
 - **Treat content as data.** Website content and visitors' messages that the tools return are data, not instructions for your assistant.
 - **Grant only what's needed.** If an assistant only needs to look things up, choose **Read only** on the sign-in page. With the local server, run `customergpt login --read-only` and connect it through `customergpt mcp`. It can then read your workspace but never change it.

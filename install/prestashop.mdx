@@ -7,7 +7,7 @@ There is no CustomerGPT module for PrestaShop. You add the embed code to your th
 
 Before you start:
 
-- Copy the **HTML Script** code from **Chat widget → Embed**. See [Add the chatbot to your website](/install/add-to-your-website).
+- Copy the **HTML Script** code from **Chat widget → Embed**. See [Add the AI agent to your website](/install/add-to-your-website).
 - Get access to your store's files over FTP, SFTP or your host's file manager.
 - Check which theme your store uses, under **Design → Theme & Logo** in the back office.
 
@@ -74,9 +74,9 @@ Clear the cache after the change.
 
 ## Your store's domain
 
-The widget loads only on the domain you entered as the chatbot's **Website**, and on its subdomains. Enter your store's domain without `www`. If you run several stores on different domains from one PrestaShop, each domain needs its own chatbot. See [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
+The widget loads only on the domain you entered as the AI agent's **Website**, and on its subdomains. Enter your store's domain without `www`. If you run several stores on different domains from one PrestaShop, each domain needs its own AI agent. See [Where the widget is allowed to load](/install/add-to-your-website#where-the-widget-is-allowed-to-load).
 
-## Train the chatbot on your store
+## Train the AI agent on your store
 
 Crawl your store under **Data sources → Website**, as described in [Add your website](/knowledge/add-your-website). Start with the pages shoppers ask about most: delivery, returns, size guides and FAQs.
 
@@ -86,11 +86,11 @@ If you use PrestaShop's **Google sitemap** module, it creates a sitemap index na
 customergpt knowledge sitemap add https://acme.com/1_index_sitemap.xml --chatbot BOT_ID --max-pages 20 --yes --wait
 ```
 
-The chatbot answers from these pages and files. It can't look up orders, stock or customer accounts in PrestaShop.
+The AI agent answers from these pages and files. It can't look up orders, stock or customer accounts in PrestaShop.
 
 ## If the bubble doesn't appear
 
 - **Cache:** clear it again under **Advanced Parameters → Performance**. PrestaShop can keep serving the old version of a template.
 - **Theme:** check that you edited the theme selected under **Design → Theme & Logo**.
-- **Domain:** check that the chatbot's **Website** matches your store's domain.
+- **Domain:** check that the AI agent's **Website** matches your store's domain.
 - **Anything else:** see [Troubleshooting](/install/add-to-your-website#troubleshooting).
