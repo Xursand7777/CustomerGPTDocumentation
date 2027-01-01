@@ -41,6 +41,7 @@
               "knowledge/add-text",
               "knowledge/connect-cloud-storage",
               "knowledge/keep-content-up-to-date",
+              "knowledge/manage-sources",
               "knowledge/custom-responses",
               "knowledge/knowledge-gaps",
               "knowledge/facts-and-conflicts"
@@ -79,6 +80,7 @@
           {
             "group": "Conversations",
             "pages": [
+              "conversations/what-visitors-see",
               "conversations/review-conversations",
               "conversations/take-over-a-conversation",
               "conversations/improve-answers-from-conversations"
@@ -109,6 +111,7 @@
             "group": "Account",
             "pages": [
               "account/plans-and-billing",
+              "account/limits",
               "account/team-members",
               "account/workspaces",
               "account/security"
