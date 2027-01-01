@@ -17,14 +17,15 @@ The chatbot answers from the copy of your content it read last. When a page chan
 ## Retrain in the dashboard
 
 1. Select your chatbot and open **Data sources**.
-2. Under **Retraining**, click **Retrain now** to read all your websites and cloud files again. To retrain just one, open **Website** or **Cloud sources** and click **Retrain** next to it.
+2. Click **Retrain agent** to read all your websites and cloud files again. To retrain just one, open **Website** or **Cloud sources** and click **Retrain** next to it.
 3. Wait until the source shows **Trained**.
 
-**Retraining** appears once the chatbot has a website or a file from a [connected app](/knowledge/connect-cloud-storage).
+**Retrain agent** appears once the chatbot has a website or a file from a [connected app](/knowledge/connect-cloud-storage).
 
 - The old content keeps answering until the new content is in. If retraining fails, the chatbot keeps what it learned before.
 - Each source can be retrained once an hour.
-- Uploaded files and text can't be retrained. Delete the source and add the new version.
+- Uploaded files can't be retrained. Delete the file and add the new version.
+- To change a text snippet, [edit it](/knowledge/add-text#change-or-remove-a-snippet). The chatbot learns the new text when you save.
 
 ## Retrain every week
 
@@ -44,7 +45,7 @@ customergpt knowledge documents resync SOURCE_ID --chatbot BOT_ID --yes --wait
 - A re-sync repeats the source the way it was added: the same list of pages, or the same sitemap.
 - The old content keeps answering until the new crawl succeeds, so visitors never meet an empty chatbot.
 - It reads as many pages as the source has now. A lower `--max-pages` drops the pages above it.
-- Only website, page-list and sitemap sources can be re-synced. For files and text, delete the source and add the new version.
+- Only website, page-list and sitemap sources can be re-synced. For files, delete the source and add the new version. Edit text snippets in the dashboard.
 
 <Warning>
   The CLI crawler doesn't run JavaScript. If your site needs it to show its text, click **Retrain** in the dashboard instead, which opens your pages in a real browser.

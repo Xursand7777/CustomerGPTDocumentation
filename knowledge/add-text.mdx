@@ -7,9 +7,9 @@ Some answers don't live anywhere you can point a crawler at: holiday opening hou
 
 ## In the dashboard
 
-1. Select your chatbot and open **Data sources → Text**.
-2. Give the text a **Title**, such as "Opening hours", and write it in **Content**.
-3. Click **Add text**.
+1. Select your chatbot and open **Data sources → Text snippets**.
+2. Under **Add text snippet**, enter a **Title**, such as "Opening hours", and write the text in **Content**.
+3. Click **Add text snippet**.
 
 The text appears in the list below. When it shows **Trained**, the chatbot answers from it.
 
@@ -42,4 +42,6 @@ Use a snippet for facts, and a custom response when the wording must not change.
 
 ## Change or remove a snippet
 
-A text source can't be edited in place. Add the new version, then delete the old one with the **Delete source** button next to it under **Data sources → Text**. With the CLI, use `customergpt knowledge documents delete SOURCE_ID --chatbot BOT_ID --yes`. See [Keep your content up to date](/knowledge/keep-content-up-to-date).
+To change a snippet, click its title under **Data sources → Text snippets**, edit the **Title** or **Content**, and click **Save changes**. The chatbot answers from the old text until it has learned the new one.
+
+To remove a snippet, click **Delete source** next to it. With the CLI, use `customergpt knowledge documents delete SOURCE_ID --chatbot BOT_ID --yes`. See [Keep your content up to date](/knowledge/keep-content-up-to-date).

@@ -28,7 +28,7 @@ On any other site, follow the steps below.
 
 ## Copy the embed code
 
-1. In **Chatbots**, click your chatbot. The dashboard selects it and opens **Chat widget**.
+1. In **AI Agents**, click your chatbot. The dashboard selects it and opens **Chat widget**.
 2. Open the **Embed** tab.
 3. Choose a kind of code and click **Copy Code**.
 
@@ -47,7 +47,7 @@ On any other site, follow the steps below.
 
 Paste it just before the closing `</body>` tag on every page where the chat should appear. If your site has a shared footer or layout template, paste it there once.
 
-The script adds a chat bubble 20 px from the bottom-right corner, on top of your page's content. Clicking it opens a chat panel about 380 × 640 px. If the tag appears twice on a page, the second copy does nothing. The position of the bubble can't be changed yet.
+The script adds a chat bubble 20 px from the bottom-right corner, on top of your page's content. Clicking it opens a chat panel about 380 × 640 px. If the tag appears twice on a page, the second copy does nothing. You can move the bubble to the left side or change its shape. See [Change how the widget looks](/customize/widget-appearance).
 
 If customers sign in on your site, the chat can know who they are. See [Recognize signed-in customers](/customize/personalization).
 
@@ -101,16 +101,10 @@ The iframe fills its container, so give the container a height, for example `hei
 
 ### Change the domain
 
-The domain is set in the first step of the chatbot's setup. The workspace administrator can open that step again on any plan:
+1. Select your chatbot and open **Settings → General**.
+2. Change **Website** and click **Save**.
 
-1. Select your chatbot, open **Chatbot settings**, and click **Copy** next to **Chatbot ID**.
-2. Open this address, with your ID in place of `BOT_ID`:
-
-   ```text
-   https://dashboard.customergpt.ai/#/setup?bot=BOT_ID&step=website
-   ```
-
-3. Change **Website** and click **Continue**. You can leave the setup then with **Finish later**.
+The widget then stops working on the old domain.
 
 With the CLI (plans with API access), run:
 

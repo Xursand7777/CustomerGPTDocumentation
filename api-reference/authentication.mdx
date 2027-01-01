@@ -9,12 +9,12 @@ The API is available on the Growth, Scale and Enterprise plans. On other plans, 
 
 ## Create an API key
 
-1. In the dashboard, open **Team & API keys** in the sidebar. Only workspace administrators see it.
-2. Under **Public API Keys**, enter a **Key name** that says where the key will be used, for example `Zapier` or `CI pipeline`.
+1. In the dashboard sidebar, open **API keys** under **Workspace settings**. Only the workspace owner sees it.
+2. Enter a **Key name** that says where the key will be used, for example `Zapier` or `CI pipeline`.
 3. Click **+ Create key**.
 4. Copy the key and store it somewhere safe, then click **I've saved the key**. The key is shown only once.
 
-Keys start with `cgpt_`. The table under **Public API Keys** shows each key's name, the start of the key, when it was created, and when it was last used.
+Keys start with `cgpt_`. The table on the **API keys** page shows each key's name, the start of the key, when it was created, and when it was last used.
 
 You can also create keys with the CLI as the workspace owner: `customergpt tokens create`.
 
@@ -33,7 +33,7 @@ curl https://api.customergpt.ai/api/v1/chatbots \
 
 - Use keys only on your server, in CI, or in tools you control. Never put a key in a web page, a mobile app, or a public repository.
 - Give each integration its own key, so you can revoke one without breaking the others.
-- If a key leaks, click **Revoke** next to it under **Public API Keys**. Anything using it stops working immediately.
+- If a key leaks, click **Revoke** next to it on the **API keys** page. Anything using it stops working immediately.
 
 ## OAuth for AI assistants
 

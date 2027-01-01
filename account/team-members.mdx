@@ -1,44 +1,48 @@
 ---
 title: "Team members"
-description: "Give teammates their own sign-in, choose what they can see, and remove them when they leave."
+description: "Invite teammates to your workspace, choose what they can open, and remove them when they leave."
 ---
 
-The person who created the workspace is its administrator and sees everything. You can add teammates with one of two roles and choose exactly which pages each person can open.
+The person who created the workspace is its **Owner** and sees everything. You can invite teammates, give each one a role, and choose which pages they can open.
 
-How many people you can add depends on your plan: Starter has a single seat, Growth 4 and Scale 10, including yours. Once every seat is taken, CustomerGPT refuses to add another teammate until you remove someone or upgrade. See [Plans and billing](/account/plans-and-billing).
+How many people you can add depends on your plan: Starter has a single seat, Growth 4 and Scale 10, including yours. An invitation takes a seat until it's accepted, revoked or expired. Once every seat is taken, free one or upgrade to invite more people. See [Plans and billing](/account/plans-and-billing).
 
 ## Roles
 
-| Role | Default pages |
-| --- | --- |
-| **Administrator** (you) | Everything, including **Billing**, **Channels** and **Team & API keys** |
-| **Member** | **Chatbots**, **Playground**, **Chat widget**, **Chatbot settings**, **Data sources**, **Chat history**, **Leads**, **Meetings**, **Analytics** |
-| **Support** | **Chat history**, **Leads**, **Meetings**, **Analytics** |
+| Role | What it's for | Default pages |
+| --- | --- | --- |
+| **Owner** (you) | Runs the workspace | Everything, including **Billing**, **Members** and **API keys** |
+| **Member** | Works on the chatbot and its conversations | **AI Agents**, **Playground**, **Chat widget**, **Settings**, **Data sources**, **Chat history**, **Helpdesk**, **Leads**, **Analytics**, **Meetings** |
+| **Support** | Answers conversations | **Chat history**, **Helpdesk**, **Leads**, **Analytics**, **Meetings** |
+| **Helpdesk only** | Answers tickets, and doesn't see other chats | **Helpdesk** |
+| **Viewer** | Looks, but changes nothing | **Chat history**, **Helpdesk**, **Leads**, **Analytics**, **Meetings** |
 
-You can change the pages for any member or support agent with **Custom Tab Permissions**. Some pages go together under one permission: **Playground**, **Chat widget** and **Chatbot settings**, and **Chat history** and **Leads**.
+You can change the pages for each person under **Pages they can open**. Some pages go together under one checkbox, such as **Playground, chat widget & settings**.
 
-## Add a teammate
+## Invite a teammate
 
-1. Open **Team & API keys** in the sidebar.
-2. Under **Add New Team Member**, fill in **First Name**, **Last Name**, **Email Address** and a **Password**.
-3. Choose the **Dashboard Access Role**: **Member (Workspace Access)** or **Support (Inbox & Analytics)**.
-4. In **Assign to Chatbot**, pick the chatbot they'll work on.
-5. Under **Custom Tab Permissions**, check the pages they may open.
-6. Click **Create Team Member account**.
+1. In the sidebar, open **Members** under **Workspace settings**.
+2. Click **Invite members**.
+3. Enter their **Email address** and choose a **Role**.
+4. In **AI agent they work with**, pick the chatbot they'll work on.
+5. Under **Pages they can open**, check the pages they need.
+6. Click **Send invitation**.
 
-CustomerGPT doesn't send an invitation email. Give your teammate their email address and password yourself, over a secure channel, and ask them to sign in at [dashboard.customergpt.ai](https://dashboard.customergpt.ai).
+CustomerGPT emails them a link that works for 24 hours. They open it, log in or create an account with the same email address, and click **Join workspace**. They use their own sign-in, so you never share a password.
+
+Until they join, the list shows them as **Invited**. If the link expires, it shows **Invitation expired**: click **Send again** for a new link. To withdraw an invitation, click **Revoke**.
 
 <Note>
-  Members and support agents work only with the chatbot assigned to them. Without an assignment, they can't open any chatbot's data. Only you, the workspace owner, can create chatbots.
+  Teammates work only with the chatbot assigned to them. Only you, the workspace owner, can create chatbots.
 </Note>
 
 ## Change access
 
-Under **Active Team Members**, click **Edit** next to the person, change their role, chatbot or pages, and click **Save Member Changes**. Leave **Password** empty to keep their current one, or type a new one to reset it.
+In **Members**, click **Edit** next to the person, change their role, chatbot or pages, and click **Save**.
 
 ## Remove a teammate
 
-Click **Delete** next to the person. This deletes their account, and they're signed out.
+Click **Remove** next to the person and confirm. They lose access to your workspace right away. Workspaces of their own aren't affected.
 
 ## From the CLI
 

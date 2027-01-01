@@ -20,8 +20,22 @@ Any conversation can switch from the chatbot to a person on your team. While it'
 The visitor sees your messages as you send them, and the chat header changes to **Live Agent Support**.
 
 <Warning>
-  While a conversation is in live mode, the chatbot doesn't answer at all. If nobody is watching **Chat history**, the visitor waits. CustomerGPT doesn't send email or push notifications for handoffs yet. On the Scale plan and above, a [`conversation.escalated` webhook](/developers/webhooks) can forward each handoff to Slack or your helpdesk through Make, n8n or Zapier.
+  While a conversation is in live mode, the chatbot doesn't answer at all. If nobody on your team replies, the visitor waits.
 </Warning>
+
+## Know when a visitor is waiting
+
+When the chatbot hands a conversation to your team, CustomerGPT sends an email with the visitor's contact details, the last messages and a link to the conversation. You, the workspace owner, get it, and so do the teammates assigned to the chatbot who can answer its conversations.
+
+The emails are on by default. To turn them off, select your chatbot, open **Settings → Preferences**, turn off **Email when a visitor needs a person**, and click **Save**. Chats in Zendesk, Intercom and other help desks don't send this email, because your agents get that tool's own notifications.
+
+On the Growth plan and above, a conversation handed to your team also becomes a ticket in **Activity → Helpdesk**. On the Scale plan and above, a [`conversation.escalated` webhook](/developers/webhooks) can forward each handoff to your own systems.
+
+## If the visitor leaves before you reply
+
+When you reply in a website chat and the visitor has left without seeing it, CustomerGPT emails them your reply 5 minutes later, with a link back to the chat. This needs an email address in the conversation and a paid plan: the free trial doesn't include it. There's also a daily limit.
+
+This is on by default. To turn it off, use **Email visitors who left before your reply** in **Settings → Preferences**.
 
 ## Hand the conversation back
 
