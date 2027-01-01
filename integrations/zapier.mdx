@@ -89,7 +89,7 @@ You may see the notice **Possible Zap loop detected**, because the trigger and t
 2. Close your private window, open a new one, and write to the AI agent with a name and an email again. It has to be a new conversation, because each conversation becomes a lead only once.
 3. In Zapier, open **Zap history**. Your Zap is listed with the status **Successful**. Click the run to see what each step received and returned.
 
-That's a working Zap. The tags are stored with the conversation, but the dashboard doesn't show them yet. To list and filter by them, use the [CLI](/conversations/review-conversations#tags-and-bulk-changes).
+That's a working Zap. The tags are stored with the conversation. If it was handed to your team, they also show on its ticket in **Activity → Helpdesk**, where you can [filter by tag](/helpdesk/overview#find-a-ticket).
 
 ## Use data from an earlier step
 
@@ -127,11 +127,12 @@ Both send these fields. A value the visitor hasn't given is empty.
 Runs when a visitor leaves an email address or phone number in a conversation for the first time, with [Sales Automation](/leads/collect-leads) on.
 
 - **Once per conversation.** If the visitor adds a phone number or answers more questions later, the Zap doesn't run again. **Answers** holds what they had said by the time they left their contact details.
+- **Not for signed-in customers.** Visitors your website has [signed in](/customize/personalization) aren't new leads.
 - **Only while the AI agent is answering.** If the visitor leaves their contact details while someone on your team has the conversation, the Zap runs later, if the visitor writes again after the chat goes back to the AI agent.
 
 ### New Handoff
 
-Runs when a conversation is handed over to your team: the visitor clicks **Speak to a Human Agent**, or Sales Automation passes the chat on. See [How a conversation reaches your team](/conversations/take-over-a-conversation#how-a-conversation-reaches-your-team).
+Runs when a conversation is handed over to your team: the visitor clicks **Speak to a Human Agent**, or the AI agent passes the chat on, for example through Sales Automation or a [procedure](/customize/procedures). See [How a conversation reaches your team](/conversations/take-over-a-conversation#how-a-conversation-reaches-your-team).
 
 - It also sends **Last message**: the last thing the visitor wrote, up to 2,000 characters. It's empty if they asked for a person before writing anything.
 - It can run again for the same conversation, if the chat goes back to the AI agent and is handed over once more.
@@ -194,7 +195,7 @@ Adds a [custom response](/knowledge/custom-responses): a question, and the exact
 
 **Returns:** **ID**, **Question**, **Answer**, **Created at** and **Updated at**.
 
-An AI agent can have up to 200 custom responses, and each question only once. The step fails if the question already has an answer. To change or delete a custom response, use the [CLI](/knowledge/custom-responses#manage-custom-responses-with-the-cli).
+An AI agent can have up to 200 custom responses, and each question only once. The step fails if the question already has an answer. To change or delete a custom response, open **Data sources → Q&A** in the dashboard, or use the [CLI](/knowledge/custom-responses#manage-custom-responses-with-the-cli).
 
 ### Create Knowledge Source
 
@@ -318,7 +319,7 @@ Zapier says **No lead found** when none of the conversations in the AI agent you
 
 ### The test of New Handoff finds nothing
 
-The test shows only conversations that are with your team right now. Open your widget's test page, write a message, click **🎧** in the chat header, and test again.
+The test shows up to three of the latest conversations that were ever handed to your team. If there are none yet, open your widget's test page, write a message, click **🎧** in the chat header, and test again.
 
 ### The Zap ran once and then stopped reacting
 

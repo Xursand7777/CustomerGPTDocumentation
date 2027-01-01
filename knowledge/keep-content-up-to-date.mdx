@@ -45,6 +45,7 @@ customergpt knowledge documents resync SOURCE_ID --chatbot BOT_ID --yes --wait
 - A re-sync repeats the source the way it was added: the same list of pages, or the same sitemap.
 - The old content keeps answering until the new crawl succeeds, so visitors never meet an empty AI agent.
 - It reads as many pages as the source has now. A lower `--max-pages` drops the pages above it.
+- A website added in the dashboard with paths to include or exclude, or with a slow crawl, can only be retrained there.
 - Only website, page-list and sitemap sources can be re-synced. For files, delete the source and add the new version. Edit text snippets in the dashboard.
 
 <Warning>

@@ -29,9 +29,9 @@ The URL must be publicly reachable on the standard port, 443 for HTTPS or 80 for
 
 | Event | Sent when |
 | --- | --- |
-| `message.created` | The visitor sends a message and the AI agent replies: one event for each. Messages in a conversation a person has taken over don't send this event. |
-| `lead.captured` | A visitor leaves an email or phone number for the first time in a conversation, with Sales Automation on. Sent once per conversation. |
-| `conversation.escalated` | A conversation is handed to your team, either by the visitor or by Sales Automation. See [Take over a conversation](/conversations/take-over-a-conversation). |
+| `message.created` | The visitor sends a message and the AI agent replies: one event for each. The AI agent's message after your team [answers its question](/customize/actions#ask-the-team) sends one too. Messages in a conversation a person has taken over don't. |
+| `lead.captured` | A visitor leaves an email or phone number for the first time in a conversation, with Sales Automation on. Sent once per conversation, and not for [signed-in customers](/customize/personalization). |
+| `conversation.escalated` | A conversation is handed to your team: by the visitor, by Sales Automation, by a [procedure](/customize/procedures), or by an action that opens a ticket. See [Take over a conversation](/conversations/take-over-a-conversation). |
 | `booking.created` | A visitor books a meeting in the chat. See [Book meetings](/leads/book-meetings). |
 | `ticket.created` | A new ticket in **Helpdesk** matches a rule that sends a webhook. |
 | `ticket.updated` | A rule that runs later, for example on a ticket nobody has answered, matches a ticket and sends a webhook. |
@@ -69,7 +69,7 @@ x-customergpt-event-id: 0b5a7c1e-3f0e-4c4b-9b8f-2f6a1d9e7c11
 }
 ```
 
-`timestamp` is in milliseconds. Fields the visitor hasn't given are sent as `"N/A"`.
+`timestamp` is in milliseconds. Contact details the visitor hasn't given are sent as `"N/A"`. In `booking.created`, unknown details are left out.
 
 ### Payload by event
 
@@ -77,7 +77,7 @@ x-customergpt-event-id: 0b5a7c1e-3f0e-4c4b-9b8f-2f6a1d9e7c11
 | --- | --- |
 | `message.created` | `chatbotId`, `conversationId`, `sender` (`visitor` or `bot`), `text`, `time` |
 | `lead.captured` | `chatbotId`, `conversationId`, `visitorName`, `visitorEmail`, `visitorPhone`, `salesProfile` |
-| `conversation.escalated` | `chatbotId`, `conversationId`, `visitorName`, `visitorEmail`, `visitorPhone`, plus `salesProfile` when Sales Automation handed it over or `startedOn` when the visitor asked |
+| `conversation.escalated` | `chatbotId`, `conversationId`, `visitorName`, `visitorEmail`, `visitorPhone`, plus `startedOn` when the visitor clicked **🎧**, or `salesProfile`, which can be `null`, when the AI agent handed it over |
 | `booking.created` | `chatbotId`, `conversationId`, `eventTitle`, `attendeeName`, `attendeeEmail`, `startTime`, `bookingUid` |
 | `ticket.created` | `chatbotId`, `conversationId`, `ticketNumber`, `subject`, `channel`, `visitorName`, `visitorEmail`, `visitorPhone`, `assignee` (`name` and `email`, or `null`), `team`, `type`, `fields` (your own ticket fields by name), `rules` (names of the rules that sent it) |
 | `ticket.updated` | The same as `ticket.created`, plus `status`, `priority` and `tags` |

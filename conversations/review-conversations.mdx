@@ -50,9 +50,9 @@ Conversations that only the AI agent answered count as **Solved by AI** in [anal
 
 ## Delete conversations
 
-Both ways are under **Danger zone** in **Settings → General**:
+Both ways are under **Danger zone** in **Settings → General**. Only the workspace owner sees them:
 
-- **Delete old conversations** deletes them automatically. Click **Change**, turn it on, and enter from 30 to 1,095 days after the last message. Only the workspace owner can set this. Before you save, it shows how many conversations are already that old. Open Helpdesk tickets are kept until they're closed.
+- **Delete old conversations** deletes them automatically. Click **Change**, turn it on, and enter from 30 to 1,095 days after the last message. Before you save, it shows how many conversations are already that old. Open Helpdesk tickets are kept until they're closed.
 - **Delete all conversations** removes every conversation of the AI agent now. The AI agent and its knowledge stay.
 
 <Warning>
@@ -61,7 +61,7 @@ Both ways are under **Danger zone** in **Settings → General**:
 
 ## Tags and bulk changes
 
-Tags aren't in the dashboard yet. With the CLI (plans with API access), you can tag conversations, filter them, and close many at once:
+In the dashboard, you can tag [Helpdesk tickets](/helpdesk/work-on-tickets#change-the-details), but not other conversations. With the CLI (plans with API access), you can tag any conversation, list conversations by mode or contact details, and close many at once:
 
 ```bash
 # Conversations a person is handling, or ones that captured contact details

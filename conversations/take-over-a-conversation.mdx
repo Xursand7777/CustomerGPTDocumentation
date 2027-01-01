@@ -9,6 +9,7 @@ Any conversation can switch from the AI agent to a person on your team. While it
 
 - **The visitor asks for a person.** The chat header has a **🎧** button, **Speak to a Human Agent**. Clicking it pauses the AI agent and adds a message to the chat: **🎧 Live Agent support requested. AI is now paused.**
 - **Sales Automation hands it over.** With [Sales Automation](/leads/collect-leads) on, which is the default, the conversation switches to live mode when the visitor asks for a person or a custom contract, or writes one of your handoff phrases. The visitor sees **Your request has been passed to our team.** The default phrases are "human agent", "custom contract", "менеджер" and "оператор".
+- **A procedure or an action hands it over.** A [procedure](/customize/procedures) reaches a **Hand over to a person** step, or the AI agent [opens a ticket](/customize/actions#open-a-ticket-in-helpdesk). This works with Sales Automation off, too.
 - **You take over.** You can step into any conversation yourself, for example a hot lead.
 
 ## Reply as a person
@@ -27,7 +28,7 @@ The visitor sees your messages as you send them, and the chat header changes to 
 
 When the AI agent hands a conversation to your team, CustomerGPT sends an email with the visitor's contact details, the last messages and a link to the conversation. You, the workspace owner, get it, and so do the teammates assigned to the AI agent who can answer its conversations.
 
-The emails are on by default. To turn them off, select your AI agent, open **Settings → Preferences**, turn off **Email when a visitor needs a person**, and click **Save**. Chats in Zendesk, Intercom and other help desks don't send this email, because your agents get that tool's own notifications.
+The emails are on by default. To turn them off, select your AI agent, open **Settings → Notifications**, turn off **Email when a visitor needs a person**, and click **Save**. Chats in Zendesk, Intercom and other help desks don't send this email, because your agents get that tool's own notifications.
 
 On the Growth plan and above, a conversation handed to your team also becomes a ticket in **Activity → Helpdesk**. See [Helpdesk](/helpdesk/overview). On the Scale plan and above, a [`conversation.escalated` webhook](/developers/webhooks) can forward each handoff to your own systems.
 
@@ -35,7 +36,7 @@ On the Growth plan and above, a conversation handed to your team also becomes a 
 
 When you reply in a website chat and the visitor has left without seeing it, CustomerGPT emails them your reply 5 minutes later, with a link back to the chat. This needs an email address in the conversation and a paid plan: the free trial doesn't include it. There's also a daily limit.
 
-This is on by default. To turn it off, use **Email visitors who left before your reply** in **Settings → Preferences**.
+This is on by default. To turn it off, use **Email visitors who left before your reply** in **Settings → Notifications**.
 
 ## Hand the conversation back
 
@@ -48,6 +49,8 @@ Taking over works the same way for conversations that come from [Slack](/integra
 - When you click **Take Over Chat**, the chat in that channel gets **🎧 A team member has joined and will reply here.**
 - Your replies, from **Chat history** or the CLI, are posted there by the AI agent's account in that channel. The person's messages appear in **Chat history** as usual.
 - When you click **Release Chat to AI**, they see **🤖 AI Assistant is back online and ready to assist you!**, and the AI agent answers their next message.
+
+It also works in [Instagram](/integrations/instagram), up to 24 hours after the customer's last message, and in [amoCRM](/integrations/amocrm) and [text messages](/integrations/twilio), where the customer doesn't get these two notices.
 
 In Zendesk and Intercom, your agents can also take a chat over in the help desk itself, and the AI agent stays quiet there. Each channel's page explains when.
 

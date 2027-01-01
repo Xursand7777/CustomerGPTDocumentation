@@ -23,7 +23,7 @@ To update, run `npm install -g @customergpt/cli@latest`.
 customergpt login
 ```
 
-Your browser opens CustomerGPT. Sign in and approve the connection, then return to the terminal. The session is saved in `~/.config/customergpt/config.json` and refreshes on its own. Don't commit that file.
+Your browser opens CustomerGPT. Sign in as the workspace owner and approve the connection, then return to the terminal. The session is saved in `~/.config/customergpt/config.json` and refreshes on its own. Don't commit that file.
 
 - `customergpt login --no-browser` prints the sign-in URL instead of opening it. Open it on the same computer.
 - `customergpt login --read-only` asks only for read access, so the session can never change anything.
@@ -154,7 +154,7 @@ Add the line to `~/.zshrc` or `~/.bashrc` to keep it.
 | Problem | What to do |
 | --- | --- |
 | `customergpt` isn't found | Check that npm's global directory is on your PATH, then open a new terminal. |
-| 401, or the sign-in expired | Run `customergpt login` again. Check that `CUSTOMERGPT_API_KEY` isn't overriding your sign-in. |
+| 401, or the sign-in expired | Run `customergpt login` again. Check that `CUSTOMERGPT_API_KEY` isn't overriding your sign-in. If it keeps happening, check that your plan includes API access. |
 | 400 "API Access Denied" | Your plan doesn't include API access. Upgrade to Growth or above. |
 | `CONFIRMATION_REQUIRED` | Review the change, then add `--yes`. Use `--dry-run` to check first. |
 | `Chatbot not found` | Use the AI agent's `id`, not its Widget ID, and check which account you're signed in to. |

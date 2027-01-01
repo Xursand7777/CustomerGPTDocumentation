@@ -26,13 +26,16 @@
   Maximum messages per minute in one conversation, or `null` for no limit.
 </ResponseField>
 <ResponseField name="webhookUrl" type="string | null">
-  Where [webhooks](/developers/webhooks) are sent. The signing secret is never returned.
+  The first address [webhooks](/developers/webhooks) are sent to. The signing secret is never returned.
 </ResponseField>
 <ResponseField name="calendarLink" type="string | null">
   The Cal.com booking link the chatbot offers, or `null`.
 </ResponseField>
 <ResponseField name="salesConfig" type="object">
-  [Sales Automation](/leads/collect-leads) settings: `enabled`, `instructions`, `qualificationFields`, `bookingEnabled`, `checkoutUrl`, `hubspotEnabled`, `handoffKeywords`, and `proactive`.
+  [Sales Automation](/leads/collect-leads) settings: `enabled`, `instructions`, `qualificationFields`, `bookingEnabled`, `checkoutUrl`, `hubspotEnabled`, `bitrix24Enabled`, `handoffKeywords`, and `proactive`.
+</ResponseField>
+<ResponseField name="factsMode" type="string">
+  How [facts](/knowledge/facts-and-conflicts) from your sources are used: `off`, `detect` (find conflicts) or `auto` (also answer with the newest value).
 </ResponseField>
 <ResponseField name="createdAt" type="string">
   When the chatbot was created, in ISO 8601.

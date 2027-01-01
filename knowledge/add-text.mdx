@@ -21,7 +21,7 @@ You can also add an answer from the [knowledge gaps](/knowledge/knowledge-gaps) 
 2. Under **Add an answer to the knowledge base**, write the answer in **Your answer**.
 3. Click **Add answer to knowledge base**.
 
-CustomerGPT adds it as a text source and marks the gap resolved. Only workspace administrators can do this.
+CustomerGPT adds it as a text source and marks the gap resolved. Only the workspace owner can do this.
 
 ## With the CLI or the API
 
@@ -31,7 +31,7 @@ On plans with API access:
 customergpt knowledge text add "We're open 9am–6pm Monday to Friday, and closed on public holidays." --chatbot BOT_ID --name "Opening hours" --yes --wait
 ```
 
-With the API, use the `sources_add` action (see the [API introduction](/api-reference/introduction)) with `text` and `name`.
+With the API, use the `sources_add` action (see the [API introduction](/api-reference/introduction)) with `chatbotId`, `name` and `content`.
 
 ## Text snippet or custom response?
 
