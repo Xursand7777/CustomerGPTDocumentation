@@ -44,7 +44,7 @@ customergpt messages send "What do you offer?" --chatbot BOT_ID --yes
 customergpt installation snippet --chatbot BOT_ID
 ```
 
-`messages send` is a preview: it takes your plan's credits but doesn't create a conversation or reach a real visitor. Paste the snippet from `installation snippet` into your site before `</body>`. It contains the public Widget ID, never your API key.
+`messages send` is a preview: it takes your plan's message credits but doesn't create a conversation or reach a real visitor. Paste the snippet from `installation snippet` into your site before `</body>`. It contains the public Widget ID, never your API key.
 
 For every command, see [CLI commands](/cli/commands).
 
@@ -58,7 +58,7 @@ This returns a temporary bot, a secret token, and a preview URL. Open the URL to
 
 ## Confirmations and dry runs
 
-- **`--yes`** confirms a change, or a preview that takes your plan's credits. Without it, changes fail with `CONFIRMATION_REQUIRED`.
+- **`--yes`** confirms a change, or a preview that takes your plan's message credits. Without it, changes fail with `CONFIRMATION_REQUIRED`.
 - **`--dry-run`** checks a change without making it. Run deletions and bulk changes this way first.
 - **`--wait`** waits for training to finish, up to 15 minutes by default, and fails if the training fails. An interrupted wait doesn't stop the training; check it later with `customergpt jobs get JOB_ID`.
 
