@@ -60,6 +60,8 @@
               "customize/visitor-files",
               "customize/voice",
               "customize/rate-limits",
+              "customize/publish-changes",
+              "customize/copy-an-ai-agent",
               "customize/backoffice"
             ]
           },

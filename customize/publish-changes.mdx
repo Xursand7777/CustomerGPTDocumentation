@@ -1,0 +1,56 @@
+---
+title: "Publish changes and go back to a version"
+sidebarTitle: "Drafts and versions"
+description: "Collect changes in a draft, check them before visitors get them, and return to how the AI agent was set up before."
+---
+
+Visitors get a change only when you publish it. Until then it can wait in a draft that your whole team shares. Every time the live AI agent changes, CustomerGPT keeps a version, so you can go back. Both are on every plan.
+
+## Save a draft or publish
+
+The pages for how the AI agent answers, looks and acts have two buttons:
+
+- **Save draft** keeps the change for later. Visitors don't see it.
+- **Publish** makes it live. If other changes are already waiting, you see all of them first, and they go live together.
+
+These pages use the draft: **Playground**, **Compare answers**, **Chat widget**, **Help page**, **Sales Automation**, **Actions**, **Procedures** and **Settings → Voice**.
+
+Everything else has one **Save** button and is live at once: the other **Settings** pages, data sources, Q&A and channels. Turning an action, a procedure or Sales Automation off is also live at once.
+
+## Check and publish the draft
+
+While changes are waiting, the top bar shows **Draft** with their number.
+
+1. Click **Draft**. You see each change, before and after, and who changed the draft last.
+2. To drop one change, click **Undo** next to it. **Discard all** drops everything, including your teammates' changes.
+3. Click **Publish**.
+
+To try the draft first, ask questions in [Playground](/customize/playground#try-it-in-the-test-chat). The test chat answers with the draft, and your website keeps the live settings.
+
+<Note>
+  Only the workspace owner sees and publishes actions and procedures. Teammates who can change settings publish the settings, and the rest keeps waiting.
+</Note>
+
+Changes from the [API, CLI and MCP](/developers/overview) skip the draft and are live at once.
+
+## Go back to a version
+
+Only the workspace owner sees versions.
+
+1. Select your AI agent and open **Settings → Versions**.
+2. Under a version, open **What changed** to see what was different from the one before.
+3. Click **Restore** next to the version you want. You see what will change.
+4. Click **Restore** to confirm. It's live at once.
+
+The setup you had before stays in the list, so you can return to it. A draft isn't touched.
+
+Good to know:
+
+- **Changes are grouped.** What one person changes within 10 minutes is one version. The latest 100 are kept.
+- **Later actions and procedures are turned off, not deleted.** Deleted ones come back.
+- **Your plan still applies.** If a version has more than your plan allows now, the page says what comes back turned off or differently.
+- **Keys aren't in versions.** If an API action needs a header value that's no longer saved, it comes back turned off. Enter the value, then turn it on.
+
+Versions hold the instructions, tone, model, chat widget, help page, voice, Sales Automation, actions and procedures. They don't hold data sources, Q&A, channels, limits, security, webhooks, Helpdesk settings or uploaded pictures.
+
+You can also ask [BackOffice](/customize/backoffice#go-back-to-an-earlier-version) what changed and when.
