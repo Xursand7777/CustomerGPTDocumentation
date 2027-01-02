@@ -1,0 +1,63 @@
+---
+title: "Copy an AI agent or its setup"
+sidebarTitle: "Copy an AI agent"
+description: "Duplicate an AI agent with everything it has learned, or take its setup to another one as a file."
+---
+
+There are two ways to reuse your work:
+
+- **Duplicate** makes a second AI agent with the same setup and the same content. Use it for another website or brand, or to try big changes safely.
+- **Export and import** take only the setup to an AI agent you already have. Use it to keep a backup, or to move a setup between workspaces.
+
+## Duplicate an AI agent
+
+Only the workspace owner can do this. The copy counts toward the [AI agents of your plan](/account/plans-and-billing#plans).
+
+1. Open **AI Agents** in the sidebar.
+2. Click the duplicate button on the AI agent's card.
+3. Change the **Name of the copy** if you like, and click **Duplicate**.
+
+The copy is there right away. Its data sources follow within a few minutes. They aren't trained again, and copying takes no message credits. If a source is still training, wait for it to finish first.
+
+| The copy gets | It starts without |
+| --- | --- |
+| Settings, chat widget, help page and voice | Conversations, leads, meetings and tickets |
+| Actions, with the keys of API actions, and procedures | Channels, integrations and connected accounts |
+| Data sources, Q&A and pinned facts | Webhooks and the key for Personalization |
+| Changes that wait in the [draft](/customize/publish-changes) | The custom domain of the help page |
+| Helpdesk fields, types, statuses, hours and deadlines | Team members, and Helpdesk rules, teams and shifts |
+
+Then finish the copy:
+
+1. Open **Settings → General** and change **Website**, if it's for another site.
+2. [Add the chat to that website](/install/add-to-your-website). The copy has an embed code of its own.
+3. Connect the channels and accounts it needs. An action that needs one, such as Slack or Shopify, waits until you connect it.
+
+Files from [cloud storage](/knowledge/connect-cloud-storage) are copied with what the AI agent learned from them. To keep them up to date, connect the storage to the copy too.
+
+## Export a setup
+
+Only the workspace owner can do this, on every plan.
+
+1. Select your AI agent and open **Settings → Versions**.
+2. Under **Setup as a file**, click **Export**.
+
+You get a `.json` file with the instructions, tone, model, chat widget, help page, voice, Sales Automation, actions and procedures, including changes that wait in the draft. It has no keys of API actions, no pictures and no data sources.
+
+<Warning>
+  The file has the addresses of your API actions and everything you wrote in the instructions. Share it only with people who may see them.
+</Warning>
+
+## Import a setup
+
+1. Select the AI agent the setup is for and open **Settings → Versions**.
+2. Under **Setup as a file**, click **Import** and choose the file.
+3. Check the changes. If something couldn't be taken over, the top of the list says what and why.
+4. Click **Publish**, or close the list and publish later.
+
+Importing adds to what the AI agent has:
+
+- Settings in the file replace the ones in the draft. The AI agent keeps its own name and pictures.
+- An action of the same type and name, or a procedure of the same name, is changed. New ones are added. Nothing is removed.
+- An API action comes in turned off if this AI agent doesn't have the values of its headers. Enter them, then turn it on.
+- An action is left out if your plan doesn't include it or has no room for it. Some also need their account connected first, such as Slack or Cal.com.
