@@ -2701,7 +2701,7 @@
     "/api/v1/agents/actions/account_usage": {
       "post": {
         "operationId": "account_usage",
-        "description": "Read subscription limits and stored character usage.",
+        "description": "Read subscription limits and stored character usage. maxPages (2,500 characters each) is for each chatbot; charactersIngested is of all chatbots together.",
         "security": [
           {
             "apiKey": []
@@ -2748,7 +2748,7 @@
     "/api/v1/agents/actions/account_limits": {
       "post": {
         "operationId": "account_limits",
-        "description": "Read the plan, its limits and current usage: chatbots, knowledge characters, messages this month and team seats.",
+        "description": "Read the plan, its limits and current usage: chatbots, knowledge characters, messages this month and team seats. Knowledge is limited for each chatbot: compare charactersByChatbot with charactersPerChatbot; pages and characters are the totals of the workspace.",
         "security": [
           {
             "apiKey": []
